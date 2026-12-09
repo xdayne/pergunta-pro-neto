@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Abra o endereço mostrado no terminal, cole o código e pronto. Para gerar o site estático: `npm run build:site` (saída em `site/`). O workflow `Publicar site` publica no GitHub Pages a cada push na `main`.
+Abra o endereço mostrado no terminal, cole o código e pronto. Para gerar o site estático: `npm run build:site` (saída em `site/`). Para publicar no GitHub Pages: deixe o repositório público, ative Pages em Settings → Pages → Source: GitHub Actions e rode o workflow `Publicar site`.
 
 ## Usar como biblioteca
 

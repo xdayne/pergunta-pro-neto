@@ -1,7 +1,6 @@
 name: Publicar site
 on:
-  push:
-    branches: [main]
+  # Ative o GitHub Pages (Settings > Pages > Source: GitHub Actions) e troque para push na main.
   workflow_dispatch:
 permissions:
   contents: read
