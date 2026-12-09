@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b5a4b" />
+  <title>Pergunta pro Neto · confira com a família antes de pagar</title>
+  <meta name="description" content="Recebeu um Pix ou boleto? Mande para alguém de confiança conferir antes de pagar. Sem cadastro, nada fica guardado." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/web/estilo.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="tela-pedir" hidden>
+      <h1>Antes de pagar, pergunte pra família</h1>
+      <p class="sub">Cole aqui o Pix "copia e cola" ou os números do boleto.</p>
+      <label for="codigo">Código para pagar</label>
+      <textarea id="codigo" rows="4" autocomplete="off"></textarea>
+      <button id="ler-qr" class="secundario" type="button" hidden>📷 Ler QR Code com a câmera</button>
+      <video id="camera" playsinline hidden></video>
+      <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
+      <input id="esperado" type="text" placeholder="Ex.: Conta de luz, Farmácia do Zé" />
+      <details id="config">
+        <summary>Seu nome e o WhatsApp do familiar</summary>
+        <label for="quem">Seu nome</label>
+        <input id="quem" type="text" placeholder="Ex.: Vó Maria" autocomplete="name" />
+        <label for="telefone">WhatsApp de quem vai conferir <span class="opc">(com DDD)</span></label>
+        <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
+        <p class="opc">Fica salvo só neste celular.</p>
+      </details>
+      <p id="erro-pedir" class="erro" role="alert"></p>
+      <button id="perguntar" class="principal" type="button">Perguntar no WhatsApp</button>
+    </section>
+
+    <section id="tela-conferir" hidden>
+      <h1 id="titulo-conferir"></h1>
+      <div id="recomendacao" class="caixa"></div>
+      <dl id="dados"></dl>
+      <ul id="alertas"></ul>
+      <p class="sub">O que você responde?</p>
+      <div class="botoes">
+        <button class="pode" data-veredito="pode" type="button">✅ Pode pagar</button>
+        <button class="nao" data-veredito="nao" type="button">⛔ Não pague</button>
+        <button class="ligar" data-veredito="ligar" type="button">📞 Vou te ligar</button>
+      </div>
+      <p class="opc">A resposta vai pelo seu WhatsApp. Nada fica guardado neste site.</p>
+    </section>
+
+    <section id="tela-erro" hidden>
+      <h1>Não consegui abrir este pedido</h1>
+      <p id="erro-link"></p>
+      <a href="./">Fazer um novo pedido</a>
+    </section>
+  </main>
+  <footer>Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <script type="module" src="./src/web/main.ts"></script>
+</body>
+</html>

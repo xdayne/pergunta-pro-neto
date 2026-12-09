@@ -1,0 +1,63 @@
+import { existsSync } from "node:fs";
+import puppeteer, { type Browser } from "puppeteer-core";
+import { type PreviewServer, preview } from "vite";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { gerarPix } from "../src/conferencia/index.js";
+
+const chrome = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/chromium"].find((c) => c && existsSync(c));
+const BASE = "http://localhost:4174/";
+
+describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no navegador", () => {
+  let servidor: PreviewServer;
+  let navegador: Browser;
+
+  beforeAll(async () => {
+    servidor = await preview({ preview: { port: 4174, strictPort: true }, logLevel: "silent" });
+    navegador = await puppeteer.launch({ executablePath: chrome, args: ["--no-sandbox"] });
+  }, 30_000);
+
+  afterAll(async () => {
+    await navegador?.close();
+    await servidor?.close();
+  });
+
+  it("idosa pede, familiar vê o alerta e responde 'não pague'", async () => {
+    const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    const pagina = await navegador.newPage();
+    await pagina.goto(BASE);
+    await pagina.evaluate(() => {
+      (window as unknown as { abertos: string[] }).abertos = [];
+      window.open = ((url: string) => { (window as unknown as { abertos: string[] }).abertos.push(url); return null; }) as typeof window.open;
+    });
+    await pagina.type("#codigo", golpe);
+    await pagina.type("#esperado", "Conta de luz");
+    await pagina.type("#quem", "Vó Maria");
+    await pagina.type("#telefone", "11988887777");
+    await pagina.click("#perguntar");
+    const [whats] = await pagina.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
+    expect(whats).toMatch(/^https:\/\/wa\.me\/11988887777\?text=/);
+    const texto = decodeURIComponent(whats.split("text=")[1]);
+    const link = texto.match(/https?:\/\/\S+/)![0];
+    expect(link).toContain("#p=");
+
+    const familiar = await navegador.newPage();
+    await familiar.goto(link);
+    await familiar.evaluate(() => {
+      (window as unknown as { abertos: string[] }).abertos = [];
+      window.open = ((url: string) => { (window as unknown as { abertos: string[] }).abertos.push(url); return null; }) as typeof window.open;
+    });
+    expect(await familiar.$eval("#titulo-conferir", (e) => e.textContent)).toBe("Vó Maria pediu sua ajuda antes de pagar");
+    expect(await familiar.$eval("#recomendacao", (e) => e.className)).toContain("perigo");
+    expect(await familiar.$eval("#recomendacao", (e) => e.textContent)).toContain("Joao Silva");
+    if (process.env.SCREENSHOTS) await familiar.screenshot({ path: "docs/familiar.png", fullPage: true });
+    await familiar.click("[data-veredito=nao]");
+    const [resposta] = await familiar.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
+    expect(decodeURIComponent(resposta)).toContain("NÃO PAGUE!");
+  }, 30_000);
+
+  it("link quebrado mostra tela de erro amigável", async () => {
+    const p = await navegador.newPage();
+    await p.goto(`${BASE}#p=quebrado`);
+    expect(await p.$eval("#tela-erro", (e) => (e as HTMLElement).hidden)).toBe(false);
+  });
+});
