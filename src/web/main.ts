@@ -34,6 +34,21 @@ function telaPedir() {
     window.open(linkWhatsApp(mensagemPedido(pedido, link), tel.value), "_blank", "noopener");
   });
 
+  $("conferir-eu").addEventListener("click", () => {
+    const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
+    const erro = $("erro-pedir");
+    erro.textContent = "";
+    try {
+      conferir(codigo);
+    } catch {
+      erro.textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto.";
+      $("resultado-proprio").hidden = true;
+      return;
+    }
+    preencherAnalise(codigo, $<HTMLInputElement>("esperado").value.trim() || undefined, { rec: "recomendacao-propria", dados: "dados-proprios", alertas: "alertas-proprios" });
+    $("resultado-proprio").hidden = false;
+  });
+
   // Leitura de QR Code com a câmera, onde o navegador oferece BarcodeDetector (Chrome no Android)
   const Detector = (window as unknown as { BarcodeDetector?: new (o: object) => { detect(v: HTMLVideoElement): Promise<{ rawValue: string }[]> } }).BarcodeDetector;
   if (Detector && navigator.mediaDevices) {
@@ -61,15 +76,14 @@ function telaPedir() {
   }
 }
 
-function telaConferir(p: Pedido) {
-  mostrar("tela-conferir");
-  $("titulo-conferir").textContent = `${p.quem} pediu sua ajuda antes de pagar`;
-  const rec = recomendacao(p.codigo, p.esperado);
-  const caixa = $("recomendacao");
+/** Mostra recebedor, valor, alertas e a recomendação. Usado por quem confere e por quem confere sozinho. */
+function preencherAnalise(codigo: string, esperado: string | undefined, ids: { rec: string; dados: string; alertas: string }, extras: [string, string][] = []) {
+  const rec = recomendacao(codigo, esperado);
+  const caixa = $(ids.rec);
   caixa.className = `caixa ${rec.nivel}`;
   caixa.textContent = rec.texto;
 
-  const r = conferir(p.codigo);
+  const r = conferir(codigo);
   const linhas: [string, string][] = [];
   if (r.tipo === "pix") {
     const x = r.resultado;
@@ -80,10 +94,16 @@ function telaConferir(p: Pedido) {
     linhas.push(["Tipo", b.tipo === "bancario" ? "Boleto" : "Conta / tributo"], ["Banco", b.banco ? `${b.banco.codigo} ${b.banco.nome ?? ""}` : b.segmento ?? "—"], ["Valor", moeda(b.valor)]);
     if (b.vencimento) linhas.push(["Vencimento", b.vencimento.toLocaleDateString("pt-BR", { timeZone: "UTC" })]);
   }
-  if (p.esperado) linhas.push(["Acha que é para", p.esperado]);
-  linhas.push(["Pedido em", new Date(p.em).toLocaleString("pt-BR")]);
-  $("dados").innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-  $("alertas").innerHTML = r.resultado.alertas.map((a) => `<li>${esc(a.mensagem)}</li>`).join("");
+  if (esperado) linhas.push(["Acha que é para", esperado]);
+  linhas.push(...extras);
+  $(ids.dados).innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  $(ids.alertas).innerHTML = r.resultado.alertas.map((a) => `<li>${esc(a.mensagem)}</li>`).join("");
+}
+
+function telaConferir(p: Pedido) {
+  mostrar("tela-conferir");
+  $("titulo-conferir").textContent = `${p.quem} pediu sua ajuda antes de pagar`;
+  preencherAnalise(p.codigo, p.esperado, { rec: "recomendacao", dados: "dados", alertas: "alertas" }, [["Pedido em", new Date(p.em).toLocaleString("pt-BR")]]);
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-veredito]")) {
     b.addEventListener("click", () => window.open(linkWhatsApp(mensagemResposta(b.dataset.veredito as Veredito, p)), "_blank", "noopener"));

@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 export type TipoChave = "cpf" | "cnpj" | "email" | "telefone" | "aleatoria" | "desconhecida";
 
 function dvCpfOk(cpf: string): boolean {

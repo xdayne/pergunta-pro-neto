@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 import { bancos } from "./bancos.js";
 import type { Alerta } from "./alertas.js";
 

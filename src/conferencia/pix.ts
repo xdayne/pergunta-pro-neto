@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 import { crc16 } from "./crc16.js";
 import { tipoDeChave, type TipoChave } from "./chave.js";
 import type { Alerta } from "./alertas.js";

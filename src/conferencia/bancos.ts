@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 /** Principais instituições por código de compensação (COMPE). */
 export const bancos: Record<string, string> = {
   "001": "Banco do Brasil", "033": "Santander", "041": "Banrisul", "070": "BRB",

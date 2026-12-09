@@ -1,12 +1,17 @@
 # Pergunta pro Neto
 
+> Este repositório junta dois projetos: o **Confere Pix** (o motor que lê Pix e boleto e aponta sinais de golpe)
+> e o **Pergunta pro Neto** (o app que leva essa conferência para a família). O histórico dos dois foi mantido.
+
 Recebeu um Pix ou boleto e ficou na dúvida? Com um toque, a pessoa manda para alguém de confiança da família, que vê na hora **para quem o dinheiro vai, quanto e se há sinal de golpe**, e responde "pode pagar", "não pague" ou "vou te ligar".
 
 Sem cadastro, sem senha e **sem servidor**: o pedido viaja dentro do próprio link do WhatsApp e nada fica guardado em lugar nenhum.
 
-| Quem pede | Quem confere |
-| --- | --- |
-| ![Tela de pedido](docs/pedir.png) | ![Tela do familiar com alerta de golpe](docs/familiar.png) |
+Também dá para **conferir sozinho, na hora**: o app mostra para quem o dinheiro vai e os alertas antes de qualquer envio.
+
+| Quem pede | Conferir sozinho | Quem confere |
+| --- | --- | --- |
+| ![Tela de pedido](docs/pedir.png) | ![Conferência na hora com alerta](docs/conferir.png) | ![Tela do familiar com alerta de golpe](docs/familiar.png) |
 
 ## Por que existe
 
@@ -25,7 +30,7 @@ Idosa recebe "NÃO PAGUE!" ◄── WhatsApp ◄── familiar toca em "Não p
 
 1. **Quem pede** cola o Pix "copia e cola" ou a linha do boleto (ou lê o QR Code com a câmera, no Android) e diz, se souber, para quem acha que está pagando.
 2. O app gera uma mensagem de WhatsApp com um resumo ("Pix para Joao Silva, R$ 187,40") e um link.
-3. **Quem confere** abre o link e vê recebedor, valor, banco, vencimento e os alertas do [Confere Pix](https://github.com/xdayne/confere-pix): código adulterado (CRC), chave de pessoa física, boleto vencido, dígitos que não conferem e, principalmente, **recebedor diferente de quem a pessoa esperava**.
+3. **Quem confere** abre o link e vê recebedor, valor, banco, vencimento e os alertas do Confere Pix: código adulterado (CRC), chave de pessoa física, boleto vencido, dígitos que não conferem e, principalmente, **recebedor diferente de quem a pessoa esperava**.
 4. Um toque responde pelo WhatsApp.
 
 ### Privacidade
@@ -38,6 +43,51 @@ Idosa recebe "NÃO PAGUE!" ◄── WhatsApp ◄── familiar toca em "Não p
 
 Fonte de 20 px, botões com no mínimo 64 px de altura, cores com contraste alto e linguagem sem termos técnicos. Auditado com o [Acessível](https://github.com/xdayne/acessivel): nota 100/100.
 
+## O motor: Confere Pix (`src/conferencia/`)
+
+Lê o código do jeito que o banco lê e aponta o que não bate. Muitos golpes pegam um código legítimo e trocam o recebedor ou o valor.
+
+**Pix (BR Code)**
+
+- Recebedor, cidade, valor, chave e tipo de chave (CPF, CNPJ, e-mail, telefone ou aleatória).
+- Código de verificação (CRC16): se alguém editou o texto do Pix, o CRC deixa de bater.
+- Pix dinâmico: mostra o servidor que vai entregar a cobrança.
+- Alertas: chave de pessoa física, valor em branco, recebedor diferente de quem a pessoa espera.
+
+**Boleto**
+
+- Boleto bancário (47 dígitos), contas de consumo e tributos (48 dígitos) ou código de barras (44 dígitos).
+- Dígitos verificadores de cada campo e o DV geral.
+- Banco emissor, valor e vencimento, já considerando o reinício do fator de vencimento em 22/02/2025.
+- Alertas: dígitos que não conferem, boleto vencido, banco fora da lista dos principais.
+
+**Limites:** o motor não consulta o banco nem o DICT; ele confere a estrutura do código. No Pix dinâmico, nome e valor finais vêm do servidor do recebedor. Sempre confira o nome no app do banco antes de confirmar.
+
+### Usar como biblioteca
+
+`npm run build:lib` gera `dist-lib/` com tipos.
+
+```ts
+import { conferir } from "pergunta-pro-neto";
+
+const r = conferir("00020126580014br.gov.bcb.pix...");
+if (r.tipo === "pix") {
+  console.log(r.resultado.nomeRecebedor, r.resultado.valor, r.resultado.crcValido);
+  for (const alerta of r.resultado.alertas) console.log(alerta.nivel, alerta.mensagem);
+}
+```
+
+| Função | O que faz |
+| --- | --- |
+| `conferir(texto)` | Detecta se é Pix ou boleto e analisa |
+| `analisarPix(texto)` | Lê um BR Code e devolve dados e alertas |
+| `analisarBoleto(linha, hoje?)` | Lê linha digitável ou código de barras |
+| `gerarPix({ chave, nome, cidade, valor? })` | Gera um Pix estático válido |
+| `tipoDeChave(chave)` | Identifica o tipo de chave Pix |
+| `dvCnpjOk(cnpj)` | Valida CNPJ, inclusive o novo formato alfanumérico |
+
+Os testes do motor usam o exemplo oficial do Manual de Padrões para Iniciação do Pix, do Banco Central, e um boleto real do Banco do Brasil, além de casos adulterados.
+
 ## Rodar
 
 ```bash
@@ -46,18 +96,24 @@ npm run dev        # desenvolvimento
 npm run build      # site estático em site/
 npm test           # testes de unidade e de ponta a ponta (se houver Chrome)
 npm run typecheck
+npm run build:lib  # biblioteca do motor em dist-lib/
 ```
 
-O teste de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp.
+São 39 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
 
 ## Estrutura
 
 ```
 src/
   pedido.ts       pedido no link (base64url), mensagens, recomendação
-  conferencia/    leitura de Pix e boleto (copiado do Confere Pix)
+  conferencia/    motor Confere Pix
+    pix.ts        leitura do BR Code (TLV + CRC16)
+    boleto.ts     linha digitável, DVs módulo 10/11, fator de vencimento
+    chave.ts      tipo de chave Pix, CPF e CNPJ alfanumérico
+    alertas.ts, bancos.ts, crc16.ts, index.ts
   web/            interface (sem framework)
 tests/
+  conferencia/          testes do motor (Pix, boleto, chaves)
   pedido.test.ts        unidade
   fluxo.e2e.test.ts     ponta a ponta com puppeteer
 ```

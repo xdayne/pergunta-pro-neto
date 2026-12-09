@@ -1,13 +1,14 @@
 {
   "name": "pergunta-pro-neto",
   "version": "0.1.0",
-  "description": "Confira Pix e boleto com a família antes de pagar. Sem cadastro e sem servidor.",
+  "description": "Antes de pagar, pergunte pra família: confere Pix e boleto (recebedor, valor, banco, sinais de golpe) e manda para alguém de confiança pelo WhatsApp. Sem servidor.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 4174",
     "test": "vitest run",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "build:lib": "tsc -p tsconfig.lib.json"
   },
   "license": "MIT",
   "devDependencies": {
@@ -18,5 +19,16 @@
     "vitest": "^5.1.2"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "keywords": [
+    "pix",
+    "boleto",
+    "brcode",
+    "golpe",
+    "idosos",
+    "brasil",
+    "linha-digitavel"
+  ],
+  "main": "dist-lib/index.js",
+  "types": "dist-lib/index.d.ts"
 }

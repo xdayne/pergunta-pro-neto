@@ -55,6 +55,23 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(decodeURIComponent(resposta)).toContain("NÃO PAGUE!");
   }, 30_000);
 
+  it("quem tem pressa confere sozinho e vê o alerta na hora", async () => {
+    const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.setViewport({ width: 420, height: 900, deviceScaleFactor: 2 });
+    await p.goto(BASE);
+    await p.type("#codigo", golpe);
+    await p.type("#esperado", "Conta de luz");
+    await p.click("#conferir-eu");
+    expect(await p.$eval("#resultado-proprio", (e) => (e as HTMLElement).hidden)).toBe(false);
+    expect(await p.$eval("#recomendacao-propria", (e) => e.className)).toContain("perigo");
+    expect(await p.$eval("#dados-proprios", (e) => e.textContent)).toContain("Joao Silva");
+    if (process.env.SCREENSHOTS) {
+      await p.$eval("#resultado-proprio", (e) => e.scrollIntoView());
+      await p.screenshot({ path: "docs/conferir.png" });
+    }
+  }, 30_000);
+
   it("link quebrado mostra tela de erro amigável", async () => {
     const p = await navegador.newPage();
     await p.goto(`${BASE}#p=quebrado`);

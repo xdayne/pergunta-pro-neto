@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 export * from "./pix.js";
 export * from "./boleto.js";
 export * from "./chave.js";

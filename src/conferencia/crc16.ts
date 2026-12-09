@@ -1,4 +1,3 @@
-// Copiado de github.com/xdayne/confere-pix (MIT). Mantenha em sincronia.
 /** CRC16-CCITT-FALSE (poly 0x1021, init 0xFFFF), usado no BR Code do Pix. */
 export function crc16(payload: string): string {
   let crc = 0xffff;
