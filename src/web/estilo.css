@@ -1,0 +1,21 @@
+:root { font-family: system-ui, sans-serif; color: #1b1f24; background: #f5f6f8; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0 0 4px; font-size: 1.8rem; }
+header p { margin: 0 0 24px; color: #4a5260; }
+label { display: block; font-weight: 600; margin: 16px 0 6px; }
+.opcional { font-weight: 400; color: #6b7380; }
+textarea, input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid #c8cdd4; border-radius: 8px; background: #fff; }
+textarea { font-family: ui-monospace, monospace; font-size: .9rem; }
+button { margin-top: 16px; padding: 12px 20px; font: inherit; font-weight: 600; color: #fff; background: #0b6b5a; border: 0; border-radius: 8px; cursor: pointer; }
+.status { margin-top: 24px; padding: 14px 16px; border-radius: 8px; font-weight: 600; }
+.status.ok { background: #e3f5ee; color: #0b5a4b; }
+.status.atencao { background: #fff4d6; color: #7a5200; }
+.status.perigo { background: #fde4e4; color: #9b1c1c; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 16px 0; }
+dt { color: #4a5260; }
+dd { margin: 0; word-break: break-all; }
+.alertas { padding-left: 20px; }
+.alertas li { margin: 6px 0; }
+.alertas li.perigo { color: #9b1c1c; font-weight: 600; }
+.alertas li.atencao { color: #7a5200; }
+footer { margin-top: 40px; font-size: .85rem; color: #6b7380; }

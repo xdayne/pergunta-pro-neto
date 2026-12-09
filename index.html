@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confere Pix · confira Pix e boleto antes de pagar</title>
+  <meta name="description" content="Cole um Pix copia e cola ou a linha digitável do boleto e veja quem recebe, o valor e sinais de golpe. Tudo no seu aparelho." />
+  <link rel="stylesheet" href="./src/web/estilo.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Confere Pix</h1>
+      <p>Cole o Pix "copia e cola" ou a linha digitável do boleto. Nada sai do seu aparelho.</p>
+    </header>
+    <label for="entrada">Código</label>
+    <textarea id="entrada" rows="4" placeholder="00020126… ou 34191.79001 01043…" autofocus></textarea>
+    <label for="esperado">Quem você espera que receba? <span class="opcional">(opcional)</span></label>
+    <input id="esperado" type="text" placeholder="Ex.: Loja do João" />
+    <button id="conferir" type="button">Conferir</button>
+    <section id="resultado" aria-live="polite"></section>
+    <footer>
+      Código aberto. Esta ferramenta ajuda, mas não substitui a conferência no app do seu banco.
+    </footer>
+  </main>
+  <script type="module" src="./src/web/main.ts"></script>
+</body>
+</html>

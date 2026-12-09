@@ -1,0 +1,32 @@
+{
+  "name": "confere-pix",
+  "version": "0.1.0",
+  "description": "Confira Pix copia e cola e boletos antes de pagar: recebedor, valor, banco e sinais de golpe. 100% no navegador.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.lib.json",
+    "build:site": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "pix",
+    "boleto",
+    "brcode",
+    "golpe",
+    "brasil",
+    "linha-digitavel"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ]
+}
