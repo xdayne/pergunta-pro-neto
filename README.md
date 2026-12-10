@@ -7,7 +7,7 @@ Recebeu um Pix ou boleto e ficou na dúvida? Com um toque, a pessoa manda para a
 
 Sem cadastro, sem senha e **sem servidor**: o pedido viaja dentro do próprio link do WhatsApp e nada fica guardado em lugar nenhum.
 
-Também dá para **conferir sozinho, na hora**: o app mostra para quem o dinheiro vai e os alertas antes de qualquer envio.
+Também dá para **conferir sozinho, na hora**: o app mostra para quem o dinheiro vai e os alertas antes de qualquer envio. E, se a pessoa de confiança estiver do lado, o app mostra um **QR Code** do pedido para ela abrir no próprio celular.
 
 | Quem pede | Conferir sozinho | Quem confere |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ npm run typecheck
 npm run build:lib  # biblioteca do motor em dist-lib/
 ```
 
-São 39 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
+São 40 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
 
 ## Estrutura
 

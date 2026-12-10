@@ -31,6 +31,11 @@
       <p id="erro-pedir" class="erro" role="alert"></p>
       <button id="perguntar" class="principal" type="button">Perguntar no WhatsApp</button>
       <button id="conferir-eu" class="secundario" type="button">Conferir eu mesmo agora</button>
+      <button id="mostrar-qr" class="secundario" type="button">Mostrar QR Code para quem está do meu lado</button>
+      <figure id="qr-pedido" hidden>
+        <div id="qr-imagem" role="img" aria-label="QR Code com o link do pedido de conferência"></div>
+        <figcaption>Peça para a pessoa apontar a câmera do celular. Ela vai ver a mesma conferência que o familiar veria.</figcaption>
+      </figure>
       <div id="resultado-proprio" hidden aria-live="polite">
         <h2>O que o código diz</h2>
         <div id="recomendacao-propria" class="caixa"></div>

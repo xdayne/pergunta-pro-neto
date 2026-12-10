@@ -1,4 +1,5 @@
 import { conferir, descricaoTipoChave } from "../conferencia/index.js";
+import qrcode from "qrcode-generator";
 import { decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -7,6 +8,14 @@ const moeda = (v?: number) => (v === undefined ? "a definir" : v.toLocaleString(
 
 function mostrar(id: string) {
   for (const s of document.querySelectorAll("main > section")) (s as HTMLElement).hidden = s.id !== id;
+}
+
+/** QR Code em SVG (nítido em qualquer tela). O texto vem do próprio link do pedido. */
+function qrSvg(texto: string): string {
+  const qr = qrcode(0, "M");
+  qr.addData(texto);
+  qr.make();
+  return qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
 }
 
 function telaPedir() {
@@ -47,6 +56,22 @@ function telaPedir() {
     }
     preencherAnalise(codigo, $<HTMLInputElement>("esperado").value.trim() || undefined, { rec: "recomendacao-propria", dados: "dados-proprios", alertas: "alertas-proprios" });
     $("resultado-proprio").hidden = false;
+  });
+
+  $("mostrar-qr").addEventListener("click", () => {
+    const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
+    const erro = $("erro-pedir");
+    erro.textContent = "";
+    try {
+      conferir(codigo);
+    } catch {
+      erro.textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto.";
+      $("qr-pedido").hidden = true;
+      return;
+    }
+    const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, em: new Date().toISOString() };
+    $("qr-imagem").innerHTML = qrSvg(linkDoPedido(location.href, pedido));
+    $("qr-pedido").hidden = false;
   });
 
   // Leitura de QR Code com a câmera, onde o navegador oferece BarcodeDetector (Chrome no Android)

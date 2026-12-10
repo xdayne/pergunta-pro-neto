@@ -72,6 +72,16 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     }
   }, 30_000);
 
+  it("mostra QR Code com o link do pedido", async () => {
+    const pix = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.goto(BASE);
+    await p.type("#codigo", pix);
+    await p.click("#mostrar-qr");
+    expect(await p.$eval("#qr-pedido", (e) => (e as HTMLElement).hidden)).toBe(false);
+    expect(await p.$$eval("#qr-imagem svg", (e) => e.length)).toBe(1);
+  }, 30_000);
+
   it("link quebrado mostra tela de erro amigável", async () => {
     const p = await navegador.newPage();
     await p.goto(`${BASE}#p=quebrado`);

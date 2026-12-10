@@ -30,5 +30,8 @@
     "linha-digitavel"
   ],
   "main": "dist-lib/index.js",
-  "types": "dist-lib/index.d.ts"
+  "types": "dist-lib/index.d.ts",
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
 }
