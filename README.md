@@ -1,5 +1,7 @@
 # Pergunta pro Neto
 
+[![CI](https://github.com/xdayne/pergunta-pro-neto/actions/workflows/ci.yml/badge.svg)](https://github.com/xdayne/pergunta-pro-neto/actions/workflows/ci.yml)
+
 > Este repositório junta dois projetos: o **Confere Pix** (o motor que lê Pix e boleto e aponta sinais de golpe)
 > e o **Pergunta pro Neto** (o app que leva essa conferência para a família). O histórico dos dois foi mantido.
 
