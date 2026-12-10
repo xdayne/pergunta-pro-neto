@@ -82,6 +82,32 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$$eval("#qr-imagem svg", (e) => e.length)).toBe(1);
   }, 30_000);
 
+  it("letra maior fica lembrada e o resultado pode ser ouvido", async () => {
+    const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.evaluateOnNewDocument(() => {
+      (window as unknown as { falado: string[] }).falado = [];
+      speechSynthesis.speak = (u: SpeechSynthesisUtterance) => void (window as unknown as { falado: string[] }).falado.push(`${u.lang}|${u.text}`);
+    });
+    await p.goto(BASE);
+    const tamanho = () => p.evaluate(() => getComputedStyle(document.documentElement).fontSize);
+    expect(await tamanho()).toBe("20px");
+    await p.click("#letra-maior");
+    expect(await tamanho()).toBe("26px");
+    await p.reload();
+    expect(await tamanho()).toBe("26px");
+    expect(await p.$eval("#letra-maior", (e) => e.getAttribute("aria-pressed"))).toBe("true");
+
+    await p.type("#codigo", golpe);
+    await p.type("#esperado", "Conta de luz");
+    await p.click("#conferir-eu");
+    await p.click("#ouvir-proprio");
+    const falado = await p.evaluate(() => (window as unknown as { falado: string[] }).falado);
+    expect(falado).toHaveLength(1);
+    expect(falado[0]).toMatch(/^pt-BR\|/);
+    expect(falado[0].length).toBeGreaterThan(30);
+  }, 30_000);
+
   it("link quebrado mostra tela de erro amigável", async () => {
     const p = await navegador.newPage();
     await p.goto(`${BASE}#p=quebrado`);

@@ -18,6 +18,36 @@ function qrSvg(texto: string): string {
   return qr.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
 }
 
+/** Lê em voz alta (pt-BR) a recomendação e os alertas, para quem enxerga pouco. */
+function ligarOuvir(botao: string, rec: string, alertas: string) {
+  const b = $(botao);
+  if (!("speechSynthesis" in window)) return;
+  b.hidden = false;
+  b.onclick = () => {
+    const partes = [$(rec).textContent ?? "", ...[...$(alertas).querySelectorAll("li")].map((li) => li.textContent ?? "")];
+    const fala = new SpeechSynthesisUtterance(partes.filter(Boolean).join(". "));
+    fala.lang = "pt-BR";
+    fala.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(fala);
+  };
+}
+
+/** Botão A+: aumenta a letra do app inteiro e lembra da escolha. */
+function ligarLetraMaior() {
+  const b = $("letra-maior");
+  const aplicar = (grande: boolean) => {
+    document.documentElement.classList.toggle("letra-grande", grande);
+    b.setAttribute("aria-pressed", String(grande));
+  };
+  aplicar(localStorage.getItem("letra") === "grande");
+  b.addEventListener("click", () => {
+    const grande = b.getAttribute("aria-pressed") !== "true";
+    localStorage.setItem("letra", grande ? "grande" : "normal");
+    aplicar(grande);
+  });
+}
+
 function telaPedir() {
   mostrar("tela-pedir");
   const quem = $<HTMLInputElement>("quem");
@@ -56,6 +86,7 @@ function telaPedir() {
     }
     preencherAnalise(codigo, $<HTMLInputElement>("esperado").value.trim() || undefined, { rec: "recomendacao-propria", dados: "dados-proprios", alertas: "alertas-proprios" });
     $("resultado-proprio").hidden = false;
+    ligarOuvir("ouvir-proprio", "recomendacao-propria", "alertas-proprios");
   });
 
   $("mostrar-qr").addEventListener("click", () => {
@@ -129,6 +160,7 @@ function telaConferir(p: Pedido) {
   mostrar("tela-conferir");
   $("titulo-conferir").textContent = `${p.quem} pediu sua ajuda antes de pagar`;
   preencherAnalise(p.codigo, p.esperado, { rec: "recomendacao", dados: "dados", alertas: "alertas" }, [["Pedido em", new Date(p.em).toLocaleString("pt-BR")]]);
+  ligarOuvir("ouvir", "recomendacao", "alertas");
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-veredito]")) {
     b.addEventListener("click", () => window.open(linkWhatsApp(mensagemResposta(b.dataset.veredito as Veredito, p)), "_blank", "noopener"));
@@ -136,6 +168,7 @@ function telaConferir(p: Pedido) {
 }
 
 function iniciar() {
+  ligarLetraMaior();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

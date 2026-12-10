@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./src/web/estilo.css" />
 </head>
 <body>
+  <div class="barra"><button id="letra-maior" class="secundario" type="button" aria-pressed="false">A+ Letra maior</button></div>
   <main id="app">
     <section id="tela-pedir" hidden>
       <h1>Antes de pagar, pergunte pra família</h1>
@@ -41,6 +42,7 @@
         <div id="recomendacao-propria" class="caixa"></div>
         <dl id="dados-proprios"></dl>
         <ul id="alertas-proprios"></ul>
+        <button id="ouvir-proprio" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
         <p class="opc">Na dúvida, pergunte no WhatsApp mesmo assim. Golpista tem pressa; a família, não.</p>
       </div>
     </section>
@@ -50,6 +52,7 @@
       <div id="recomendacao" class="caixa"></div>
       <dl id="dados"></dl>
       <ul id="alertas"></ul>
+      <button id="ouvir" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
       <p class="sub">O que você responde?</p>
       <div class="botoes">
         <button class="pode" data-veredito="pode" type="button">✅ Pode pagar</button>
