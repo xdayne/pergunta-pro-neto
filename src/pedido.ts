@@ -85,3 +85,22 @@ export function recomendacao(codigo: string, esperado?: string): { nivel: "perig
   if (alertas.some((a) => a.nivel === "atencao")) return { nivel: "atencao", texto: alertas.filter((a) => a.nivel === "atencao").map((a) => a.mensagem).join(" ") };
   return { nivel: "ok", texto: "Nenhum sinal de problema no código. Confira se a cobrança é esperada." };
 }
+
+/**
+ * Decide se uma leitura da câmera serve. QR Code: Pix ou link. Código de barras (ITF, o do boleto):
+ * só 44 dígitos com dígito verificador certo, porque uma leitura torta costuma vir com número faltando.
+ */
+export function aceitarLeitura(formato: string, valor: string): string | null {
+  const v = valor.trim();
+  if (formato === "qr_code") return v || null;
+  if (formato === "itf") {
+    if (!/^\d{44}$/.test(v)) return null;
+    try {
+      const r = conferir(v);
+      return r.tipo === "boleto" && r.resultado.valido ? v : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}

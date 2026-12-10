@@ -32,7 +32,7 @@ Idosa cola o Pix ──► app confere o código ──► link com o pedido no 
 Idosa recebe "NÃO PAGUE!" ◄── WhatsApp ◄── familiar toca em "Não pague" ◄── app mostra o alerta
 ```
 
-1. **Quem pede** cola o Pix "copia e cola" ou a linha do boleto (ou lê o QR Code com a câmera, no Android) e diz, se souber, para quem acha que está pagando.
+1. **Quem pede** cola o Pix "copia e cola" ou a linha do boleto (ou aponta a câmera, no Android: lê o QR Code do Pix e também o **código de barras do boleto impresso**, descartando leituras tortas pelo dígito verificador) e diz, se souber, para quem acha que está pagando.
 2. O app gera uma mensagem de WhatsApp com um resumo ("Pix para Joao Silva, R$ 187,40") e um link.
 3. **Quem confere** abre o link e vê recebedor, valor, banco, vencimento e os alertas do Confere Pix: código adulterado (CRC), chave de pessoa física, boleto vencido, dígitos que não conferem e, principalmente, **recebedor diferente de quem a pessoa esperava**.
 4. Um toque responde pelo WhatsApp.
@@ -126,7 +126,7 @@ tests/
 
 - [ ] Bot de WhatsApp Business para receber a resposta dentro do app.
 - [ ] Modo "conta de confiança": vários familiares, o primeiro que responder vale.
-- [ ] Ler foto de boleto impresso (OCR do código de barras).
+- [x] Ler o código de barras do boleto impresso com a câmera.
 - [ ] Parceria com cooperativas de crédito e associações de aposentados.
 
 ## Licença

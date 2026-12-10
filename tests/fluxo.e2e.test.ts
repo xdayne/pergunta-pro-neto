@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import puppeteer, { type Browser } from "puppeteer-core";
 import { type PreviewServer, preview } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { gerarPix } from "../src/conferencia/index.js";
+import { analisarBoleto, gerarPix } from "../src/conferencia/index.js";
 
 const chrome = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/chromium"].find((c) => c && existsSync(c));
 const BASE = "http://localhost:4174/";
@@ -106,6 +106,34 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(falado).toHaveLength(1);
     expect(falado[0]).toMatch(/^pt-BR\|/);
     expect(falado[0].length).toBeGreaterThan(30);
+  }, 30_000);
+
+  it("lê o código de barras do boleto com a câmera, ignorando leitura torta", async () => {
+    const barras = analisarBoleto("00190500954014481606906809350314337370000000100").codigoDeBarras;
+    const p = await navegador.newPage();
+    await p.evaluateOnNewDocument((barras: string) => {
+      let n = 0;
+      (window as unknown as { BarcodeDetector: unknown }).BarcodeDetector = class {
+        static async getSupportedFormats() { return ["qr_code", "itf", "ean_13"]; }
+        async detect() {
+          n++;
+          return n < 3 ? [{ format: "itf", rawValue: barras.slice(2) }] : [{ format: "itf", rawValue: barras }];
+        }
+      };
+      navigator.mediaDevices.getUserMedia = async () => {
+        const c = document.createElement("canvas");
+        c.getContext("2d")!.fillRect(0, 0, 10, 10);
+        return c.captureStream();
+      };
+    }, barras);
+    await p.goto(BASE);
+    expect(await p.$eval("#ler-qr", (e) => (e as HTMLElement).hidden)).toBe(false);
+    await p.click("#ler-qr");
+    await p.waitForFunction(() => (document.getElementById("codigo") as HTMLTextAreaElement).value.length === 44);
+    expect(await p.$eval("#codigo", (e) => (e as HTMLTextAreaElement).value)).toBe(barras);
+    expect(await p.$eval("#camera", (e) => (e as HTMLElement).hidden)).toBe(true);
+    await p.click("#conferir-eu");
+    expect(await p.$eval("#dados-proprios", (e) => e.textContent)).toContain("Banco do Brasil");
   }, 30_000);
 
   it("link quebrado mostra tela de erro amigável", async () => {

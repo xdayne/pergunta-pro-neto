@@ -1,6 +1,6 @@
 import { conferir, descricaoTipoChave } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
-import { decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
+import { aceitarLeitura, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (t: string) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -105,24 +105,36 @@ function telaPedir() {
     $("qr-pedido").hidden = false;
   });
 
-  // Leitura de QR Code com a câmera, onde o navegador oferece BarcodeDetector (Chrome no Android)
-  const Detector = (window as unknown as { BarcodeDetector?: new (o: object) => { detect(v: HTMLVideoElement): Promise<{ rawValue: string }[]> } }).BarcodeDetector;
+  // Leitura com a câmera onde o navegador oferece BarcodeDetector (Chrome no Android):
+  // QR Code do Pix e código de barras do boleto impresso (formato ITF).
+  type Leitor = { detect(v: HTMLVideoElement): Promise<{ rawValue: string; format: string }[]> };
+  const Detector = (window as unknown as {
+    BarcodeDetector?: { new (o: object): Leitor; getSupportedFormats?(): Promise<string[]> };
+  }).BarcodeDetector;
   if (Detector && navigator.mediaDevices) {
     const botao = $("ler-qr");
     botao.hidden = false;
     botao.addEventListener("click", async () => {
       const video = $<HTMLVideoElement>("camera");
+      const dica = $("dica-camera");
+      const suportados = (await Detector.getSupportedFormats?.().catch(() => [])) ?? [];
+      const formatos = ["qr_code", "itf"].filter((f) => !suportados.length || suportados.includes(f));
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
       video.srcObject = stream;
       video.hidden = false;
+      dica.hidden = false;
       await video.play();
-      const det = new Detector({ formats: ["qr_code"] });
+      const det = new Detector({ formats: formatos });
       const ler = async () => {
-        const [r] = await det.detect(video).catch(() => []);
-        if (r?.rawValue) {
-          $<HTMLTextAreaElement>("codigo").value = r.rawValue;
+        const leituras = await det.detect(video).catch(() => []);
+        const ok = leituras.map((l) => aceitarLeitura(l.format, l.rawValue)).find(Boolean);
+        if (ok) {
+          $<HTMLTextAreaElement>("codigo").value = ok;
           for (const t of stream.getTracks()) t.stop();
           video.hidden = true;
+          dica.hidden = true;
+          $("erro-pedir").textContent = "";
+          $("codigo").dispatchEvent(new Event("input"));
           return;
         }
         requestAnimationFrame(ler);
