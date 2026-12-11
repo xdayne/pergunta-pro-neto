@@ -104,3 +104,24 @@ export function aceitarLeitura(formato: string, valor: string): string | null {
   }
   return null;
 }
+
+export interface Contato {
+  nome: string;
+  telefone: string;
+}
+
+export const MAX_CONTATOS = 3;
+
+/** Até 3 pessoas de confiança, com WhatsApp válido (DDD + número), sem repetir o mesmo número. */
+export function contatosValidos(lista: Contato[]): Contato[] {
+  const vistos = new Set<string>();
+  const saida: Contato[] = [];
+  for (const c of lista) {
+    const num = c.telefone.replace(/\D/g, "");
+    if (num.length < 10 || num.length > 13 || vistos.has(num)) continue;
+    vistos.add(num);
+    saida.push({ nome: c.nome.trim() || `Contato ${saida.length + 1}`, telefone: num });
+    if (saida.length === MAX_CONTATOS) break;
+  }
+  return saida;
+}

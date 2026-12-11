@@ -125,7 +125,7 @@ tests/
 ## Próximos passos
 
 - [ ] Bot de WhatsApp Business para receber a resposta dentro do app.
-- [ ] Modo "conta de confiança": vários familiares, o primeiro que responder vale.
+- [x] Até 3 pessoas de confiança: na hora de perguntar, a pessoa escolhe quem (o neto pode estar no trabalho, a filha não).
 - [x] Ler o código de barras do boleto impresso com a câmera.
 - [ ] Parceria com cooperativas de crédito e associações de aposentados.
 

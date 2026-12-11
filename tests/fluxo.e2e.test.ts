@@ -136,6 +136,32 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$eval("#dados-proprios", (e) => e.textContent)).toContain("Banco do Brasil");
   }, 30_000);
 
+  it("com duas pessoas de confiança, escolhe para quem perguntar e lembra dos contatos", async () => {
+    const pix = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.goto(BASE);
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
+    await p.evaluate(() => {
+      (window as unknown as { abertos: string[] }).abertos = [];
+      window.open = ((url: string) => { (window as unknown as { abertos: string[] }).abertos.push(url); return null; }) as typeof window.open;
+    });
+    await p.type("#codigo", pix);
+    await p.type("#quem", "Vó Maria");
+    await p.type("#nome-1", "Neto João");
+    await p.type("#telefone", "11988887777");
+    await p.type("#nome-2", "Filha Ana");
+    await p.type("#telefone-2", "21966665555");
+    await p.click("#perguntar");
+    expect(await p.evaluate(() => (window as unknown as { abertos: string[] }).abertos.length)).toBe(0);
+    expect(await p.$$eval("#botoes-contato button", (b) => b.map((x) => x.textContent))).toEqual(["Perguntar para Neto João", "Perguntar para Filha Ana"]);
+    await p.click("#botoes-contato button:nth-child(2)");
+    const [url] = await p.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
+    expect(url).toMatch(/^https:\/\/wa\.me\/21966665555\?text=/);
+    await p.reload();
+    expect(await p.$eval("#telefone-2", (e) => (e as HTMLInputElement).value)).toBe("21966665555");
+  }, 30_000);
+
   it("link quebrado mostra tela de erro amigável", async () => {
     const p = await navegador.newPage();
     await p.goto(`${BASE}#p=quebrado`);

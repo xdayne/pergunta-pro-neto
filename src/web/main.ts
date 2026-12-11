@@ -1,6 +1,6 @@
 import { conferir, descricaoTipoChave } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
-import { aceitarLeitura, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
+import { aceitarLeitura, contatosValidos, decodificar, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (t: string) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -51,9 +51,18 @@ function ligarLetraMaior() {
 function telaPedir() {
   mostrar("tela-pedir");
   const quem = $<HTMLInputElement>("quem");
-  const tel = $<HTMLInputElement>("telefone");
+  const campos = [1, 2, 3].map((i) => ({
+    nome: $<HTMLInputElement>(`nome-${i}`),
+    tel: $<HTMLInputElement>(i === 1 ? "telefone" : `telefone-${i}`),
+  }));
   quem.value = localStorage.getItem("quem") ?? "";
-  tel.value = localStorage.getItem("telefone") ?? "";
+  // Compatível com a versão antiga, que guardava um telefone só.
+  const salvos: Contato[] = JSON.parse(localStorage.getItem("contatos") ?? "null") ?? [{ nome: "", telefone: localStorage.getItem("telefone") ?? "" }];
+  salvos.forEach((c, i) => {
+    if (!campos[i]) return;
+    campos[i].nome.value = c.nome;
+    campos[i].tel.value = c.telefone;
+  });
   if (!quem.value) $<HTMLDetailsElement>("config").open = true;
 
   $("perguntar").addEventListener("click", () => {
@@ -67,10 +76,28 @@ function telaPedir() {
       return;
     }
     localStorage.setItem("quem", quem.value.trim());
-    localStorage.setItem("telefone", tel.value.trim());
+    const digitados = campos.map((c) => ({ nome: c.nome.value, telefone: c.tel.value }));
+    localStorage.setItem("contatos", JSON.stringify(digitados));
+    const contatos = contatosValidos(digitados);
     const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, em: new Date().toISOString() };
     const link = linkDoPedido(location.href, pedido);
-    window.open(linkWhatsApp(mensagemPedido(pedido, link), tel.value), "_blank", "noopener");
+    const enviar = (telefone?: string) => window.open(linkWhatsApp(mensagemPedido(pedido, link), telefone), "_blank", "noopener");
+    if (contatos.length <= 1) {
+      enviar(contatos[0]?.telefone ?? campos[0].tel.value);
+      return;
+    }
+    const caixa = $("botoes-contato");
+    caixa.innerHTML = "";
+    for (const c of contatos) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "secundario";
+      b.textContent = `Perguntar para ${c.nome}`;
+      b.addEventListener("click", () => enviar(c.telefone));
+      caixa.append(b);
+    }
+    $("escolher-contato").hidden = false;
+    (caixa.firstElementChild as HTMLButtonElement).focus();
   });
 
   $("conferir-eu").addEventListener("click", () => {

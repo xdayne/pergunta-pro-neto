@@ -23,15 +23,31 @@
       <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
       <input id="esperado" type="text" placeholder="Ex.: Conta de luz, Farmácia do Zé" />
       <details id="config">
-        <summary>Seu nome e o WhatsApp do familiar</summary>
+        <summary>Seu nome e quem vai conferir</summary>
         <label for="quem">Seu nome</label>
         <input id="quem" type="text" placeholder="Ex.: Vó Maria" autocomplete="name" />
-        <label for="telefone">WhatsApp de quem vai conferir <span class="opc">(com DDD)</span></label>
-        <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
-        <p class="opc">Fica salvo só neste celular.</p>
+        <fieldset class="contato"><legend>Pessoa de confiança 1</legend>
+          <label for="nome-1">Nome <span class="opc">(opcional)</span></label>
+          <input id="nome-1" type="text" placeholder="Ex.: Neto João" />
+          <label for="telefone">WhatsApp <span class="opc">(com DDD)</span></label>
+          <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
+        </fieldset>
+        <fieldset class="contato"><legend>Pessoa de confiança 2 <span class="opc">(opcional)</span></legend>
+          <label for="nome-2">Nome</label><input id="nome-2" type="text" placeholder="Ex.: Filha Ana" />
+          <label for="telefone-2">WhatsApp</label><input id="telefone-2" type="tel" placeholder="(11) 99999-9999" />
+        </fieldset>
+        <fieldset class="contato"><legend>Pessoa de confiança 3 <span class="opc">(opcional)</span></legend>
+          <label for="nome-3">Nome</label><input id="nome-3" type="text" />
+          <label for="telefone-3">WhatsApp</label><input id="telefone-3" type="tel" placeholder="(11) 99999-9999" />
+        </fieldset>
+        <p class="opc">Fica salvo só neste celular. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
       </details>
       <p id="erro-pedir" class="erro" role="alert"></p>
       <button id="perguntar" class="principal" type="button">Perguntar no WhatsApp</button>
+      <div id="escolher-contato" hidden>
+        <p id="titulo-escolha"><strong>Para quem perguntar?</strong></p>
+        <div id="botoes-contato" role="group" aria-labelledby="titulo-escolha"></div>
+      </div>
       <button id="conferir-eu" class="secundario" type="button">Conferir eu mesmo agora</button>
       <button id="mostrar-qr" class="secundario" type="button">Mostrar QR Code para quem está do meu lado</button>
       <figure id="qr-pedido" hidden>
