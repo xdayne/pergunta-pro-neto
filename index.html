@@ -79,13 +79,31 @@
       <p class="opc">A resposta vai pelo seu WhatsApp. Nada fica guardado neste site.</p>
     </section>
 
+    <section id="tela-treino" hidden>
+      <h1>Treino: golpe ou não?</h1>
+      <p class="sub">Situações inventadas para praticar. Nenhum desses códigos leva dinheiro a ninguém.</p>
+      <p id="treino-contador" class="opc"></p>
+      <div class="caixa atencao" id="treino-situacao"></div>
+      <h2>O que o código diz</h2>
+      <div id="treino-rec" class="caixa"></div>
+      <dl id="treino-dados"></dl>
+      <ul id="treino-alertas"></ul>
+      <div id="treino-botoes" class="botoes">
+        <button type="button" class="pode" data-pagaria="sim">Eu pagaria</button>
+        <button type="button" class="nao" data-pagaria="nao">Eu não pagaria</button>
+      </div>
+      <p id="treino-resposta" class="caixa" hidden aria-live="polite"></p>
+      <button id="treino-proximo" class="principal" type="button" hidden>Próxima situação</button>
+      <a href="./">Voltar</a>
+    </section>
+
     <section id="tela-erro" hidden>
       <h1>Não consegui abrir este pedido</h1>
       <p id="erro-link"></p>
       <a href="./">Fazer um novo pedido</a>
     </section>
   </main>
-  <footer>Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="#treino">Treinar: golpe ou não?</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

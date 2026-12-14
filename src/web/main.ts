@@ -1,5 +1,6 @@
 import { conferir, descricaoTipoChave } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
+import { CASOS, corrigir } from "../treino.js";
 import { aceitarLeitura, contatosValidos, decodificar, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -206,8 +207,48 @@ function telaConferir(p: Pedido) {
   }
 }
 
+function telaTreino() {
+  mostrar("tela-treino");
+  let i = 0;
+  let acertos = 0;
+  const mostrarCaso = () => {
+    const c = CASOS[i];
+    $("treino-contador").textContent = `Situação ${i + 1} de ${CASOS.length}`;
+    $("treino-situacao").textContent = c.situacao;
+    preencherAnalise(c.codigo, c.esperado, { rec: "treino-rec", dados: "treino-dados", alertas: "treino-alertas" });
+    $("treino-botoes").hidden = false;
+    $("treino-resposta").hidden = true;
+    $("treino-proximo").hidden = true;
+  };
+  for (const b of document.querySelectorAll<HTMLButtonElement>("[data-pagaria]")) {
+    b.addEventListener("click", () => {
+      const r = corrigir(CASOS[i], b.dataset.pagaria === "sim");
+      if (r.acertou) acertos++;
+      const caixa = $("treino-resposta");
+      caixa.className = `caixa ${r.acertou ? "ok" : "perigo"}`;
+      caixa.textContent = r.texto;
+      caixa.hidden = false;
+      $("treino-botoes").hidden = true;
+      const prox = $("treino-proximo");
+      prox.textContent = i + 1 < CASOS.length ? "Próxima situação" : "Ver resultado";
+      prox.hidden = false;
+      prox.focus();
+    });
+  }
+  $("treino-proximo").addEventListener("click", () => {
+    if (++i < CASOS.length) return mostrarCaso();
+    $("treino-situacao").textContent = `Você acertou ${acertos} de ${CASOS.length}. Na vida real, na dúvida, pergunte para a família antes de pagar.`;
+    for (const id of ["treino-rec", "treino-dados", "treino-alertas"]) $(id).innerHTML = "";
+    $("treino-rec").className = "";
+    $("treino-resposta").hidden = true;
+    $("treino-proximo").hidden = true;
+  });
+  mostrarCaso();
+}
+
 function iniciar() {
   ligarLetraMaior();
+  if (location.hash === "#treino") return telaTreino();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
@@ -222,4 +263,6 @@ function iniciar() {
   }
 }
 
+// Links internos (#treino, voltar) trocam só o hash: recarrega para começar a tela do zero.
+window.addEventListener("hashchange", () => location.reload());
 iniciar();

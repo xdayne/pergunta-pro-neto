@@ -162,6 +162,23 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$eval("#telefone-2", (e) => (e as HTMLInputElement).value)).toBe("21966665555");
   }, 30_000);
 
+  it("treino: mostra a situação, corrige a resposta e dá o placar", async () => {
+    const p = await navegador.newPage();
+    await p.goto(BASE);
+    await p.click('footer a[href="#treino"]');
+    await p.waitForFunction(() => !(document.getElementById("tela-treino") as HTMLElement).hidden);
+    expect(await p.$eval("#treino-rec", (e) => e.className)).toContain("perigo");
+    await p.click('[data-pagaria="sim"]');
+    expect(await p.$eval("#treino-resposta", (e) => e.textContent)).toMatch(/^Cuidado: era golpe/);
+    await p.click("#treino-proximo");
+    await p.click('[data-pagaria="sim"]');
+    expect(await p.$eval("#treino-resposta", (e) => e.textContent)).toMatch(/^Acertou!/);
+    await p.click("#treino-proximo");
+    await p.click('[data-pagaria="nao"]');
+    await p.click("#treino-proximo");
+    expect(await p.$eval("#treino-situacao", (e) => e.textContent)).toContain("Você acertou 2 de 3");
+  }, 30_000);
+
   it("link quebrado mostra tela de erro amigável", async () => {
     const p = await navegador.newPage();
     await p.goto(`${BASE}#p=quebrado`);
