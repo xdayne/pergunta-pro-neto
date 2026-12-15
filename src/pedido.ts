@@ -11,6 +11,8 @@ export interface Pedido {
   quem: string;
   /** Para quem a pessoa acha que está pagando (opcional) */
   esperado?: string;
+  /** Quanto a pessoa acha que vai pagar (opcional) */
+  valorEsperado?: number;
   /** Data do pedido, ISO */
   em: string;
 }
@@ -26,19 +28,20 @@ const deBase64Url = (t: string) => {
 };
 
 export function codificar(p: Pedido): string {
-  return paraBase64Url(JSON.stringify({ c: p.codigo, q: p.quem, e: p.esperado, t: p.em }));
+  return paraBase64Url(JSON.stringify({ c: p.codigo, q: p.quem, e: p.esperado, v: p.valorEsperado, t: p.em }));
 }
 
 export function decodificar(hash: string): Pedido {
   const bruto = hash.replace(/^#/, "").replace(/^p=/, "");
-  let d: { c?: unknown; q?: unknown; e?: unknown; t?: unknown };
+  let d: { c?: unknown; q?: unknown; e?: unknown; v?: unknown; t?: unknown };
   try {
     d = JSON.parse(deBase64Url(bruto));
   } catch {
     throw new Error("Link inválido ou incompleto.");
   }
   if (typeof d.c !== "string" || typeof d.q !== "string" || typeof d.t !== "string") throw new Error("Link inválido ou incompleto.");
-  return { codigo: d.c, quem: d.q.slice(0, 40), esperado: typeof d.e === "string" ? d.e.slice(0, 60) : undefined, em: d.t };
+  const v = typeof d.v === "number" && Number.isFinite(d.v) && d.v > 0 ? d.v : undefined;
+  return { codigo: d.c, quem: d.q.slice(0, 40), esperado: typeof d.e === "string" ? d.e.slice(0, 60) : undefined, valorEsperado: v, em: d.t };
 }
 
 export function linkDoPedido(base: string, p: Pedido): string {
@@ -71,14 +74,37 @@ export function linkWhatsApp(texto: string, telefone?: string): string {
   return `https://wa.me/${num ?? ""}?text=${encodeURIComponent(texto)}`;
 }
 
+/** "187,40", "R$ 1.234,56" ou "50" viram número; vazio ou bobagem vira undefined. */
+export function lerValor(texto: string): number | undefined {
+  const limpo = texto.replace(/[R$\s]/g, "");
+  if (!limpo) return undefined;
+  const n = Number(limpo.includes(",") ? limpo.replace(/\./g, "").replace(",", ".") : limpo);
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : undefined;
+}
+
+const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
 /** Recomendação automática para mostrar ao familiar (ele decide). */
-export function recomendacao(codigo: string, esperado?: string): { nivel: "perigo" | "atencao" | "ok"; texto: string } {
+export function recomendacao(codigo: string, esperado?: string, valorEsperado?: number): { nivel: "perigo" | "atencao" | "ok"; texto: string } {
   const r = conferir(codigo);
   const alertas = r.resultado.alertas;
   if (r.tipo === "pix" && esperado && r.resultado.nomeRecebedor) {
     const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (!norm(r.resultado.nomeRecebedor).includes(norm(esperado).slice(0, 5)) && !norm(esperado).includes(norm(r.resultado.nomeRecebedor).slice(0, 5))) {
       return { nivel: "perigo", texto: `O dinheiro vai para "${r.resultado.nomeRecebedor}", mas ${"a pessoa"} acha que é para "${esperado}".` };
+    }
+  }
+  if (valorEsperado) {
+    const cobrado = r.resultado.valor;
+    if (cobrado === undefined) {
+      return { nivel: "atencao", texto: `O código não traz valor: ele será digitado na hora. Confira que é ${reais(valorEsperado)}.` };
+    }
+    const diferenca = Math.abs(cobrado - valorEsperado);
+    if (diferenca > Math.max(0.01, valorEsperado * 0.01)) {
+      return {
+        nivel: cobrado > valorEsperado ? "perigo" : "atencao",
+        texto: `O código cobra ${reais(cobrado)}, mas ${"a pessoa"} esperava ${reais(valorEsperado)}.`,
+      };
     }
   }
   if (alertas.some((a) => a.nivel === "perigo")) return { nivel: "perigo", texto: alertas.find((a) => a.nivel === "perigo")!.mensagem };

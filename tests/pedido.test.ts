@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gerarPix } from "../src/conferencia/index.js";
-import { codificar, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, resumo, type Pedido } from "../src/pedido.js";
+import { codificar, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, lerValor, recomendacao, resumo, type Pedido } from "../src/pedido.js";
 
 const pixLuz = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
 const pedido: Pedido = { codigo: pixLuz, quem: "Vó Maria", esperado: "Conta de luz", em: "2026-12-09T15:00:00.000Z" };
@@ -61,5 +61,34 @@ describe("recomendação ao familiar", () => {
   it("perigo quando o código foi adulterado", () => {
     const adulterado = pixLuz.replace("Energia Paulista SA", "Energia Paulista SB");
     expect(recomendacao(adulterado).nivel).toBe("perigo");
+  });
+});
+
+describe("valor esperado", () => {
+  it("lê valor digitado do jeito brasileiro", () => {
+    expect(lerValor("187,40")).toBe(187.4);
+    expect(lerValor("R$ 1.234,56")).toBe(1234.56);
+    expect(lerValor("50")).toBe(50);
+    expect(lerValor("")).toBeUndefined();
+    expect(lerValor("abc")).toBeUndefined();
+  });
+
+  it("perigo se cobra mais que o esperado, atenção se cobra menos, ok se bate", () => {
+    const pix = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 1874 });
+    const r = recomendacao(pix, "Energia Paulista", 187.4);
+    expect(r.nivel).toBe("perigo");
+    expect(r.texto.replace(/\s/g, " ")).toContain("R$ 1.874,00");
+    expect(recomendacao(pix, "Energia Paulista", 2000).nivel).toBe("atencao");
+    expect(recomendacao(pix, "Energia Paulista", 1874).nivel).toBe("ok");
+  });
+
+  it("Pix sem valor pede para conferir na hora", () => {
+    const semValor = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO" });
+    expect(recomendacao(semValor, undefined, 50).texto.replace(/\s/g, " ")).toContain("R$ 50,00");
+  });
+
+  it("valor esperado viaja no link", () => {
+    const p = { codigo: "x", quem: "Vó", valorEsperado: 187.4, em: "2026-12-15T00:00:00Z" };
+    expect(decodificar(linkDoPedido("https://a/", p).split("#")[1]).valorEsperado).toBe(187.4);
   });
 });
