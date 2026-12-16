@@ -82,6 +82,27 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$$eval("#qr-imagem svg", (e) => e.length)).toBe(1);
   }, 30_000);
 
+  it("contraste alto liga sozinho se o celular pede, e a escolha fica lembrada", async () => {
+    const p = await navegador.newPage();
+    await p.emulateMediaFeatures([{ name: "prefers-contrast", value: "more" }]);
+    await p.goto(BASE);
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
+    const fundo = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+    expect(await fundo()).toBe("rgb(0, 0, 0)");
+    expect(await p.$eval("#contraste", (e) => e.getAttribute("aria-pressed"))).toBe("true");
+    await p.click("#contraste");
+    expect(await fundo()).toBe("rgb(255, 255, 255)");
+    await p.emulateMediaFeatures([{ name: "prefers-contrast", value: "no-preference" }]);
+    await p.reload();
+    expect(await fundo()).toBe("rgb(255, 255, 255)");
+    await p.click("#contraste");
+    await p.reload();
+    expect(await fundo()).toBe("rgb(0, 0, 0)");
+    await p.evaluate(() => localStorage.clear());
+    await p.close();
+  });
+
   it("letra maior fica lembrada e o resultado pode ser ouvido", async () => {
     const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
     const p = await navegador.newPage();

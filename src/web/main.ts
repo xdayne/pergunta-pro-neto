@@ -34,19 +34,29 @@ function ligarOuvir(botao: string, rec: string, alertas: string) {
   };
 }
 
-/** Botão A+: aumenta a letra do app inteiro e lembra da escolha. */
-function ligarLetraMaior() {
-  const b = $("letra-maior");
-  const aplicar = (grande: boolean) => {
-    document.documentElement.classList.toggle("letra-grande", grande);
-    b.setAttribute("aria-pressed", String(grande));
+/** Botão liga/desliga de aparência (letra maior, contraste alto) que lembra da escolha. */
+function ligarAlternancia(id: string, classe: string, chave: string, padrao: () => boolean) {
+  const b = $(id);
+  const aplicar = (ligado: boolean) => {
+    document.documentElement.classList.toggle(classe, ligado);
+    b.setAttribute("aria-pressed", String(ligado));
   };
-  aplicar(localStorage.getItem("letra") === "grande");
+  const salvo = localStorage.getItem(chave);
+  aplicar(salvo === null ? padrao() : salvo === "sim");
   b.addEventListener("click", () => {
-    const grande = b.getAttribute("aria-pressed") !== "true";
-    localStorage.setItem("letra", grande ? "grande" : "normal");
-    aplicar(grande);
+    const ligado = b.getAttribute("aria-pressed") !== "true";
+    localStorage.setItem(chave, ligado ? "sim" : "nao");
+    aplicar(ligado);
   });
+}
+
+function ligarLetraMaior() {
+  // compatível com a escolha gravada nas versões antigas ("grande"/"normal")
+  const antigo = localStorage.getItem("letra");
+  if (antigo === "grande" || antigo === "normal") localStorage.setItem("letra", antigo === "grande" ? "sim" : "nao");
+  ligarAlternancia("letra-maior", "letra-grande", "letra", () => false);
+  // Contraste alto: começa ligado se o celular já pede mais contraste.
+  ligarAlternancia("contraste", "contraste-alto", "contraste", () => matchMedia("(prefers-contrast: more)").matches);
 }
 
 function telaPedir() {

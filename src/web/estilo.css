@@ -35,3 +35,21 @@ footer { text-align: center; font-size: .8rem; color: #444; padding: 16px; }
 
 fieldset.contato { border: 2px solid #ddd; border-radius: 10px; margin: 14px 0 0; padding: 4px 12px 12px; }
 fieldset.contato legend { font-weight: 700; padding: 0 4px; }
+
+/* Contraste alto: fundo preto, letras brancas e amarelas, bordas grossas (baixa visão, sol forte na tela) */
+:root.contraste-alto { background: #000; color: #fff; }
+.contraste-alto .opc, .contraste-alto dt, .contraste-alto footer { color: #e6e6e6; }
+.contraste-alto a { color: #ffe14d; }
+.contraste-alto textarea, .contraste-alto input { background: #000; color: #fff; border: 3px solid #fff; }
+.contraste-alto textarea:focus, .contraste-alto input:focus, .contraste-alto button:focus-visible, .contraste-alto summary:focus-visible { outline: 4px solid #ffe14d; }
+.contraste-alto .principal { background: #ffe14d; color: #000; }
+.contraste-alto .secundario, .contraste-alto .botoes .ligar { background: #000; color: #fff; border: 3px solid #fff; }
+.contraste-alto .barra button[aria-pressed="true"] { background: #fff; color: #000; }
+.contraste-alto .botoes .pode { background: #7dffc7; color: #000; }
+.contraste-alto .botoes .nao { background: #ff9b9b; color: #000; }
+.contraste-alto details, .contraste-alto fieldset.contato { border-color: #fff; }
+.contraste-alto .caixa { background: #000; }
+.contraste-alto .caixa.perigo { color: #ffb3b3; border-color: #ff6b6b; }
+.contraste-alto .caixa.atencao { color: #ffe14d; border-color: #ffe14d; }
+.contraste-alto .caixa.ok { color: #9dffd8; border-color: #7dffc7; }
+.contraste-alto .erro { color: #ffb3b3; }

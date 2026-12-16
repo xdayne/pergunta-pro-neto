@@ -13,7 +13,7 @@ Também dá para **conferir sozinho, na hora**: o app mostra para quem o dinheir
 
 **Modo treino** (`#treino`, link no rodapé): três situações inventadas (a "conta de luz" que vai para um CPF, a conta verdadeira no app da companhia e o golpe do "número novo") com códigos gerados no próprio app. A pessoa responde "pagaria ou não", vê o que o app mostra e aprende o porquê. Bom para oficinas em centros de convivência e UBS. Nenhum código do treino leva dinheiro a ninguém.
 
-Feito para quem enxerga pouco: o botão **A+ Letra maior** aumenta o app inteiro (e fica lembrado), e o **🔊 Ouvir o resultado** lê em voz alta para quem o dinheiro vai e os alertas.
+Feito para quem enxerga pouco: o botão **A+ Letra maior** aumenta o app inteiro (e fica lembrado), o **◐ Contraste alto** troca para fundo preto com letras brancas e amarelas, bom para baixa visão e para sol forte na tela (liga sozinho quando o celular já está configurado para mais contraste), e o **🔊 Ouvir o resultado** lê em voz alta para quem o dinheiro vai e os alertas.
 
 | Quem pede | Conferir sozinho | Quem confere |
 | --- | --- | --- |
