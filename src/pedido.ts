@@ -2,7 +2,7 @@
  * Um "pedido de conferência" viaja dentro do próprio link (no #hash), então não existe servidor:
  * nada fica guardado em lugar nenhum, e o link só é visto por quem recebe a mensagem.
  */
-import { conferir } from "./conferencia/index.js";
+import { conferir, MAX_MENSAGEM, sinaisDeGolpe } from "./conferencia/index.js";
 
 export interface Pedido {
   /** Pix copia e cola ou linha digitável */
@@ -13,6 +13,8 @@ export interface Pedido {
   esperado?: string;
   /** Quanto a pessoa acha que vai pagar (opcional) */
   valorEsperado?: number;
+  /** Mensagem que veio junto com a cobrança (opcional), para checar sinais de golpe */
+  mensagem?: string;
   /** Data do pedido, ISO */
   em: string;
 }
@@ -28,12 +30,12 @@ const deBase64Url = (t: string) => {
 };
 
 export function codificar(p: Pedido): string {
-  return paraBase64Url(JSON.stringify({ c: p.codigo, q: p.quem, e: p.esperado, v: p.valorEsperado, t: p.em }));
+  return paraBase64Url(JSON.stringify({ c: p.codigo, q: p.quem, e: p.esperado, v: p.valorEsperado, m: p.mensagem, t: p.em }));
 }
 
 export function decodificar(hash: string): Pedido {
   const bruto = hash.replace(/^#/, "").replace(/^p=/, "");
-  let d: { c?: unknown; q?: unknown; e?: unknown; v?: unknown; t?: unknown };
+  let d: { c?: unknown; q?: unknown; e?: unknown; v?: unknown; m?: unknown; t?: unknown };
   try {
     d = JSON.parse(deBase64Url(bruto));
   } catch {
@@ -41,7 +43,7 @@ export function decodificar(hash: string): Pedido {
   }
   if (typeof d.c !== "string" || typeof d.q !== "string" || typeof d.t !== "string") throw new Error("Link inválido ou incompleto.");
   const v = typeof d.v === "number" && Number.isFinite(d.v) && d.v > 0 ? d.v : undefined;
-  return { codigo: d.c, quem: d.q.slice(0, 40), esperado: typeof d.e === "string" ? d.e.slice(0, 60) : undefined, valorEsperado: v, em: d.t };
+  return { codigo: d.c, quem: d.q.slice(0, 40), esperado: typeof d.e === "string" ? d.e.slice(0, 60) : undefined, valorEsperado: v, mensagem: typeof d.m === "string" ? d.m.slice(0, MAX_MENSAGEM) : undefined, em: d.t };
 }
 
 export function linkDoPedido(base: string, p: Pedido): string {
@@ -85,9 +87,13 @@ export function lerValor(texto: string): number | undefined {
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /** Recomendação automática para mostrar ao familiar (ele decide). */
-export function recomendacao(codigo: string, esperado?: string, valorEsperado?: number): { nivel: "perigo" | "atencao" | "ok"; texto: string } {
+export function recomendacao(codigo: string, esperado?: string, valorEsperado?: number, mensagem?: string): { nivel: "perigo" | "atencao" | "ok"; texto: string } {
   const r = conferir(codigo);
-  const alertas = r.resultado.alertas;
+  const sinais = mensagem ? sinaisDeGolpe(mensagem) : [];
+  if (sinais.length >= 2) {
+    return { nivel: "perigo", texto: `A mensagem que veio junto tem ${sinais.length} sinais de golpe. ${sinais[0].mensagem}` };
+  }
+  const alertas = [...sinais, ...r.resultado.alertas];
   if (r.tipo === "pix" && esperado && r.resultado.nomeRecebedor) {
     const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
     if (!norm(r.resultado.nomeRecebedor).includes(norm(esperado).slice(0, 5)) && !norm(esperado).includes(norm(r.resultado.nomeRecebedor).slice(0, 5))) {

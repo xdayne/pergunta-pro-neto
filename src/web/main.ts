@@ -1,4 +1,4 @@
-import { conferir, descricaoTipoChave } from "../conferencia/index.js";
+import { conferir, descricaoTipoChave, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -90,7 +90,7 @@ function telaPedir() {
     const digitados = campos.map((c) => ({ nome: c.nome.value, telefone: c.tel.value }));
     localStorage.setItem("contatos", JSON.stringify(digitados));
     const contatos = contatosValidos(digitados);
-    const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, valorEsperado: lerValor($<HTMLInputElement>("valor-esperado").value), em: new Date().toISOString() };
+    const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, valorEsperado: lerValor($<HTMLInputElement>("valor-esperado").value), mensagem: $<HTMLTextAreaElement>("mensagem").value.trim() || undefined, em: new Date().toISOString() };
     const link = linkDoPedido(location.href, pedido);
     const enviar = (telefone?: string) => window.open(linkWhatsApp(mensagemPedido(pedido, link), telefone), "_blank", "noopener");
     if (contatos.length <= 1) {
@@ -122,7 +122,7 @@ function telaPedir() {
       $("resultado-proprio").hidden = true;
       return;
     }
-    preencherAnalise(codigo, $<HTMLInputElement>("esperado").value.trim() || undefined, lerValor($<HTMLInputElement>("valor-esperado").value), { rec: "recomendacao-propria", dados: "dados-proprios", alertas: "alertas-proprios" });
+    preencherAnalise(codigo, $<HTMLInputElement>("esperado").value.trim() || undefined, lerValor($<HTMLInputElement>("valor-esperado").value), { rec: "recomendacao-propria", dados: "dados-proprios", alertas: "alertas-proprios" }, [], $<HTMLTextAreaElement>("mensagem").value.trim() || undefined);
     $("resultado-proprio").hidden = false;
     ligarOuvir("ouvir-proprio", "recomendacao-propria", "alertas-proprios");
   });
@@ -138,7 +138,7 @@ function telaPedir() {
       $("qr-pedido").hidden = true;
       return;
     }
-    const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, valorEsperado: lerValor($<HTMLInputElement>("valor-esperado").value), em: new Date().toISOString() };
+    const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, valorEsperado: lerValor($<HTMLInputElement>("valor-esperado").value), mensagem: $<HTMLTextAreaElement>("mensagem").value.trim() || undefined, em: new Date().toISOString() };
     $("qr-imagem").innerHTML = qrSvg(linkDoPedido(location.href, pedido));
     $("qr-pedido").hidden = false;
   });
@@ -183,8 +183,8 @@ function telaPedir() {
 }
 
 /** Mostra recebedor, valor, alertas e a recomendação. Usado por quem confere e por quem confere sozinho. */
-function preencherAnalise(codigo: string, esperado: string | undefined, valorEsperado: number | undefined, ids: { rec: string; dados: string; alertas: string }, extras: [string, string][] = []) {
-  const rec = recomendacao(codigo, esperado, valorEsperado);
+function preencherAnalise(codigo: string, esperado: string | undefined, valorEsperado: number | undefined, ids: { rec: string; dados: string; alertas: string }, extras: [string, string][] = [], mensagem?: string) {
+  const rec = recomendacao(codigo, esperado, valorEsperado, mensagem);
   const caixa = $(ids.rec);
   caixa.className = `caixa ${rec.nivel}`;
   caixa.textContent = rec.texto;
@@ -203,14 +203,16 @@ function preencherAnalise(codigo: string, esperado: string | undefined, valorEsp
   if (esperado) linhas.push(["Acha que é para", esperado]);
   if (valorEsperado) linhas.push(["Valor que esperava", moeda(valorEsperado)]);
   linhas.push(...extras);
+  const sinais = mensagem ? sinaisDeGolpe(mensagem) : [];
+  if (mensagem) linhas.push(["Mensagem recebida", mensagem]);
   $(ids.dados).innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-  $(ids.alertas).innerHTML = r.resultado.alertas.map((a) => `<li>${esc(a.mensagem)}</li>`).join("");
+  $(ids.alertas).innerHTML = [...sinais, ...r.resultado.alertas].map((a) => `<li>${esc(a.mensagem)}</li>`).join("");
 }
 
 function telaConferir(p: Pedido) {
   mostrar("tela-conferir");
   $("titulo-conferir").textContent = `${p.quem} pediu sua ajuda antes de pagar`;
-  preencherAnalise(p.codigo, p.esperado, p.valorEsperado, { rec: "recomendacao", dados: "dados", alertas: "alertas" }, [["Pedido em", new Date(p.em).toLocaleString("pt-BR")]]);
+  preencherAnalise(p.codigo, p.esperado, p.valorEsperado, { rec: "recomendacao", dados: "dados", alertas: "alertas" }, [["Pedido em", new Date(p.em).toLocaleString("pt-BR")]], p.mensagem);
   ligarOuvir("ouvir", "recomendacao", "alertas");
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-veredito]")) {

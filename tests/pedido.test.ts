@@ -92,3 +92,17 @@ describe("valor esperado", () => {
     expect(decodificar(linkDoPedido("https://a/", p).split("#")[1]).valorEsperado).toBe(187.4);
   });
 });
+
+describe("mensagem que veio junto", () => {
+  it("viaja no link e vira perigo com dois sinais, mesmo com código certo", () => {
+    const comMsg: Pedido = { ...pedido, mensagem: "Sua luz será cortada hoje! Pague imediatamente." };
+    const volta = decodificar(`#p=${codificar(comMsg)}`);
+    expect(volta.mensagem).toBe(comMsg.mensagem);
+    const r = recomendacao(volta.codigo, volta.esperado, undefined, volta.mensagem);
+    expect(r.nivel).toBe("perigo");
+    expect(r.texto).toContain("2 sinais de golpe");
+  });
+  it("sem mensagem, nada muda", () => {
+    expect(recomendacao(pixLuz, "Conta de luz", undefined, "").nivel).toBe(recomendacao(pixLuz, "Conta de luz").nivel);
+  });
+});

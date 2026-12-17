@@ -12,3 +12,4 @@ export function conferir(texto: string, hoje = new Date()) {
   if (ehBoleto(texto)) return { tipo: "boleto" as const, resultado: analisarBoleto(texto, hoje) };
   throw new Error("Não reconheci um Pix copia e cola nem uma linha digitável de boleto.");
 }
+export * from "./mensagem.js";
