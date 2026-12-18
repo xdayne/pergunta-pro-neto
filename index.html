@@ -121,13 +121,33 @@
       <a href="./">Voltar</a>
     </section>
 
+    <section id="tela-socorro" hidden>
+      <h1>Caí no golpe. E agora?</h1>
+      <p class="sub">Calma: dá para agir. As primeiras horas são as que mais ajudam a recuperar o dinheiro.</p>
+      <ol id="socorro-passos"></ol>
+      <h2>Monte o relato para o banco e o B.O.</h2>
+      <label for="socorro-codigo">Código que você pagou <span class="opc">(Pix copia e cola ou linha do boleto, se tiver)</span></label>
+      <textarea id="socorro-codigo" rows="3" autocomplete="off"></textarea>
+      <label for="socorro-quando">Quando pagou</label>
+      <input id="socorro-quando" type="datetime-local" />
+      <label for="socorro-valor">Quanto pagou <span class="opc">(se souber)</span></label>
+      <input id="socorro-valor" type="text" inputmode="decimal" placeholder="Ex.: 350,00" />
+      <label for="socorro-como">Como foi <span class="opc">(em poucas palavras)</span></label>
+      <textarea id="socorro-como" rows="3"></textarea>
+      <button id="socorro-gerar" class="principal" type="button">Montar o relato</button>
+      <pre id="socorro-relato" class="caixa atencao" hidden aria-live="polite"></pre>
+      <button id="socorro-copiar" class="secundario" type="button" hidden>Copiar o relato</button>
+      <p class="opc">Nada do que você escreve aqui sai do celular.</p>
+      <a href="./">Voltar</a>
+    </section>
+
     <section id="tela-erro" hidden>
       <h1>Não consegui abrir este pedido</h1>
       <p id="erro-link"></p>
       <a href="./">Fazer um novo pedido</a>
     </section>
   </main>
-  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

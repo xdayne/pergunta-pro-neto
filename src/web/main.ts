@@ -2,6 +2,7 @@ import { conferir, descricaoTipoChave, sinaisDeGolpe } from "../conferencia/inde
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
+import { passos, relato } from "../socorro.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -278,10 +279,36 @@ function telaPalavra() {
   $("palavra-imprimir").addEventListener("click", () => print());
 }
 
+function telaSocorro() {
+  mostrar("tela-socorro");
+  const lista = (tipo: Parameters<typeof passos>[0]) => ($("socorro-passos").innerHTML = passos(tipo).map((p) => `<li>${esc(p)}</li>`).join(""));
+  lista("pix");
+  const agora = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  $<HTMLInputElement>("socorro-quando").value = agora;
+  $("socorro-gerar").addEventListener("click", () => {
+    const r = relato({
+      codigo: $<HTMLTextAreaElement>("socorro-codigo").value.trim() || undefined,
+      quando: $<HTMLInputElement>("socorro-quando").value || agora,
+      valorPago: lerValor($<HTMLInputElement>("socorro-valor").value),
+      comoFoi: $<HTMLTextAreaElement>("socorro-como").value,
+    });
+    if (r.tipo === "boleto") lista("boleto");
+    const caixa = $("socorro-relato");
+    caixa.textContent = r.texto;
+    caixa.hidden = false;
+    $("socorro-copiar").hidden = false;
+  });
+  $("socorro-copiar").addEventListener("click", async () => {
+    await navigator.clipboard.writeText($("socorro-relato").textContent ?? "");
+    $("socorro-copiar").textContent = "Copiado";
+  });
+}
+
 function iniciar() {
   ligarLetraMaior();
   if (location.hash === "#treino") return telaTreino();
   if (location.hash === "#palavra") return telaPalavra();
+  if (location.hash === "#socorro") return telaSocorro();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

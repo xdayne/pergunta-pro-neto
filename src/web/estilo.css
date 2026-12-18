@@ -60,3 +60,6 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
   body > .barra, footer, #tela-palavra > :not(.cartao) { display: none !important; }
   .cartao { border: 3px dashed #000; background: #fff; color: #000; }
 }
+
+#socorro-relato { white-space: pre-wrap; font: inherit; }
+#socorro-passos li { margin: 8px 0; }
