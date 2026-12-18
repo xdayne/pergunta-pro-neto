@@ -101,13 +101,33 @@
       <a href="./">Voltar</a>
     </section>
 
+    <section id="tela-palavra" hidden>
+      <h1>Palavra-senha da família</h1>
+      <p class="sub">Golpista finge ser filho ou neto, diz que trocou de número e pede dinheiro com pressa.
+      Combine uma palavra com a família: quem pedir dinheiro tem que saber dizer.</p>
+      <div class="caixa ok cartao" id="palavra-cartao">
+        <p class="opc">Palavra da família</p>
+        <p id="palavra" class="palavra" aria-live="polite"></p>
+        <p>Pediu dinheiro em nome da família? Pergunte a palavra. Errou ou enrolou: é golpe. Desligue e ligue para o número antigo.</p>
+      </div>
+      <button id="palavra-outra" class="secundario" type="button">Sortear outra</button>
+      <label for="palavra-propria">Ou escreva a palavra de vocês</label>
+      <input id="palavra-propria" type="text" autocomplete="off" placeholder="Ex.: tatu goiaba" />
+      <p id="palavra-erro" class="erro" aria-live="polite"></p>
+      <button id="palavra-imprimir" class="principal" type="button">Imprimir o cartão</button>
+      <h2>Como usar</h2>
+      <ul id="palavra-dicas"></ul>
+      <p class="opc">A palavra não fica guardada neste celular nem em lugar nenhum.</p>
+      <a href="./">Voltar</a>
+    </section>
+
     <section id="tela-erro" hidden>
       <h1>Não consegui abrir este pedido</h1>
       <p id="erro-link"></p>
       <a href="./">Fazer um novo pedido</a>
     </section>
   </main>
-  <footer><a href="#treino">Treinar: golpe ou não?</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import { conferir, descricaoTipoChave, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
+import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -259,9 +260,28 @@ function telaTreino() {
   mostrarCaso();
 }
 
+function telaPalavra() {
+  mostrar("tela-palavra");
+  const alvo = $("palavra");
+  alvo.textContent = sortearPalavra();
+  $("palavra-dicas").innerHTML = DICAS.map((d) => `<li>${esc(d)}</li>`).join("");
+  $("palavra-outra").addEventListener("click", () => {
+    alvo.textContent = sortearPalavra();
+    $<HTMLInputElement>("palavra-propria").value = "";
+  });
+  $("palavra-propria").addEventListener("input", (e) => {
+    const texto = (e.target as HTMLInputElement).value;
+    const ok = palavraValida(texto);
+    $("palavra-erro").textContent = texto && !ok ? "Use pelo menos 6 letras, sem números." : "";
+    if (ok) alvo.textContent = ok;
+  });
+  $("palavra-imprimir").addEventListener("click", () => print());
+}
+
 function iniciar() {
   ligarLetraMaior();
   if (location.hash === "#treino") return telaTreino();
+  if (location.hash === "#palavra") return telaPalavra();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

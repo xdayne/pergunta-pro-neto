@@ -53,3 +53,10 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
 .contraste-alto .caixa.atencao { color: #ffe14d; border-color: #ffe14d; }
 .contraste-alto .caixa.ok { color: #9dffd8; border-color: #7dffc7; }
 .contraste-alto .erro { color: #ffb3b3; }
+
+.cartao { text-align: center; }
+.palavra { font-size: 2rem; font-weight: 800; text-transform: uppercase; margin: 4px 0 8px; letter-spacing: .03em; }
+@media print {
+  body > .barra, footer, #tela-palavra > :not(.cartao) { display: none !important; }
+  .cartao { border: 3px dashed #000; background: #fff; color: #000; }
+}
