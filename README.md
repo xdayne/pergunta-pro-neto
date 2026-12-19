@@ -99,6 +99,14 @@ if (r.tipo === "pix") {
 
 Os testes do motor usam o exemplo oficial do Manual de Padrões para Iniciação do Pix, do Banco Central, e um boleto real do Banco do Brasil, além de casos adulterados.
 
+## Cartilha para imprimir (`#cartilha`)
+
+Uma folha A4 com os 8 sinais de golpe por mensagem, cada um com um exemplo real de como ele chega, o que fazer
+na dúvida e o que fazer se já caiu (MED do Pix e B.O.). Também copia em texto para o grupo do WhatsApp da
+comunidade. A cartilha sai da mesma lista que o app usa para ler mensagens (`src/cartilha.ts`), e um teste
+garante que cada exemplo impresso é reconhecido pelo próprio app. Serve para CRAS, igreja, grupo de convivência
+e sala de espera de UBS, onde está quem mais cai em golpe e menos usa aplicativo.
+
 ## Rodar
 
 ```bash

@@ -56,8 +56,14 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
 
 .cartao { text-align: center; }
 .palavra { font-size: 2rem; font-weight: 800; text-transform: uppercase; margin: 4px 0 8px; letter-spacing: .03em; }
+.cartilha .sinais li { margin: 10px 0; }
+.cartilha .sinais li > * { display: block; }
+.cartilha .exemplo { font-style: italic; }
+
 @media print {
-  body > .barra, footer, #tela-palavra > :not(.cartao) { display: none !important; }
+  body > .barra, footer, #tela-palavra > :not(.cartao), .nao-imprimir { display: none !important; }
+  .cartilha { font-size: 14pt; line-height: 1.35; }
+  .cartilha .sinais li { margin: 6px 0; break-inside: avoid; }
   .cartao { border: 3px dashed #000; background: #fff; color: #000; }
 }
 

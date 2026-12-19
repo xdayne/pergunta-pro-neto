@@ -3,6 +3,7 @@ import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
 import { passos, relato } from "../socorro.js";
+import { cartilha, cartilhaTexto } from "../cartilha.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -304,11 +305,29 @@ function telaSocorro() {
   });
 }
 
+function telaCartilha() {
+  mostrar("tela-cartilha");
+  const c = cartilha();
+  $("cartilha").innerHTML = `<h1>${esc(c.titulo)}</h1>
+    <ol class="sinais">${c.sinais
+      .map((s) => `<li><strong>${esc(s.titulo)}</strong><span class="exemplo">Exemplo: “${esc(s.exemplo)}”</span><span>${esc(s.porque)}</span></li>`)
+      .join("")}</ol>
+    <h2>Na dúvida</h2><ul>${c.regras.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+    <h2>Se caiu no golpe</h2><ul>${c.seCaiu.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+    <p class="opc">Pode imprimir e distribuir à vontade. Pergunta pro Neto, código aberto.</p>`;
+  $("cartilha-imprimir").addEventListener("click", () => print());
+  $("cartilha-copiar").addEventListener("click", async () => {
+    await navigator.clipboard.writeText(cartilhaTexto());
+    $("cartilha-copiar").textContent = "Copiado";
+  });
+}
+
 function iniciar() {
   ligarLetraMaior();
   if (location.hash === "#treino") return telaTreino();
   if (location.hash === "#palavra") return telaPalavra();
   if (location.hash === "#socorro") return telaSocorro();
+  if (location.hash === "#cartilha") return telaCartilha();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
