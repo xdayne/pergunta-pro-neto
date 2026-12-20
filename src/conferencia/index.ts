@@ -13,3 +13,4 @@ export function conferir(texto: string, hoje = new Date()) {
   throw new Error("Não reconheci um Pix copia e cola nem uma linha digitável de boleto.");
 }
 export * from "./mensagem.js";
+export * from "./link.js";

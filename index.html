@@ -141,6 +141,17 @@
       <a href="./">Voltar</a>
     </section>
 
+    <section id="tela-link" hidden>
+      <h1>Esse link é de verdade?</h1>
+      <p class="sub">Cole o link que chegou por SMS, WhatsApp ou e-mail. Eu confiro o endereço sem abrir o site.</p>
+      <label for="link-texto">Link</label>
+      <input id="link-texto" type="url" inputmode="url" autocomplete="off" placeholder="Ex.: caixa-gov.com/beneficio" />
+      <button id="link-conferir" class="principal" type="button">Conferir</button>
+      <div id="link-resultado" aria-live="polite"></div>
+      <p class="opc">Na dúvida, não clique: abra o app do banco ou digite o endereço você mesmo.</p>
+      <a href="./">Voltar</a>
+    </section>
+
     <section id="tela-cartilha" hidden>
       <div class="nao-imprimir">
         <p class="sub">Cartilha para imprimir e distribuir no CRAS, na igreja, no grupo de convivência ou na sala de espera.
@@ -158,7 +169,7 @@
       <a href="./">Fazer um novo pedido</a>
     </section>
   </main>
-  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · <a href="#cartilha">Cartilha para imprimir</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · <a href="#link">Esse link é de verdade?</a> · <a href="#cartilha">Cartilha para imprimir</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

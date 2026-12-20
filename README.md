@@ -99,6 +99,14 @@ if (r.tipo === "pix") {
 
 Os testes do motor usam o exemplo oficial do Manual de Padrões para Iniciação do Pix, do Banco Central, e um boleto real do Banco do Brasil, além de casos adulterados.
 
+## Esse link é de verdade? (`#link`)
+
+Cola o link que chegou e o app diz, sem abrir o site, se é o endereço oficial do banco ou do governo ou se imita
+um (`caixa-gov.com`, `itau-seguranca.net`, `gov.br.consulta-cpf.com`). Também pega os truques de endereço: `@` antes
+do site, endereço só com números, letras de outro alfabeto disfarçadas, link encurtado e falta de `https`. Os links
+que vêm dentro da mensagem colada no pedido passam pela mesma conferência (`src/conferencia/link.ts`). Link falso é
+a porta de entrada do golpe do boleto e da "regularização do CPF".
+
 ## Cartilha para imprimir (`#cartilha`)
 
 Uma folha A4 com os 8 sinais de golpe por mensagem, cada um com um exemplo real de como ele chega, o que fazer

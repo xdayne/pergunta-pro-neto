@@ -1,4 +1,4 @@
-import { conferir, descricaoTipoChave, sinaisDeGolpe } from "../conferencia/index.js";
+import { conferir, conferirLink, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
@@ -207,6 +207,11 @@ function preencherAnalise(codigo: string, esperado: string | undefined, valorEsp
   if (valorEsperado) linhas.push(["Valor que esperava", moeda(valorEsperado)]);
   linhas.push(...extras);
   const sinais = mensagem ? sinaisDeGolpe(mensagem) : [];
+  // links dentro da mensagem: só entram os que levantam suspeita
+  for (const l of mensagem ? linksNaMensagem(mensagem) : []) {
+    const r = conferirLink(l);
+    for (const a of r.alertas) if (a.nivel !== "info") sinais.push({ ...a, mensagem: `Link ${r.dominio ?? l}: ${a.mensagem}` });
+  }
   if (mensagem) linhas.push(["Mensagem recebida", mensagem]);
   $(ids.dados).innerHTML = linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   $(ids.alertas).innerHTML = [...sinais, ...r.resultado.alertas].map((a) => `<li>${esc(a.mensagem)}</li>`).join("");
@@ -305,6 +310,21 @@ function telaSocorro() {
   });
 }
 
+function telaLink() {
+  mostrar("tela-link");
+  const conferirAgora = () => {
+    const texto = $<HTMLInputElement>("link-texto").value;
+    if (!texto.trim()) return;
+    const r = conferirLink(texto);
+    const pior = r.alertas.some((a) => a.nivel === "perigo") ? "perigo" : r.oficial ? "ok" : "atencao";
+    const titulo = { perigo: "Não clique: é golpe.", ok: "Endereço oficial.", atencao: "Cuidado." }[pior];
+    $("link-resultado").innerHTML = `<div class="caixa ${pior}"><p><strong>${titulo}</strong>${r.dominio ? ` Site: ${esc(r.dominio)}` : ""}</p>
+      <ul>${r.alertas.map((a) => `<li>${esc(a.mensagem)}</li>`).join("")}</ul></div>`;
+  };
+  $("link-conferir").addEventListener("click", conferirAgora);
+  $("link-texto").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") conferirAgora(); });
+}
+
 function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
@@ -328,6 +348,7 @@ function iniciar() {
   if (location.hash === "#palavra") return telaPalavra();
   if (location.hash === "#socorro") return telaSocorro();
   if (location.hash === "#cartilha") return telaCartilha();
+  if (location.hash === "#link") return telaLink();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
