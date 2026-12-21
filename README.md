@@ -107,6 +107,12 @@ do site, endereço só com números, letras de outro alfabeto disfarçadas, link
 que vêm dentro da mensagem colada no pedido passam pela mesma conferência (`src/conferencia/link.ts`). Link falso é
 a porta de entrada do golpe do boleto e da "regularização do CPF".
 
+## Quem está ligando? (`#numero`)
+
+Cola o número que ligou ou mandou mensagem. O app não descobre de quem é (isso só a operadora sabe), mas aponta
+número de fora do Brasil (o "troquei de número" do WhatsApp), DDD que não existe, central 0800/4004 "do banco"
+(o número na tela pode ser falsificado), telemarketing 0303 e número pago 0500/0900 (`src/conferencia/telefone.ts`).
+
 ## Cartilha para imprimir (`#cartilha`)
 
 Uma folha A4 com os 8 sinais de golpe por mensagem, cada um com um exemplo real de como ele chega, o que fazer

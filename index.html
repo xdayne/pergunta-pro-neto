@@ -152,6 +152,16 @@
       <a href="./">Voltar</a>
     </section>
 
+    <section id="tela-numero" hidden>
+      <h1>Quem está ligando?</h1>
+      <p class="sub">Cole o número que ligou ou mandou mensagem. Eu não descubro de quem é, mas aponto os sinais de golpe.</p>
+      <label for="numero-texto">Número</label>
+      <input id="numero-texto" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: +1 555 201-3344" />
+      <button id="numero-conferir" class="principal" type="button">Conferir</button>
+      <div id="numero-resultado" aria-live="polite"></div>
+      <a href="./">Voltar</a>
+    </section>
+
     <section id="tela-cartilha" hidden>
       <div class="nao-imprimir">
         <p class="sub">Cartilha para imprimir e distribuir no CRAS, na igreja, no grupo de convivência ou na sala de espera.
@@ -169,7 +179,7 @@
       <a href="./">Fazer um novo pedido</a>
     </section>
   </main>
-  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · <a href="#link">Esse link é de verdade?</a> · <a href="#cartilha">Cartilha para imprimir</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · <a href="#link">Esse link é de verdade?</a> · <a href="#numero">Quem está ligando?</a> · <a href="#cartilha">Cartilha para imprimir</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

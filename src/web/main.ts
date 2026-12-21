@@ -1,4 +1,4 @@
-import { conferir, conferirLink, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
+import { conferir, conferirLink, conferirTelefone, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
@@ -325,6 +325,21 @@ function telaLink() {
   $("link-texto").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") conferirAgora(); });
 }
 
+function telaNumero() {
+  mostrar("tela-numero");
+  const NOMES = { celular: "Celular do Brasil", fixo: "Telefone fixo do Brasil", estrangeiro: "Número de fora do Brasil", central: "Central de atendimento", telemarketing: "Telemarketing", pago: "Número pago", invalido: "Número estranho" };
+  const conferirAgora = () => {
+    const texto = $<HTMLInputElement>("numero-texto").value;
+    if (!texto.trim()) return;
+    const r = conferirTelefone(texto);
+    const pior = r.alertas.some((a) => a.nivel === "perigo") ? "perigo" : r.alertas.some((a) => a.nivel === "atencao") ? "atencao" : "ok";
+    $("numero-resultado").innerHTML = `<div class="caixa ${pior}"><p><strong>${NOMES[r.tipo]}</strong> · ${esc(r.numero)}</p>
+      <ul>${r.alertas.map((a) => `<li>${esc(a.mensagem)}</li>`).join("")}</ul></div>`;
+  };
+  $("numero-conferir").addEventListener("click", conferirAgora);
+  $("numero-texto").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") conferirAgora(); });
+}
+
 function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
@@ -349,6 +364,7 @@ function iniciar() {
   if (location.hash === "#socorro") return telaSocorro();
   if (location.hash === "#cartilha") return telaCartilha();
   if (location.hash === "#link") return telaLink();
+  if (location.hash === "#numero") return telaNumero();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

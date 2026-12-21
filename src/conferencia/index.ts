@@ -14,3 +14,4 @@ export function conferir(texto: string, hoje = new Date()) {
 }
 export * from "./mensagem.js";
 export * from "./link.js";
+export * from "./telefone.js";
