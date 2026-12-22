@@ -4,6 +4,7 @@ import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
 import { passos, relato } from "../socorro.js";
 import { cartilha, cartilhaTexto } from "../cartilha.js";
+import { AJUSTES, progresso } from "../protecao.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -340,6 +341,27 @@ function telaNumero() {
   $("numero-texto").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") conferirAgora(); });
 }
 
+function telaProtecao() {
+  mostrar("tela-protecao");
+  const CHAVE = "neto:protecao";
+  const ler = (): string[] => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? "[]"); } catch { return []; } };
+  const feitos = new Set(ler());
+  $("protecao-lista").innerHTML = AJUSTES.map(
+    (a) => `<li><label><input type="checkbox" data-ajuste="${a.id}" ${feitos.has(a.id) ? "checked" : ""}> <strong>${esc(a.titulo)}</strong></label>
+      <p>${esc(a.como)}</p><p class="opc">${esc(a.porque)}</p></li>`,
+  ).join("");
+  const atualizar = () => ($("protecao-progresso").textContent = progresso([...feitos]).texto);
+  for (const c of document.querySelectorAll<HTMLInputElement>("[data-ajuste]")) {
+    c.addEventListener("change", () => {
+      if (c.checked) feitos.add(c.dataset.ajuste!);
+      else feitos.delete(c.dataset.ajuste!);
+      localStorage.setItem(CHAVE, JSON.stringify([...feitos]));
+      atualizar();
+    });
+  }
+  atualizar();
+}
+
 function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
@@ -365,6 +387,7 @@ function iniciar() {
   if (location.hash === "#cartilha") return telaCartilha();
   if (location.hash === "#link") return telaLink();
   if (location.hash === "#numero") return telaNumero();
+  if (location.hash === "#protecao") return telaProtecao();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

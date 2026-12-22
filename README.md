@@ -113,6 +113,15 @@ Cola o número que ligou ou mandou mensagem. O app não descobre de quem é (iss
 número de fora do Brasil (o "troquei de número" do WhatsApp), DDD que não existe, central 0800/4004 "do banco"
 (o número na tela pode ser falsificado), telemarketing 0303 e número pago 0500/0900 (`src/conferencia/telefone.ts`).
 
+## Proteja a conta em 6 ajustes (`#protecao`)
+
+Uma lista para a família fazer junto, com o celular da pessoa mais velha na mão: baixar o limite do Pix (diminuir
+vale na hora, aumentar leva de 24 a 48 horas, e esse tempo atrapalha o golpista), deixar baixo o limite da noite
+(padrão de R$ 1.000 das 20h às 6h), ligar o aviso de cada transação, pôr senha no celular e no app, combinar que
+nunca se instala app a pedido de ninguém, e conferir no Registrato as contas e chaves Pix no CPF dela. Cada item diz
+como fazer e por quê, e o que foi feito fica marcado só no aparelho. Mesmo quando o golpe acontece, o prejuízo
+fica menor (`src/protecao.ts`).
+
 ## Cartilha para imprimir (`#cartilha`)
 
 Uma folha A4 com os 8 sinais de golpe por mensagem, cada um com um exemplo real de como ele chega, o que fazer

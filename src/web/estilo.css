@@ -69,3 +69,9 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
 
 #socorro-relato { white-space: pre-wrap; font: inherit; }
 #socorro-passos li { margin: 8px 0; }
+
+.lista-ajustes { list-style: none; padding: 0; }
+.lista-ajustes li { border-top: 1px solid #ccc; padding: 10px 0; }
+.lista-ajustes label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; }
+.lista-ajustes input { width: 24px; height: 24px; flex: none; }
+.lista-ajustes p { margin: 4px 0 0 34px; }
