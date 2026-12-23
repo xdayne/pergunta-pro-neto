@@ -58,14 +58,45 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
 
 .cartao { text-align: center; }
 .palavra { font-size: 2rem; font-weight: 800; text-transform: uppercase; margin: 4px 0 8px; letter-spacing: .03em; }
-.cartilha .sinais li { margin: 10px 0; }
-.cartilha .sinais li > * { display: block; }
-.cartilha .exemplo { font-style: italic; }
+.cartilha h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.2; }
+.cartilha .topo-c { display: flex; gap: 14px; align-items: center; border-bottom: 4px solid #0b5a4b; padding-bottom: 10px; margin-bottom: 12px; }
+.cartilha .escudo { color: #0b5a4b; flex: none; }
+.cartilha .lema { margin: 0; }
+.cartilha ol { list-style: none; padding: 0; margin: 0; }
+.cartilha .sinais { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.cartilha .sinal-c { display: flex; gap: 10px; align-items: flex-start; border: 2px solid #e2b4b4; border-left: 8px solid #b91c1c; border-radius: 14px; padding: 10px; background: #fff; }
+.cartilha .sinal-c > div > * { display: block; }
+.cartilha .desenho { flex: none; color: #b91c1c; }
+.cartilha .balao { position: relative; background: #e9f7ef; border: 2px solid #9fd3b4; border-radius: 12px 12px 12px 2px; padding: 6px 10px; margin: 6px 0; font-style: italic; }
+.cartilha .porque { font-size: .9em; }
+.cartilha .faixas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+.cartilha .faixa { border-radius: 14px; padding: 10px 12px; }
+.cartilha .faixa h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.cartilha .faixa.duvida { background: #e7f4ee; border: 2px solid #0b5a4b; }
+.cartilha .faixa.duvida .desenho { color: #0b5a4b; }
+.cartilha .faixa.caiu { background: #fff4dc; border: 2px solid #a15c00; }
+.cartilha .faixa.caiu .desenho { color: #a15c00; }
+.cartilha .passo-c { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
+.cartilha .passo-c > span:last-child > * { display: block; }
+.cartilha .num-c { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; }
+.cartilha .num-c { color: #fff; background: #1b1b1b; font-size: .85em; }
+.cartilha .rodape-c { text-align: center; margin-top: 10px; }
+.contraste-alto .cartilha .sinal-c, .contraste-alto .cartilha .faixa { background: #000; color: #fff; border-color: #fff; }
+.contraste-alto .cartilha .balao { background: #000; color: #fff; border-color: #ffe14d; }
+.contraste-alto .cartilha .desenho, .contraste-alto .cartilha .escudo { color: #ffe14d; }
+.contraste-alto .cartilha .num-c { background: #ffe14d; color: #000; }
 
 @media print {
   body > .barra, footer, #tela-palavra > :not(.cartao), .nao-imprimir { display: none !important; }
-  .cartilha { font-size: 14pt; line-height: 1.35; }
-  .cartilha .sinais li { margin: 6px 0; break-inside: avoid; }
+  @page { size: A4; margin: 10mm; }
+  html, body, main, main > section#tela-cartilha { background: #fff !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .cartilha { font-size: 11.5pt; line-height: 1.3; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cartilha h1 { font-size: 20pt; }
+  .cartilha .sinais { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cartilha .faixas { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cartilha .sinal-c, .cartilha .faixa, .cartilha .passo-c { break-inside: avoid; }
+  .cartilha .sinal-c { padding: 6px 8px; }
+  .cartilha .desenho svg { width: 38px; height: 38px; }
   .cartao { border: 3px dashed #000; background: #fff; color: #000; }
 }
 

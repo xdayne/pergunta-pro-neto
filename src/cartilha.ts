@@ -18,19 +18,55 @@ export const SE_CAIU = [
   "Avise a família e os amigos: o golpista costuma tentar de novo com os contatos.",
 ];
 
+/** Nome do desenho de cada parte da cartilha (os desenhos ficam em src/web/icones.ts). */
+export type Icone =
+  | "numero" | "ameaca" | "pressa" | "senha" | "taxa" | "link" | "central" | "segredo"
+  | "pare" | "ligue" | "familia" | "banco" | "boletim" | "avise";
+
+/** Desenho de cada sinal, pelo título. Um sinal novo sem desenho quebra o teste. */
+export const ICONE_DO_SINAL: Record<string, Icone> = {
+  "Diz que trocou de número": "numero",
+  "Ameaça cortar ou sujar o nome": "ameaca",
+  "Tem pressa demais": "pressa",
+  "Pede senha ou código": "senha",
+  "Cobra taxa para liberar dinheiro": "taxa",
+  "Manda link encurtado": "link",
+  "Fala em central de segurança": "central",
+  "Pede segredo": "segredo",
+};
+
+export interface Passo {
+  icone: Icone;
+  curto: string;
+  texto: string;
+}
+
 export interface Cartilha {
   titulo: string;
-  sinais: { titulo: string; exemplo: string; porque: string }[];
+  sinais: { titulo: string; exemplo: string; porque: string; icone: Icone }[];
   regras: string[];
   seCaiu: string[];
+  /** As mesmas regras, com uma palavra grande e um desenho, para a folha impressa. */
+  passosDuvida: Passo[];
+  passosSeCaiu: Passo[];
 }
+
+const comPalavra = (textos: string[], extras: [Icone, string][]): Passo[] =>
+  textos.map((texto, i) => ({ icone: extras[i][0], curto: extras[i][1], texto }));
 
 export function cartilha(): Cartilha {
   return {
     titulo: `Golpe por mensagem: ${SINAIS_CARTILHA.length} sinais para desconfiar`,
-    sinais: SINAIS_CARTILHA.map((s) => ({ titulo: s.titulo, exemplo: s.exemplo, porque: s.mensagem })),
+    sinais: SINAIS_CARTILHA.map((s) => ({
+      titulo: s.titulo,
+      exemplo: s.exemplo,
+      porque: s.mensagem,
+      icone: ICONE_DO_SINAL[s.titulo] ?? "ameaca",
+    })),
     regras: REGRAS,
     seCaiu: SE_CAIU,
+    passosDuvida: comPalavra(REGRAS, [["pare", "Pare"], ["ligue", "Ligue você"], ["familia", "Pergunte"]]),
+    passosSeCaiu: comPalavra(SE_CAIU, [["banco", "Banco"], ["boletim", "Boletim"], ["avise", "Avise"]]),
   };
 }
 

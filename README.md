@@ -132,6 +132,11 @@ comunidade. A cartilha sai da mesma lista que o app usa para ler mensagens (`src
 garante que cada exemplo impresso é reconhecido pelo próprio app. Serve para CRAS, igreja, grupo de convivência
 e sala de espera de UBS, onde está quem mais cai em golpe e menos usa aplicativo.
 
+É ilustrada para quem lê pouco: cada sinal tem um desenho e o exemplo aparece num balão de mensagem, como no
+celular. "Na dúvida" e "Se caiu" viram passos numerados com uma palavra grande (Pare, Ligue você, Pergunte;
+Banco, Boletim, Avise). Os desenhos são em traço, feitos no próprio código, e saem bem até em impressora preto
+e branco.
+
 ## Rodar
 
 ```bash

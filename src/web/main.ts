@@ -3,7 +3,8 @@ import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
 import { passos, relato } from "../socorro.js";
-import { cartilha, cartilhaTexto } from "../cartilha.js";
+import { cartilha, cartilhaTexto, type Passo } from "../cartilha.js";
+import { ESCUDO, ICONES } from "./icones.js";
 import { AJUSTES, progresso } from "../protecao.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
@@ -419,13 +420,24 @@ function telaProtecao() {
 function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
-  $("cartilha").innerHTML = `<h1>${esc(c.titulo)}</h1>
+  const passo = (p: Passo, i: number) =>
+    `<li class="passo-c"><span class="desenho">${ICONES[p.icone]}</span><span><strong><span class="num-c">${i + 1}</span> ${esc(p.curto)}</strong><span>${esc(p.texto)}</span></span></li>`;
+  $("cartilha").innerHTML = `<header class="topo-c"><span class="escudo">${ESCUDO}</span><div>
+      <h1>${esc(c.titulo)}</h1>
+      <p class="lema">Recebeu mensagem pedindo dinheiro? <strong>Pare, confira e pergunte antes de pagar.</strong></p></div></header>
     <ol class="sinais">${c.sinais
-      .map((s) => `<li><strong>${esc(s.titulo)}</strong><span class="exemplo">Exemplo: “${esc(s.exemplo)}”</span><span>${esc(s.porque)}</span></li>`)
+      .map(
+        (s) => `<li class="sinal-c"><span class="desenho">${ICONES[s.icone]}</span><div>
+          <strong>${esc(s.titulo)}</strong>
+          <span class="balao" aria-label="Exemplo de mensagem">“${esc(s.exemplo)}”</span>
+          <span class="porque">${esc(s.porque)}</span></div></li>`,
+      )
       .join("")}</ol>
-    <h2>Na dúvida</h2><ul>${c.regras.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-    <h2>Se caiu no golpe</h2><ul>${c.seCaiu.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-    <p class="opc">Pode imprimir e distribuir à vontade. Pergunta pro Neto, código aberto.</p>`;
+    <div class="faixas">
+      <section class="faixa duvida"><h2>Na dúvida</h2><ol>${c.passosDuvida.map(passo).join("")}</ol></section>
+      <section class="faixa caiu"><h2>Se caiu no golpe</h2><ol>${c.passosSeCaiu.map(passo).join("")}</ol></section>
+    </div>
+    <p class="opc rodape-c">Pode imprimir e distribuir à vontade. Pergunta pro Neto, código aberto.</p>`;
   $("cartilha-imprimir").addEventListener("click", () => print());
   $("cartilha-copiar").addEventListener("click", async () => {
     await navigator.clipboard.writeText(cartilhaTexto());

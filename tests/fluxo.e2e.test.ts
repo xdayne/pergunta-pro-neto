@@ -218,4 +218,15 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     await p.goto(`${BASE}#p=quebrado`);
     expect(await p.$eval("#tela-erro", (e) => (e as HTMLElement).hidden)).toBe(false);
   });
+  it("cartilha impressa: cada sinal com desenho e balão, e cabe em duas colunas no papel", async () => {
+    const p = await navegador.newPage();
+    await p.goto(`${BASE}#cartilha`);
+    await p.waitForSelector("#cartilha .sinal-c");
+    expect(await p.$$eval("#cartilha .sinal-c", (l) => l.filter((e) => e.querySelector("svg") && e.querySelector(".balao")).length)).toBe(8);
+    expect(await p.$$eval("#cartilha .passo-c svg", (l) => l.length)).toBe(6);
+    await p.emulateMediaType("print");
+    expect(await p.$eval("#tela-cartilha .nao-imprimir", (e) => getComputedStyle(e).display)).toBe("none");
+    const colunas = await p.$eval("#cartilha .sinais", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
+    expect(colunas).toBe(2);
+  });
 });
