@@ -424,6 +424,7 @@ function telaCartilha() {
     `<li class="passo-c"><span class="desenho">${ICONES[p.icone]}</span><span><strong><span class="num-c">${i + 1}</span> ${esc(p.curto)}</strong><span>${esc(p.texto)}</span></span></li>`;
   $("cartilha").innerHTML = `<header class="topo-c"><span class="escudo">${ESCUDO}</span><div>
       <h1>${esc(c.titulo)}</h1>
+      <p class="subtitulo-c">Confere Pix</p>
       <p class="lema">Recebeu mensagem pedindo dinheiro? <strong>Pare, confira e pergunte antes de pagar.</strong></p></div></header>
     <ol class="sinais">${c.sinais
       .map(

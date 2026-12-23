@@ -224,6 +224,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     await p.waitForSelector("#cartilha .sinal-c");
     expect(await p.$$eval("#cartilha .sinal-c", (l) => l.filter((e) => e.querySelector("svg") && e.querySelector(".balao")).length)).toBe(8);
     expect(await p.$$eval("#cartilha .passo-c svg", (l) => l.length)).toBe(6);
+    expect(await p.$eval("#cartilha .subtitulo-c", (e) => e.textContent)).toBe("Confere Pix");
     await p.emulateMediaType("print");
     expect(await p.$eval("#tela-cartilha .nao-imprimir", (e) => getComputedStyle(e).display)).toBe("none");
     const colunas = await p.$eval("#cartilha .sinais", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
