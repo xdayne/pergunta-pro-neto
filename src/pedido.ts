@@ -71,9 +71,26 @@ export function mensagemResposta(v: Veredito, p: Pedido): string {
   return `Espera, não pague ainda. Vou te ligar para a gente ver juntos. (${r})`;
 }
 
+/**
+ * Número no formato que o WhatsApp exige: só dígitos, com o código do país.
+ * Quem digita "(11) 98888-7777" esquece o 55; sem ele o WhatsApp diz que o número é inválido.
+ * Aceita também "0 11 ..." (zero do DDD) e "+55 ...". Devolve null se não der para usar.
+ */
+export function numeroWhatsApp(telefone: string): string | null {
+  let n = telefone.replace(/\D/g, "").replace(/^00/, "");
+  if (/^0\d{10,11}$/.test(n)) n = n.slice(1);
+  if (/^\d{10,11}$/.test(n)) n = `55${n}`;
+  if (/^55\d{10,11}$/.test(n)) {
+    const ddd = Number(n.slice(2, 4));
+    return ddd >= 11 ? n : null;
+  }
+  // Número de outro país, já com o código: deixa como veio.
+  return /^[1-9]\d{9,14}$/.test(n) && !n.startsWith("55") ? n : null;
+}
+
 export function linkWhatsApp(texto: string, telefone?: string): string {
-  const num = telefone?.replace(/\D/g, "");
-  return `https://wa.me/${num ?? ""}?text=${encodeURIComponent(texto)}`;
+  const num = telefone ? numeroWhatsApp(telefone) ?? "" : "";
+  return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
 }
 
 /** "187,40", "R$ 1.234,56" ou "50" viram número; vazio ou bobagem vira undefined. */
@@ -149,8 +166,8 @@ export function contatosValidos(lista: Contato[]): Contato[] {
   const vistos = new Set<string>();
   const saida: Contato[] = [];
   for (const c of lista) {
-    const num = c.telefone.replace(/\D/g, "");
-    if (num.length < 10 || num.length > 13 || vistos.has(num)) continue;
+    const num = numeroWhatsApp(c.telefone);
+    if (!num || vistos.has(num)) continue;
     vistos.add(num);
     saida.push({ nome: c.nome.trim() || `Contato ${saida.length + 1}`, telefone: num });
     if (saida.length === MAX_CONTATOS) break;

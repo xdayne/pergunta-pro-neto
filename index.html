@@ -24,6 +24,8 @@
     <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></symbol>
     <symbol id="i-letra" viewBox="0 0 24 24"><path d="m3 19 5-14 5 14M4.8 14h6.4"/><path d="M18 7v8M14 11h8"/></symbol>
     <symbol id="i-colar" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 17 5-5 4 4 2.5-2.5L20 17"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2.5h6l1.5 2.5h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
     <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M4 18.5 5.3 15A8 8 0 1 1 9 18.7Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
@@ -85,9 +87,17 @@
           <label for="codigo">Código para pagar</label>
           <textarea id="codigo" rows="4" autocomplete="off" placeholder="Toque aqui e escolha Colar"></textarea>
           <p id="codigo-ok" class="aviso-ok" role="status"></p>
-          <button id="ler-qr" class="secundario" type="button" hidden><svg class="i"><use href="#i-camera"/></svg> Ler com a câmera</button>
-          <p id="dica-camera" class="opc" hidden>Código de barras do boleto: deixe o papel deitado, bem iluminado, e encha a tela com as barras.</p>
-          <video id="camera" playsinline hidden></video>
+          <div class="leitura">
+            <button id="ler-qr" class="secundario" type="button" hidden><svg class="i"><use href="#i-camera"/></svg> Ler QR Code com a câmera</button>
+            <button id="ler-foto" class="secundario" type="button"><svg class="i"><use href="#i-imagem"/></svg> Ler de uma foto ou print</button>
+          </div>
+          <input id="arquivo-foto" class="so-leitor" type="file" accept="image/*" tabindex="-1" aria-hidden="true" />
+          <div id="camera-caixa" class="camera-caixa" hidden>
+            <video id="camera" playsinline muted></video>
+            <p id="dica-camera" class="opc">Aponte para o QR Code. Para o código de barras do boleto, deixe o papel deitado, bem iluminado, e encha a tela com as barras.</p>
+            <button id="fechar-camera" class="secundario" type="button"><svg class="i"><use href="#i-fechar"/></svg> Fechar a câmera</button>
+          </div>
+          <p id="erro-camera" class="erro" role="alert"></p>
           <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
           <input id="esperado" type="text" placeholder="Ex.: Conta de luz, Farmácia do Zé" />
           <details id="mais">
@@ -134,7 +144,7 @@
               <label for="nome-3">Nome</label><input id="nome-3" type="text" />
               <label for="telefone-3">WhatsApp</label><input id="telefone-3" type="tel" placeholder="(11) 99999-9999" />
             </fieldset>
-            <p class="opc">Fica salvo só neste celular. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
+            <p class="opc">Fica salvo só neste aparelho. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
           </details>
           <button id="mostrar-qr" class="secundario" type="button"><svg class="i"><use href="#i-qr"/></svg> A pessoa está do meu lado: mostrar QR Code</button>
           <figure id="qr-pedido" hidden>
@@ -200,7 +210,7 @@
       <button id="palavra-imprimir" class="principal" type="button"><svg class="i"><use href="#i-impressora"/></svg> Imprimir o cartão</button>
       <h2 class="titulo-secao">Como usar</h2>
       <ul id="palavra-dicas" class="lista-dicas"></ul>
-      <p class="opc">A palavra não fica guardada neste celular nem em lugar nenhum.</p>
+      <p class="opc">A palavra não fica guardada neste aparelho nem em lugar nenhum.</p>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
@@ -266,7 +276,7 @@
       <p class="sub">Faça junto com quem você cuida, com o celular dela na mão. Mesmo se o golpe acontecer, o prejuízo fica menor.</p>
       <p id="protecao-progresso" class="caixa ok" role="status"></p>
       <ul id="protecao-lista" class="lista-ajustes"></ul>
-      <p class="opc">O que foi feito fica marcado só neste celular.</p>
+      <p class="opc">O que foi feito fica marcado só neste aparelho.</p>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
@@ -291,7 +301,7 @@
 
   <footer class="rodape">
     <p class="rodape-alerta"><strong>Na dúvida, não pague</strong> e ligue para o número que está no seu cartão do banco.</p>
-    <p>Sem cookies e sem cadastro. Os nomes e telefones da família ficam só neste celular.</p>
+    <p>Sem cookies e sem cadastro. Os nomes e telefones da família ficam só neste aparelho.</p>
     <nav class="rodape-links" aria-label="Rodapé"><a href="./">Início</a><a href="#treino">Treinar</a><a href="https://github.com/xdayne/pergunta-pro-neto">Código aberto</a></nav>
     <button id="apagar-dados" class="apagar-dados" type="button"><svg class="i"><use href="#i-lixeira"/></svg> Apagar o que ficou salvo aqui</button>
   </footer>

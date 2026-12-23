@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import puppeteer, { type Browser } from "puppeteer-core";
+import puppeteer, { type Browser, type ElementHandle } from "puppeteer-core";
 import { type PreviewServer, preview } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { analisarBoleto, gerarPix } from "../src/conferencia/index.js";
@@ -48,7 +48,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     await pagina.type("#telefone", "11988887777");
     await pagina.click("#perguntar");
     const [whats] = await pagina.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
-    expect(whats).toMatch(/^https:\/\/wa\.me\/11988887777\?text=/);
+    expect(whats).toMatch(/^https:\/\/wa\.me\/5511988887777\?text=/);
     const texto = decodeURIComponent(whats.split("text=")[1]);
     const link = texto.match(/https?:\/\/\S+/)![0];
     expect(link).toContain("#p=");
@@ -165,7 +165,8 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     await p.click("#ler-qr");
     await p.waitForFunction(() => (document.getElementById("codigo") as HTMLTextAreaElement).value.length === 44);
     expect(await p.$eval("#codigo", (e) => (e as HTMLTextAreaElement).value)).toBe(barras);
-    expect(await p.$eval("#camera", (e) => (e as HTMLElement).hidden)).toBe(true);
+    expect(await p.$eval("#camera-caixa", (e) => (e as HTMLElement).hidden)).toBe(true);
+    expect(await p.$eval("#camera", (e) => (e as HTMLVideoElement).srcObject)).toBeNull();
     await p.click("#conferir-eu");
     expect(await p.$eval("#dados-proprios", (e) => e.textContent)).toContain("Banco do Brasil");
   }, 30_000);
@@ -191,7 +192,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$$eval("#botoes-contato button", (b) => b.map((x) => x.textContent))).toEqual(["Perguntar para Neto João", "Perguntar para Filha Ana"]);
     await p.click("#botoes-contato button:nth-child(2)");
     const [url] = await p.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
-    expect(url).toMatch(/^https:\/\/wa\.me\/21966665555\?text=/);
+    expect(url).toMatch(/^https:\/\/wa\.me\/5521966665555\?text=/);
     await p.reload();
     expect(await p.$eval("#telefone-2", (e) => (e as HTMLInputElement).value)).toBe("21966665555");
   }, 30_000);
@@ -239,4 +240,60 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     const colunas = await p.$eval("#cartilha .sinais", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
     expect(colunas).toBe(2);
   });
+
+  it("com os cabeçalhos do site no ar, a câmera é permitida e aparecem os dois jeitos de ler", async () => {
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    expect(await p.evaluate(() => (document as unknown as { featurePolicy?: { allowsFeature(f: string): boolean } }).featurePolicy?.allowsFeature("camera"))).toBe(true);
+    expect(await p.$eval("#ler-foto", (e) => (e as HTMLElement).hidden)).toBe(false);
+  }, 30_000);
+
+  it("lê o Pix de um print do QR Code", async () => {
+    const pix = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    const campo = (await p.$("#arquivo-foto")) as ElementHandle<HTMLInputElement>;
+    await campo!.uploadFile("tests/qr-pix.png");
+    await p.waitForFunction(() => (document.getElementById("codigo") as HTMLTextAreaElement).value.length > 0, { timeout: 15_000 });
+    expect(await p.$eval("#codigo", (e) => (e as HTMLTextAreaElement).value)).toBe(pix);
+    expect(await p.$eval("#codigo-ok", (e) => e.textContent)).toContain("é um Pix");
+  }, 30_000);
+
+  it("só a chave Pix ou número incompleto: explica em vez de abrir o WhatsApp errado", async () => {
+    const pix = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    await p.evaluate(() => {
+      localStorage.clear();
+      (window as unknown as { abertos: string[] }).abertos = [];
+      window.open = ((url: string) => { (window as unknown as { abertos: string[] }).abertos.push(url); return null; }) as typeof window.open;
+    });
+    await p.type("#codigo", "529.982.247-25");
+    await p.click("#conferir-eu");
+    expect(await p.$eval("#erro-pedir", (e) => e.textContent)).toContain("só a chave Pix");
+    await p.$eval("#codigo", (e) => ((e as HTMLTextAreaElement).value = ""));
+    await p.type("#codigo", `Segue o pix:\n${pix.slice(0, 40)}\n${pix.slice(40)}`);
+    expect(await p.$eval("#codigo-ok", (e) => e.textContent)).toContain("é um Pix");
+    await p.$eval("#config", (e) => ((e as HTMLDetailsElement).open = true));
+    await p.type("#telefone", "98888-7777");
+    await p.click("#perguntar");
+    expect(await p.$eval("#erro-pedir", (e) => e.textContent)).toContain("incompleto");
+    expect(await p.evaluate(() => (window as unknown as { abertos: string[] }).abertos.length)).toBe(0);
+    await p.$eval("#telefone", (e) => ((e as HTMLInputElement).value = ""));
+    await p.type("#telefone", "(11) 98888-7777");
+    await p.click("#perguntar");
+    const [url] = await p.evaluate(() => (window as unknown as { abertos: string[] }).abertos);
+    expect(url).toMatch(/^https:\/\/wa\.me\/5511988887777\?text=/);
+    expect(await p.$eval(".reserva-whats a", (a) => (a as HTMLAnchorElement).href)).toBe(url);
+  }, 30_000);
+
+  it("no computador: topo, conteúdo e rodapé alinhados, e a tela em duas colunas", async () => {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: 1366, height: 900 });
+    await p.goto(BASE);
+    const [marca, conteudo, rodape] = await p.evaluate(() => [".marca", "#tela-inicio .hero", ".rodape-alerta"].map((s) => Math.round(document.querySelector(s)!.getBoundingClientRect().left)));
+    expect(conteudo).toBe(marca);
+    expect(rodape).toBe(marca);
+    expect(await p.$eval("#tela-inicio", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length)).toBe(2);
+  }, 30_000);
 });

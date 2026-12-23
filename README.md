@@ -40,9 +40,9 @@ Idosa cola o Pix ──► app confere o código ──► link com o pedido no 
 Idosa recebe "NÃO PAGUE!" ◄── WhatsApp ◄── familiar toca em "Não pague" ◄── app mostra o alerta
 ```
 
-1. **Quem pede** cola o Pix "copia e cola" ou a linha do boleto (ou aponta a câmera, no Android: lê o QR Code do Pix e também o **código de barras do boleto impresso**, descartando leituras tortas pelo dígito verificador) e diz, se souber, para quem acha que está pagando e quanto. Se o código cobrar mais do que a pessoa esperava (o golpe do boleto com valor trocado), o app acende o alerta vermelho.
+1. **Quem pede** cola o Pix "copia e cola" ou a linha do boleto (ou aponta a câmera: lê o QR Code do Pix em qualquer celular ou computador, e no Android também o **código de barras do boleto impresso**, descartando leituras tortas pelo dígito verificador; ou escolhe uma **foto ou print do QR Code** que chegou no WhatsApp). O app aceita o código do jeito que ele chega: com quebra de linha no meio, dentro de uma mensagem ou com acento no nome. Se a pessoa colar só a chave Pix (CPF, celular, e-mail), o app explica por que a chave sozinha não basta e diz, se souber, para quem acha que está pagando e quanto. Se o código cobrar mais do que a pessoa esperava (o golpe do boleto com valor trocado), o app acende o alerta vermelho.
    Também dá para **colar a mensagem que veio junto** (SMS, WhatsApp). O app procura, sem IA e sem nada sair do celular, os sinais clássicos de golpe: "troquei de número", ameaça de bloqueio ou corte, pressa, pedido de senha ou código, taxa para liberar prêmio, link encurtado, falsa central de segurança e pedido de segredo. Cada sinal vem explicado em uma frase; dois juntos acendem o vermelho, mesmo que o código em si esteja certo.
-2. O app gera uma mensagem de WhatsApp com um resumo ("Pix para Joao Silva, R$ 187,40") e um link.
+2. O app gera uma mensagem de WhatsApp (o número da família ganha o 55 do Brasil sozinho, e um número incompleto é avisado na hora) com um resumo ("Pix para Joao Silva, R$ 187,40") e um link.
 3. **Quem confere** abre o link e vê recebedor, valor, banco, vencimento e os alertas do Confere Pix: código adulterado (CRC), chave de pessoa física, boleto vencido, dígitos que não conferem e, principalmente, **recebedor diferente de quem a pessoa esperava**.
 4. Um toque responde pelo WhatsApp.
 

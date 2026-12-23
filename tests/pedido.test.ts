@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gerarPix } from "../src/conferencia/index.js";
-import { codificar, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, lerValor, recomendacao, resumo, type Pedido } from "../src/pedido.js";
+import { codificar, numeroWhatsApp, decodificar, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, lerValor, recomendacao, resumo, type Pedido } from "../src/pedido.js";
 
 const pixLuz = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
 const pedido: Pedido = { codigo: pixLuz, quem: "Vó Maria", esperado: "Conta de luz", em: "2026-12-09T15:00:00.000Z" };
@@ -43,7 +43,9 @@ describe("mensagens", () => {
     expect(mensagemResposta("ligar", pedido)).toMatch(/não pague ainda/);
   });
   it("link do WhatsApp com e sem telefone", () => {
-    expect(linkWhatsApp("oi", "(11) 98888-7777")).toBe("https://wa.me/11988887777?text=oi");
+    expect(linkWhatsApp("oi", "(11) 98888-7777")).toBe("https://wa.me/5511988887777?text=oi");
+    expect(linkWhatsApp("oi", "+55 11 98888-7777")).toBe("https://wa.me/5511988887777?text=oi");
+    expect(linkWhatsApp("oi", "abc")).toBe("https://wa.me/?text=oi");
     expect(linkWhatsApp("olá mundo")).toBe("https://wa.me/?text=ol%C3%A1%20mundo");
   });
 });
@@ -104,5 +106,23 @@ describe("mensagem que veio junto", () => {
   });
   it("sem mensagem, nada muda", () => {
     expect(recomendacao(pixLuz, "Conta de luz", undefined, "").nivel).toBe(recomendacao(pixLuz, "Conta de luz").nivel);
+  });
+});
+
+describe("numeroWhatsApp", () => {
+  it("põe o 55 do Brasil quando a pessoa digita só DDD e número", () => {
+    expect(numeroWhatsApp("(11) 98888-7777")).toBe("5511988887777");
+    expect(numeroWhatsApp("11 3333-4444")).toBe("551133334444");
+    expect(numeroWhatsApp("0 21 96666-5555")).toBe("5521966665555");
+    expect(numeroWhatsApp("+55 (55) 99999-8888")).toBe("5555999998888");
+    expect(numeroWhatsApp("55 99999-8888")).toBe("5555999998888");
+  });
+  it("recusa número sem DDD ou incompleto", () => {
+    expect(numeroWhatsApp("98888-7777")).toBeNull();
+    expect(numeroWhatsApp("")).toBeNull();
+    expect(numeroWhatsApp("(00) 98888-7777")).toBeNull();
+  });
+  it("mantém número de outro país que já vem com o código", () => {
+    expect(numeroWhatsApp("+351 912 345 678")).toBe("351912345678");
   });
 });

@@ -250,10 +250,64 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
   background: transparent; color: var(--perigo-tinta); border: 2px solid var(--linha); }
 .contraste-alto .rodape-alerta, .contraste-alto .apagar-dados { border: 3px solid #fff; }
 
+/* Leitura pela câmera ou por foto */
+.leitura { display: grid; gap: 10px; margin-top: 14px; }
+.leitura button { margin: 0; }
+.so-leitor { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.camera-caixa { margin-top: 12px; padding: 12px; border-radius: var(--raio-p); background: var(--superficie-2); }
+.camera-caixa video { display: block; margin: 0; max-height: 60vh; object-fit: cover; background: #000; }
+.camera-caixa .opc { margin: 10px 0 0; }
+.camera-caixa button { margin-top: 10px; }
+.reserva-whats { margin: 10px 0 0; text-align: center; font-weight: 700; }
+.reserva-whats a { display: inline-block; padding: 10px 6px; }
+
 @media (min-width: 720px) {
   main { padding-top: 32px; }
   .hero h1 { font-size: 2rem; }
 }
+
+/*
+  Computador: a mesma largura para a barra do topo, o conteúdo e o rodapé, com as bordas
+  alinhadas. Cada tela em duas colunas: o título fica à esquerda (e acompanha a rolagem),
+  e o que fazer fica à direita. O texto continua alinhado à esquerda: texto justificado abre
+  buracos entre as palavras e cansa quem lê devagar ou com lupa (WCAG 1.4.8).
+*/
+@media (min-width: 960px) {
+  :root { --largura: 1140px; --margem: 40px; }
+  .topo { padding-left: max(var(--margem), calc((100% - var(--largura)) / 2 + var(--margem)));
+    padding-right: max(var(--margem), calc((100% - var(--largura)) / 2 + var(--margem))); }
+  main, .rodape { max-width: var(--largura); padding-left: var(--margem); padding-right: var(--margem); }
+  main { padding-top: 40px; padding-bottom: 40px; }
+  .duas-colunas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .duas-colunas > .cabeca { position: sticky; top: 108px; }
+  .duas-colunas > .cabeca h1 { font-size: 2.1rem; }
+  .duas-colunas > .cabeca .sub { font-size: 1.05rem; }
+  .duas-colunas > .corpo > :first-child { margin-top: 0; }
+  .duas-colunas > .corpo > .titulo-secao:first-child { margin-top: 4px; }
+  .hero { padding-top: 0; }
+  .hero h1 { font-size: 2.5rem; }
+
+  /* Pedido: o título por cima, e os dois passos lado a lado */
+  #tela-pedir.duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  #tela-pedir > .cabeca { position: static; }
+  #tela-pedir .passos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  #tela-pedir .passos > li { margin: 0; }
+  #tela-pedir a.voltar { max-width: 360px; }
+
+  /* Familiar respondendo: os três botões lado a lado, embaixo do resultado */
+  #tela-conferir .botoes:not(.duplas) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #tela-conferir .botoes:not(.duplas) button { flex-direction: column; gap: 6px; min-height: 96px; }
+
+  .cartoes.pequenos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  a.voltar { justify-content: flex-start; }
+  .rodape { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; text-align: left; padding-top: 24px; border-top: 1px solid var(--linha); }
+  .rodape-alerta { grid-column: 1 / -1; }
+  .rodape-links { justify-content: flex-start; }
+  .rodape .apagar-dados { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  button:hover:not(:disabled) { filter: brightness(1.06); }
+}
+:root.letra-grande .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+:root.letra-grande .duas-colunas > .cabeca { position: static; }
 
 /* Cartilha para imprimir */
 .cartilha { background: var(--superficie); border-radius: var(--raio); padding: 16px; margin-top: 16px; box-shadow: var(--sombra); }

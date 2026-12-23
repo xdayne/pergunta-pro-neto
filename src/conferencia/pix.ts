@@ -4,7 +4,36 @@ import type { Alerta } from "./alertas.js";
 
 export interface Tlv { id: string; valor: string }
 
+/**
+ * Lê campos "id + tamanho + valor". O manual do Pix conta o tamanho em caracteres, mas há
+ * gerador que conta em bytes (nome com acento, como "José", vira 5 bytes). Tenta do jeito
+ * oficial e, se não fechar, tenta contando bytes, para não recusar um Pix verdadeiro.
+ */
 export function lerTlv(texto: string): Tlv[] {
+  try {
+    return lerTlvPor(texto);
+  } catch (e) {
+    if (!/[^\x00-\x7f]/.test(texto)) throw e;
+    return lerTlvBytes(texto);
+  }
+}
+
+function lerTlvBytes(texto: string): Tlv[] {
+  const b = new TextEncoder().encode(texto);
+  const dec = new TextDecoder();
+  const itens: Tlv[] = [];
+  let i = 0;
+  while (i < b.length) {
+    const cab = dec.decode(b.slice(i, i + 4));
+    const tam = Number(cab.slice(2, 4));
+    if (!/^\d{4}$/.test(cab) || i + 4 + tam > b.length) throw new Error(`Estrutura inválida na posição ${i}`);
+    itens.push({ id: cab.slice(0, 2), valor: dec.decode(b.slice(i + 4, i + 4 + tam)) });
+    i += 4 + tam;
+  }
+  return itens;
+}
+
+function lerTlvPor(texto: string): Tlv[] {
   const itens: Tlv[] = [];
   let i = 0;
   while (i < texto.length) {

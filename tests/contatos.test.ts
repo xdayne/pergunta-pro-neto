@@ -11,8 +11,16 @@ it("guarda até 3 pessoas com WhatsApp válido, sem repetir número", () => {
     { nome: "Quarta", telefone: "31955554444" },
   ]);
   expect(r).toEqual([
-    { nome: "Neto João", telefone: "11988887777" },
-    { nome: "Contato 2", telefone: "11977776666" },
-    { nome: "Ana", telefone: "21966665555" },
+    { nome: "Neto João", telefone: "5511988887777" },
+    { nome: "Contato 2", telefone: "5511977776666" },
+    { nome: "Ana", telefone: "5521966665555" },
   ]);
+});
+
+it("o mesmo número com e sem 55 conta como um só", () => {
+  const r = contatosValidos([
+    { nome: "A", telefone: "+55 (11) 98888-7777" },
+    { nome: "B", telefone: "011 98888-7777" },
+  ]);
+  expect(r.map((c) => c.telefone)).toEqual(["5511988887777"]);
 });

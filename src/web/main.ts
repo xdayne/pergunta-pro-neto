@@ -1,13 +1,14 @@
-import { conferir, conferirLink, conferirTelefone, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
+import { conferir, extrairCodigo, pareceChavePix, conferirLink, conferirTelefone, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
 import { DICAS, palavraValida, sortearPalavra } from "../palavra.js";
 import { passos, relato } from "../socorro.js";
 import { cartilha, cartilhaTexto, type Passo } from "../cartilha.js";
 import { ESCUDO, ICONES } from "./icones.js";
+import { cameraDisponivel, criarLeituraCamera, lerDeArquivo, motivoCamera } from "./camera.js";
 import { AJUSTES, progresso } from "../protecao.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
-import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
+import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (t: string) => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
@@ -109,9 +110,38 @@ function ligarAjudasDoPedido(campos: { nome: HTMLInputElement; tel: HTMLInputEle
   atualizarResumo();
 }
 
+/**
+ * Abre o WhatsApp numa aba nova. Alguns navegadores (os de dentro do Instagram e do Facebook,
+ * ou com bloqueio de janelas) não deixam; por isso aparece também um link para tocar.
+ */
+function abrirWhatsApp(url: string, depoisDe: HTMLElement) {
+  window.open(url, "_blank", "noopener");
+  let reserva = depoisDe.nextElementSibling as HTMLElement | null;
+  if (!reserva?.classList.contains("reserva-whats")) {
+    reserva = document.createElement("p");
+    reserva.className = "reserva-whats";
+    reserva.setAttribute("role", "status");
+    depoisDe.after(reserva);
+  }
+  reserva.innerHTML = "";
+  const a = document.createElement("a");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = "O WhatsApp não abriu? Toque aqui.";
+  reserva.append(a);
+}
+
 /** Mostra o erro do código e leva a pessoa de volta para a caixa, sem ela precisar procurar. */
 function erroCodigo() {
-  $("erro-pedir").textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto, e tente de novo.";
+  const texto = $<HTMLTextAreaElement>("codigo").value.trim();
+  const chave = texto ? pareceChavePix(texto) : null;
+  const nomes = { cpf: "um CPF", cnpj: "um CNPJ", telefone: "um número de celular", email: "um e-mail", aleatoria: "uma chave aleatória" } as const;
+  $("erro-pedir").textContent = !texto
+    ? "Primeiro cole o código do Pix ou do boleto no passo 1."
+    : chave
+      ? `Isso parece ${nomes[chave]}, ou seja, só a chave Pix. Ela sozinha não mostra o valor nem confirma para quem vai o dinheiro. Peça a quem cobrou o Pix “copia e cola” ou o QR Code. Se for pagar pela chave, confira no app do banco o nome que aparece antes de confirmar.`
+      : "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto, e tente de novo.";
   $("codigo-ok").textContent = "";
   const codigo = $<HTMLTextAreaElement>("codigo");
   codigo.scrollIntoView({ block: "center" });
@@ -137,7 +167,7 @@ function telaPedir() {
   ligarAjudasDoPedido(campos);
 
   $("perguntar").addEventListener("click", () => {
-    const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
+    const codigo = extrairCodigo($<HTMLTextAreaElement>("codigo").value);
     const erro = $("erro-pedir");
     erro.textContent = "";
     try {
@@ -152,9 +182,21 @@ function telaPedir() {
     const contatos = contatosValidos(digitados);
     const pedido: Pedido = { codigo, quem: quem.value.trim() || "alguém da família", esperado: $<HTMLInputElement>("esperado").value.trim() || undefined, valorEsperado: lerValor($<HTMLInputElement>("valor-esperado").value), mensagem: $<HTMLTextAreaElement>("mensagem").value.trim() || undefined, em: new Date().toISOString() };
     const link = linkDoPedido(location.href, pedido);
-    const enviar = (telefone?: string) => window.open(linkWhatsApp(mensagemPedido(pedido, link), telefone), "_blank", "noopener");
+    const enviar = (telefone?: string) => abrirWhatsApp(linkWhatsApp(mensagemPedido(pedido, link), telefone), $("perguntar"));
+    const digitouAlgum = campos.some((c) => c.tel.value.replace(/\D/g, "").length > 0);
+    if (!contatos.length && digitouAlgum) {
+      // Número incompleto: melhor avisar do que abrir o WhatsApp com "número inválido".
+      erro.textContent = "O número do WhatsApp parece incompleto. Digite o DDD e o número, por exemplo (11) 98888-7777.";
+      const config = $<HTMLDetailsElement>("config");
+      config.open = true;
+      const campo = campos.find((c) => c.tel.value.trim()) ?? campos[0];
+      campo.tel.scrollIntoView({ block: "center" });
+      campo.tel.focus();
+      return;
+    }
     if (contatos.length <= 1) {
-      enviar(contatos[0]?.telefone ?? campos[0].tel.value);
+      // Sem número: o WhatsApp abre e a pessoa escolhe para quem mandar.
+      enviar(contatos[0]?.telefone);
       return;
     }
     const caixa = $("botoes-contato");
@@ -172,7 +214,7 @@ function telaPedir() {
   });
 
   $("conferir-eu").addEventListener("click", () => {
-    const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
+    const codigo = extrairCodigo($<HTMLTextAreaElement>("codigo").value);
     const erro = $("erro-pedir");
     erro.textContent = "";
     try {
@@ -188,7 +230,7 @@ function telaPedir() {
   });
 
   $("mostrar-qr").addEventListener("click", () => {
-    const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
+    const codigo = extrairCodigo($<HTMLTextAreaElement>("codigo").value);
     const erro = $("erro-pedir");
     erro.textContent = "";
     try {
@@ -203,43 +245,56 @@ function telaPedir() {
     $("qr-pedido").hidden = false;
   });
 
-  // Leitura com a câmera onde o navegador oferece BarcodeDetector (Chrome no Android):
-  // QR Code do Pix e código de barras do boleto impresso (formato ITF).
-  type Leitor = { detect(v: HTMLVideoElement): Promise<{ rawValue: string; format: string }[]> };
-  const Detector = (window as unknown as {
-    BarcodeDetector?: { new (o: object): Leitor; getSupportedFormats?(): Promise<string[]> };
-  }).BarcodeDetector;
-  if (Detector && navigator.mediaDevices) {
-    const botao = $("ler-qr");
-    botao.hidden = false;
-    botao.addEventListener("click", async () => {
-      const video = $<HTMLVideoElement>("camera");
-      const dica = $("dica-camera");
-      const suportados = (await Detector.getSupportedFormats?.().catch(() => [])) ?? [];
-      const formatos = ["qr_code", "itf"].filter((f) => !suportados.length || suportados.includes(f));
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-      video.srcObject = stream;
-      video.hidden = false;
-      dica.hidden = false;
-      await video.play();
-      const det = new Detector({ formats: formatos });
-      const ler = async () => {
-        const leituras = await det.detect(video).catch(() => []);
-        const ok = leituras.map((l) => aceitarLeitura(l.format, l.rawValue)).find(Boolean);
-        if (ok) {
-          $<HTMLTextAreaElement>("codigo").value = ok;
-          for (const t of stream.getTracks()) t.stop();
-          video.hidden = true;
-          dica.hidden = true;
-          $("erro-pedir").textContent = "";
-          $("codigo").dispatchEvent(new Event("input"));
-          return;
-        }
-        requestAnimationFrame(ler);
-      };
-      ler();
+  ligarLeitura();
+}
+
+/** Botões de ler o código pela câmera ou por uma foto/print, com aviso claro quando não dá. */
+function ligarLeitura() {
+  const codigo = $<HTMLTextAreaElement>("codigo");
+  const erro = $("erro-camera");
+  const caixa = $("camera-caixa");
+  const video = $<HTMLVideoElement>("camera");
+  const botaoCamera = $<HTMLButtonElement>("ler-qr");
+  const leitura = criarLeituraCamera();
+  const colocar = (texto: string) => {
+    codigo.value = texto;
+    erro.textContent = "";
+    $("erro-pedir").textContent = "";
+    codigo.dispatchEvent(new Event("input"));
+    codigo.scrollIntoView({ block: "center" });
+  };
+  const fechar = () => { leitura.fechar(); caixa.hidden = true; botaoCamera.hidden = !cameraDisponivel(); };
+  if (cameraDisponivel()) {
+    botaoCamera.hidden = false;
+    botaoCamera.addEventListener("click", async () => {
+      erro.textContent = "";
+      caixa.hidden = false;
+      botaoCamera.hidden = true;
+      caixa.scrollIntoView({ block: "center" });
+      try {
+        await leitura.abrir(video, (lido) => { fechar(); colocar(lido); });
+      } catch (e) {
+        fechar();
+        erro.textContent = motivoCamera(e);
+      }
     });
+    $("fechar-camera").addEventListener("click", fechar);
+    addEventListener("hashchange", () => leitura.fechar());
   }
+  const arquivo = $<HTMLInputElement>("arquivo-foto");
+  $("ler-foto").addEventListener("click", () => { erro.textContent = ""; arquivo.value = ""; arquivo.click(); });
+  arquivo.addEventListener("change", async () => {
+    const f = arquivo.files?.[0];
+    if (!f) return;
+    erro.textContent = "Lendo a imagem…";
+    try {
+      const lido = await lerDeArquivo(f);
+      if (lido) colocar(lido);
+      else erro.textContent = "Não achei um QR Code nem um código de barras nessa imagem. Tente uma foto mais de perto, sem reflexo, ou cole o código.";
+    } catch {
+      erro.textContent = "Não consegui ler essa imagem. Tente outra foto ou cole o código.";
+    }
+  });
 }
 
 /** Mostra recebedor, valor, alertas e a recomendação. Usado por quem confere e por quem confere sozinho. */
@@ -281,7 +336,7 @@ function telaConferir(p: Pedido) {
   ligarOuvir("ouvir", "recomendacao", "alertas");
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-veredito]")) {
-    b.addEventListener("click", () => window.open(linkWhatsApp(mensagemResposta(b.dataset.veredito as Veredito, p)), "_blank", "noopener"));
+    b.addEventListener("click", () => abrirWhatsApp(linkWhatsApp(mensagemResposta(b.dataset.veredito as Veredito, p)), b.parentElement!));
   }
 }
 
@@ -463,10 +518,33 @@ function telaCartilha() {
   });
 }
 
+/**
+ * No computador, cada tela vira duas colunas: título e explicação à esquerda, o que fazer à direita.
+ * Aqui só separamos o começo da tela (rótulo, título e subtítulo) do resto; o CSS decide o layout,
+ * e no celular tudo continua numa coluna só, na mesma ordem.
+ */
+function organizarColunas() {
+  for (const s of document.querySelectorAll<HTMLElement>("main > section")) {
+    if (s.id === "tela-cartilha" || s.id === "tela-erro") continue;
+    const filhos = [...s.children] as HTMLElement[];
+    const n = s.id === "tela-inicio" ? 1 : filhos.findIndex((f) => !(f.matches("h1, p.sub, p.rotulo")));
+    if (n <= 0) continue;
+    const cabeca = document.createElement("header");
+    cabeca.className = "cabeca";
+    const corpo = document.createElement("div");
+    corpo.className = "corpo";
+    cabeca.append(...filhos.slice(0, n));
+    corpo.append(...filhos.slice(n));
+    s.append(cabeca, corpo);
+    s.classList.add("duas-colunas");
+  }
+}
+
 function iniciar() {
+  organizarColunas();
   ligarLetraMaior();
   $("apagar-dados").addEventListener("click", () => {
-    if (!confirm("Apagar nomes, telefones e preferências salvos neste celular?")) return;
+    if (!confirm("Apagar nomes, telefones e preferências salvos neste aparelho?")) return;
     localStorage.clear();
     location.reload();
   });
