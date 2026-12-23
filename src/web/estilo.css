@@ -148,6 +148,9 @@ summary { font-weight: 700; cursor: pointer; min-height: 32px; color: var(--marc
 .contraste-alto details { border: 3px solid #fff; }
 fieldset.contato { border: 1px solid var(--linha); border-radius: var(--raio-p); margin: 14px 0 0; padding: 4px 12px 12px; }
 fieldset.contato legend { font-weight: 700; padding: 0 4px; }
+#compra-form fieldset.contato { padding: 14px 16px 8px; }
+#compra-form fieldset.contato legend { float: left; width: 100%; padding: 0; margin-bottom: 6px; }
+#compra-form fieldset.contato legend + * { clear: both; }
 .sim-nao { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 20px; font-weight: 600; }
 .sim-nao input { width: 24px; height: 24px; }
 .contraste-alto fieldset.contato { border: 3px solid #fff; }
