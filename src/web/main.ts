@@ -448,6 +448,11 @@ function telaCartilha() {
 
 function iniciar() {
   ligarLetraMaior();
+  $("apagar-dados").addEventListener("click", () => {
+    if (!confirm("Apagar nomes, telefones e preferências salvos neste celular?")) return;
+    localStorage.clear();
+    location.reload();
+  });
   if (location.hash === "#treino") return telaTreino();
   if (location.hash === "#palavra") return telaPalavra();
   if (location.hash === "#socorro") return telaSocorro();

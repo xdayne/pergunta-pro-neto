@@ -26,6 +26,7 @@ dt { color: #444; } dd { margin: 0; word-break: break-word; font-weight: 600; }
 .botoes .nao { background: #b91c1c; color: #fff; }
 .botoes .ligar { background: #e8eef0; color: #111; }
 footer { text-align: center; font-size: .8rem; color: #444; padding: 16px; }
+footer .apagar-dados { display: inline-block; width: auto; min-height: 48px; margin-top: 8px; font-size: .9rem; }
 
 #qr-pedido { margin: 16px 0; text-align: center; }
 #qr-imagem svg { width: min(320px, 90vw); height: auto; background: #fff; }

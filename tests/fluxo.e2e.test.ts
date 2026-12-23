@@ -196,6 +196,15 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$eval("#telefone-2", (e) => (e as HTMLInputElement).value)).toBe("21966665555");
   }, 30_000);
 
+  it("apagar o que ficou salvo limpa os contatos deste celular", async () => {
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    await p.evaluate(() => localStorage.setItem("contatos", JSON.stringify([{ nome: "Ana", telefone: "11999998888" }])));
+    p.on("dialog", (d) => void d.accept());
+    await Promise.all([p.waitForNavigation(), p.click("#apagar-dados")]);
+    expect(await p.evaluate(() => localStorage.length)).toBe(0);
+  }, 30_000);
+
   it("treino: mostra a situação, corrige a resposta e dá o placar", async () => {
     const p = await navegador.newPage();
     await p.goto(PAGAR);
