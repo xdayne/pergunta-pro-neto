@@ -74,7 +74,7 @@ function ligarAjudasDoPedido(campos: { nome: HTMLInputElement; tel: HTMLInputEle
     if (!texto) { ok.textContent = ""; return; }
     try {
       const r = conferir(texto);
-      ok.textContent = r.tipo === "pix" ? "✔ Entendi: é um Pix. Agora vá para o passo 2." : "✔ Entendi: é um boleto. Agora vá para o passo 2.";
+      ok.textContent = r.tipo === "pix" ? "Entendi: é um Pix. Agora vá para o passo 2." : "Entendi: é um boleto. Agora vá para o passo 2.";
       $("erro-pedir").textContent = "";
     } catch {
       ok.textContent = "";
