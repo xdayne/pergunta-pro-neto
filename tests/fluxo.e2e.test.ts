@@ -296,4 +296,16 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(rodape).toBe(marca);
     expect(await p.$eval("#tela-inicio", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length)).toBe(2);
   }, 30_000);
+  it("texto corrido justificado, com hifenização, e o cartão da palavra-senha continua centralizado", async () => {
+    const p = await navegador.newPage();
+    await p.goto(BASE + "#pagar");
+    const [alinha, hifen] = await p.$eval("#tela-pedir .passos > li p", (e) => [getComputedStyle(e).textAlign, getComputedStyle(e).hyphens]);
+    expect(alinha).toBe("justify");
+    expect(hifen).toBe("auto");
+    const p2 = await navegador.newPage();
+    await p2.goto(BASE + "#palavra");
+    await p2.waitForSelector(".cartao-palavra p");
+    const centro = await p2.$$eval(".cartao-palavra p", (ps) => ps.map((e) => getComputedStyle(e).textAlign));
+    for (const c of centro) expect(c).toBe("center");
+  }, 30_000);
 });

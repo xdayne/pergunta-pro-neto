@@ -358,3 +358,8 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
   .cartao-palavra { border: 3px dashed #000; background: #fff; color: #000; box-shadow: none; }
 }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Texto corrido justificado (pedido da Dayne), com hifenização em português para não abrir buracos entre as palavras.
+   Títulos, botões e cartões centralizados continuam como estavam. */
+:where(main) :where(p, .sub, .lista-dicas li, .lista-passos li) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.cartao-palavra p, #qr-pedido p { text-align: center; }
