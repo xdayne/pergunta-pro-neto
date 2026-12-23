@@ -148,6 +148,8 @@ summary { font-weight: 700; cursor: pointer; min-height: 32px; color: var(--marc
 .contraste-alto details { border: 3px solid #fff; }
 fieldset.contato { border: 1px solid var(--linha); border-radius: var(--raio-p); margin: 14px 0 0; padding: 4px 12px 12px; }
 fieldset.contato legend { font-weight: 700; padding: 0 4px; }
+.sim-nao { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: 20px; font-weight: 600; }
+.sim-nao input { width: 24px; height: 24px; }
 .contraste-alto fieldset.contato { border: 3px solid #fff; }
 video { width: 100%; border-radius: var(--raio-p); margin-top: 10px; }
 
@@ -298,3 +300,4 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
   .cartilha .desenho svg { width: 38px; height: 38px; }
   .cartao-palavra { border: 3px dashed #000; background: #fff; color: #000; box-shadow: none; }
 }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

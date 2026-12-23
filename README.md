@@ -115,6 +115,15 @@ Cola o número que ligou ou mandou mensagem. O app não descobre de quem é (iss
 número de fora do Brasil (o "troquei de número" do WhatsApp), DDD que não existe, central 0800/4004 "do banco"
 (o número na tela pode ser falsificado), telemarketing 0303 e número pago 0500/0900 (`src/conferencia/telefone.ts`).
 
+## Antes de comprar numa loja da internet (`#compra`)
+
+Sete perguntas sobre a loja e o anúncio (preço perto da metade, Pix no nome de uma pessoa, só Pix ou boleto,
+anúncio em rede social, contagem regressiva, site sem CNPJ e endereço, atendimento só por WhatsApp). Um sinal grave,
+ou três de atenção juntos, já dão "Não compre". Embaixo vêm os passos para qualquer compra: digitar o endereço em vez
+de clicar no anúncio, conferir o CNPJ na Receita Federal, pesquisar no Reclame Aqui e no consumidor.gov.br e pagar
+com cartão virtual, que dá para contestar. O Decreto 7.962/2013 obriga a loja online a mostrar CNPJ e endereço. Regras
+em `src/compra.ts`.
+
 ## Proteja a conta em 6 ajustes (`#protecao`)
 
 Uma lista para a família fazer junto, com o celular da pessoa mais velha na mão: baixar o limite do Pix (diminuir

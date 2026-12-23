@@ -6,6 +6,7 @@ import { passos, relato } from "../socorro.js";
 import { cartilha, cartilhaTexto, type Passo } from "../cartilha.js";
 import { ESCUDO, ICONES } from "./icones.js";
 import { AJUSTES, progresso } from "../protecao.js";
+import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { aceitarLeitura, contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -417,6 +418,22 @@ function telaProtecao() {
   atualizar();
 }
 
+function telaCompra() {
+  mostrar("tela-compra");
+  $("compra-form").innerHTML = PERGUNTAS_COMPRA.map(
+    (p) => `<fieldset class="contato"><legend>${esc(p.texto)}</legend>
+      <label class="sim-nao"><input type="radio" name="${p.id}" value="sim"> Sim</label>
+      <label class="sim-nao"><input type="radio" name="${p.id}" value="nao"> Não</label></fieldset>`,
+  ).join("");
+  $("compra-passos").innerHTML = PASSOS_COMPRA.map((p) => `<li>${esc(p)}</li>`).join("");
+  $("compra-form").addEventListener("change", () => {
+    const sim = PERGUNTAS_COMPRA.filter((p) => document.querySelector<HTMLInputElement>(`input[name=${p.id}][value=sim]`)?.checked).map((p) => p.id);
+    const r = avaliarCompra(sim);
+    $("compra-resultado").innerHTML = `<div class="caixa ${r.nivel}"><p><strong>${esc(r.titulo)}</strong></p>
+      ${r.alertas.length ? `<ul>${r.alertas.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}</div>`;
+  });
+}
+
 function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
@@ -460,6 +477,7 @@ function iniciar() {
   if (location.hash === "#link") return telaLink();
   if (location.hash === "#numero") return telaNumero();
   if (location.hash === "#protecao") return telaProtecao();
+  if (location.hash === "#compra") return telaCompra();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

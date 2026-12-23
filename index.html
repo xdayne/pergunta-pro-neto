@@ -36,13 +36,14 @@
     <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></symbol>
     <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
     <symbol id="i-sortear" viewBox="0 0 24 24"><path d="M4 7h3.5c5 0 4 10 9 10H20M17 14l3 3-3 3"/><path d="M4 17h3.5c1.5 0 2.4-.9 3-2M14 9.2c.6-1.3 1.4-2.2 2.5-2.2H20M17 4l3 3-3 3"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
     <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></symbol>
   </svg>
 
   <header class="topo">
-    <a class="marca" href="./" aria-label="Pergunta pro Neto, Confere Pix: início">
+    <a class="marca" href="./">
       <img src="./icone.svg" alt="" width="44" height="44" />
-      <span><span class="marca-nome">Pergunta pro Neto</span><span class="marca-sub">Confere Pix</span></span>
+      <span><span class="marca-nome">Pergunta pro Neto</span><span class="marca-sub">Confere Pix</span><span class="so-leitor">, início</span></span>
     </a>
     <div class="ajustes" role="group" aria-label="Ajustes de leitura">
       <button id="letra-maior" class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-letra"/></svg><span>Letra maior</span></button>
@@ -61,6 +62,7 @@
         <a class="cartao-opcao destaque" href="#pagar"><span class="icone"><svg class="i"><use href="#i-dinheiro"/></svg></span><span class="texto"><strong>Me pediram um Pix ou boleto</strong><small>Veja para quem vai o dinheiro ou pergunte para a família</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#link"><span class="icone"><svg class="i"><use href="#i-link"/></svg></span><span class="texto"><strong>Chegou um link estranho</strong><small>Por SMS, WhatsApp ou e-mail</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#numero"><span class="icone"><svg class="i"><use href="#i-telefone"/></svg></span><span class="texto"><strong>Um número que não conheço me ligou</strong><small>Ou mandou mensagem pedindo dinheiro</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao" href="#compra"><span class="icone"><svg class="i"><use href="#i-carrinho"/></svg></span><span class="texto"><strong>Vou comprar numa loja da internet</strong><small>Confira se a loja é de verdade antes de pagar</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao alerta" href="#socorro"><span class="icone"><svg class="i"><use href="#i-socorro"/></svg></span><span class="texto"><strong>Caí num golpe</strong><small>O que fazer agora, passo a passo</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </nav>
       <h2 class="titulo-secao">Para se proteger</h2>
@@ -246,6 +248,16 @@
         <button id="numero-conferir" class="principal" type="button"><svg class="i"><use href="#i-lupa"/></svg> Conferir</button>
         <div id="numero-resultado" aria-live="polite"></div>
       </div>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
+    </section>
+
+    <section id="tela-compra" hidden>
+      <h1>Antes de comprar, confira a loja</h1>
+      <p class="sub">Responda pensando na loja e no anúncio. Leva um minuto.</p>
+      <form id="compra-form" class="cartao"></form>
+      <div id="compra-resultado" aria-live="polite"></div>
+      <h2 class="titulo-secao">Para qualquer compra</h2>
+      <ol id="compra-passos" class="cartao"></ol>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
