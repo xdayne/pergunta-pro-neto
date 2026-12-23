@@ -105,10 +105,10 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await fundo()).toBe("rgb(0, 0, 0)");
     expect(await p.$eval("#contraste", (e) => e.getAttribute("aria-pressed"))).toBe("true");
     await p.click("#contraste");
-    expect(await fundo()).toBe("rgb(255, 255, 255)");
+    expect(await fundo()).toBe("rgb(246, 242, 234)");
     await p.emulateMediaFeatures([{ name: "prefers-contrast", value: "no-preference" }]);
     await p.reload();
-    expect(await fundo()).toBe("rgb(255, 255, 255)");
+    expect(await fundo()).toBe("rgb(246, 242, 234)");
     await p.click("#contraste");
     await p.reload();
     expect(await fundo()).toBe("rgb(0, 0, 0)");
