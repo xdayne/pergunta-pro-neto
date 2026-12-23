@@ -1,11 +1,11 @@
 {
-  "name": "Pergunta pro Neto",
+  "name": "Pergunta pro Neto · Confere Pix",
   "short_name": "Pergunta",
   "description": "Confira Pix e boleto com a família antes de pagar.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b5a4b",
+  "background_color": "#f6f4ef",
+  "theme_color": "#1e40af",
   "lang": "pt-BR",
   "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

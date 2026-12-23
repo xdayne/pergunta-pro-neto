@@ -2,52 +2,88 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b5a4b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e40af" />
   <link rel="icon" href="./icone.svg" type="image/svg+xml" />
-  <title>Pergunta pro Neto · confira com a família antes de pagar</title>
-  <meta name="description" content="Recebeu um Pix ou boleto? Mande para alguém de confiança conferir antes de pagar. Sem cadastro, nada fica guardado." />
+  <title>Pergunta pro Neto · Confere Pix</title>
+  <meta name="description" content="Recebeu um Pix ou boleto? Confira para quem vai o dinheiro e pergunte para alguém de confiança antes de pagar. Sem cadastro, nada fica guardado." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./src/web/estilo.css" />
 </head>
 <body>
-  <div class="barra"><button id="contraste" class="secundario" type="button" aria-pressed="false">◐ Contraste alto</button> <button id="letra-maior" class="secundario" type="button" aria-pressed="false">A+ Letra maior</button></div>
+  <!-- Ícones desenhados para o app: traço único, cantos redondos, grade de 24. Nada vem de fora. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-dinheiro" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.5a12 12 0 0 0 6.4 6.4l1.5-2 4 1.4v2.6a2 2 0 0 1-2 2C11 19.4 4.6 13 4.6 5.5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-socorro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.6 3 8.2 7 9.8 4-1.6 7-5.2 7-9.8V5.8Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+    <symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 14h10v6.5H7Z"/><path d="M16.5 11h.01"/></symbol>
+    <symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></symbol>
+    <symbol id="i-letra" viewBox="0 0 24 24"><path d="m3 19 5-14 5 14M4.8 14h6.4"/><path d="M18 7v8M14 11h8"/></symbol>
+    <symbol id="i-colar" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2.5h6l1.5 2.5h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M4 18.5 5.3 15A8 8 0 1 1 9 18.7Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14ZM18 18h2.5v2.5H18ZM14 20.5h1M20.5 14v1"/></symbol>
+    <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5Z"/><path d="M16.5 9a4.2 4.2 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.3 9.5"/></symbol>
+    <symbol id="i-pare" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3Z"/><path d="M8.5 12h7"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+    <symbol id="i-sortear" viewBox="0 0 24 24"><path d="M4 7h3.5c5 0 4 10 9 10H20M17 14l3 3-3 3"/><path d="M4 17h3.5c1.5 0 2.4-.9 3-2M14 9.2c.6-1.3 1.4-2.2 2.5-2.2H20M17 4l3 3-3 3"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <a class="marca" href="./" aria-label="Pergunta pro Neto, Confere Pix: início">
+      <img src="./icone.svg" alt="" width="44" height="44" />
+      <span><span class="marca-nome">Pergunta pro Neto</span><span class="marca-sub">Confere Pix</span></span>
+    </a>
+    <div class="ajustes" role="group" aria-label="Ajustes de leitura">
+      <button id="letra-maior" class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-letra"/></svg><span>Letra maior</span></button>
+      <button id="contraste" class="chip" type="button" aria-pressed="false"><svg class="i"><use href="#i-contraste"/></svg><span>Contraste alto</span></button>
+    </div>
+  </header>
+
   <main id="app">
     <section id="tela-inicio" hidden>
-      <header class="boas-vindas">
-        <img src="./icone.svg" alt="" width="64" height="64" />
-        <div>
-          <p class="marca">Pergunta pro Neto</p>
-          <p class="sub">Antes de pagar ou clicar, confira aqui. É de graça e nada fica guardado.</p>
-        </div>
-      </header>
-      <h1>O que aconteceu?</h1>
+      <div class="hero">
+        <p class="hero-selo"><svg class="i"><use href="#i-escudo"/></svg> Grátis, sem cadastro, nada fica guardado</p>
+        <h1>O que aconteceu?</h1>
+        <p class="sub">Toque na situação. Antes de pagar ou clicar, a gente confere junto.</p>
+      </div>
       <nav class="cartoes" aria-label="O que aconteceu">
-        <a class="cartao-opcao destaque" href="#pagar"><span class="icone" aria-hidden="true">💸</span><span><strong>Me pediram um Pix ou boleto</strong><small>Confira para quem vai o dinheiro ou pergunte para a família</small></span></a>
-        <a class="cartao-opcao" href="#link"><span class="icone" aria-hidden="true">🔗</span><span><strong>Chegou um link estranho</strong><small>Por SMS, WhatsApp ou e-mail</small></span></a>
-        <a class="cartao-opcao" href="#numero"><span class="icone" aria-hidden="true">📞</span><span><strong>Um número que não conheço me ligou</strong><small>Ou mandou mensagem pedindo dinheiro</small></span></a>
-        <a class="cartao-opcao alerta" href="#socorro"><span class="icone" aria-hidden="true">🆘</span><span><strong>Caí num golpe</strong><small>O que fazer agora, passo a passo</small></span></a>
+        <a class="cartao-opcao destaque" href="#pagar"><span class="icone"><svg class="i"><use href="#i-dinheiro"/></svg></span><span class="texto"><strong>Me pediram um Pix ou boleto</strong><small>Veja para quem vai o dinheiro ou pergunte para a família</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao" href="#link"><span class="icone"><svg class="i"><use href="#i-link"/></svg></span><span class="texto"><strong>Chegou um link estranho</strong><small>Por SMS, WhatsApp ou e-mail</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao" href="#numero"><span class="icone"><svg class="i"><use href="#i-telefone"/></svg></span><span class="texto"><strong>Um número que não conheço me ligou</strong><small>Ou mandou mensagem pedindo dinheiro</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao alerta" href="#socorro"><span class="icone"><svg class="i"><use href="#i-socorro"/></svg></span><span class="texto"><strong>Caí num golpe</strong><small>O que fazer agora, passo a passo</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </nav>
-      <h2>Para se proteger</h2>
+      <h2 class="titulo-secao">Para se proteger</h2>
       <nav class="cartoes pequenos" aria-label="Para se proteger">
-        <a class="cartao-opcao" href="#palavra"><span class="icone" aria-hidden="true">🔑</span><span><strong>Palavra-senha da família</strong></span></a>
-        <a class="cartao-opcao" href="#protecao"><span class="icone" aria-hidden="true">🛡️</span><span><strong>Proteger a conta do banco</strong></span></a>
-        <a class="cartao-opcao" href="#treino"><span class="icone" aria-hidden="true">🎯</span><span><strong>Treinar: golpe ou não?</strong></span></a>
-        <a class="cartao-opcao" href="#cartilha"><span class="icone" aria-hidden="true">🖨️</span><span><strong>Cartilha para imprimir</strong></span></a>
+        <a class="cartao-opcao" href="#palavra"><span class="icone"><svg class="i"><use href="#i-chave"/></svg></span><span class="texto"><strong>Palavra-senha da família</strong></span></a>
+        <a class="cartao-opcao" href="#protecao"><span class="icone"><svg class="i"><use href="#i-escudo"/></svg></span><span class="texto"><strong>Proteger a conta do banco</strong></span></a>
+        <a class="cartao-opcao" href="#treino"><span class="icone"><svg class="i"><use href="#i-alvo"/></svg></span><span class="texto"><strong>Treinar: golpe ou não?</strong></span></a>
+        <a class="cartao-opcao" href="#cartilha"><span class="icone"><svg class="i"><use href="#i-impressora"/></svg></span><span class="texto"><strong>Cartilha para imprimir</strong></span></a>
       </nav>
     </section>
 
     <section id="tela-pedir" hidden>
-      <h1>Antes de pagar, pergunte pra família</h1>
+      <h1>Antes de pagar, confira</h1>
+      <p class="sub">Dois passos. Se tiver dúvida, peça ajuda para alguém da família.</p>
       <ol class="passos">
-        <li>
+        <li class="cartao">
           <h2><span class="numero" aria-hidden="true">1</span> Cole o código</h2>
           <p class="sub">O Pix "copia e cola" ou os números do boleto.</p>
-          <button id="colar" class="principal" type="button" hidden>📋 Colar o código</button>
+          <button id="colar" class="principal" type="button" hidden><svg class="i"><use href="#i-colar"/></svg> Colar o código</button>
           <label for="codigo">Código para pagar</label>
           <textarea id="codigo" rows="4" autocomplete="off" placeholder="Toque aqui e escolha Colar"></textarea>
           <p id="codigo-ok" class="aviso-ok" role="status"></p>
-          <button id="ler-qr" class="secundario" type="button" hidden>📷 Ler com a câmera (QR Code ou código de barras)</button>
+          <button id="ler-qr" class="secundario" type="button" hidden><svg class="i"><use href="#i-camera"/></svg> Ler com a câmera</button>
           <p id="dica-camera" class="opc" hidden>Código de barras do boleto: deixe o papel deitado, bem iluminado, e encha a tela com as barras.</p>
           <video id="camera" playsinline hidden></video>
           <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
@@ -60,19 +96,20 @@
             <textarea id="mensagem" rows="3" maxlength="600" autocomplete="off" placeholder="Ex.: Oi mãe, troquei de número..."></textarea>
           </details>
         </li>
-        <li>
+        <li class="cartao">
           <h2><span class="numero" aria-hidden="true">2</span> Escolha o que fazer</h2>
           <p id="erro-pedir" class="erro" role="alert"></p>
-          <button id="conferir-eu" class="principal" type="button">🔍 Conferir agora, eu mesmo</button>
+          <button id="conferir-eu" class="principal" type="button"><svg class="i"><use href="#i-lupa"/></svg> Conferir agora, eu mesmo</button>
           <div id="resultado-proprio" hidden aria-live="polite">
-            <h2>O que o código diz</h2>
+            <h3>O que o código diz</h3>
             <div id="recomendacao-propria" class="caixa"></div>
             <dl id="dados-proprios"></dl>
-            <ul id="alertas-proprios"></ul>
-            <button id="ouvir-proprio" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
+            <ul id="alertas-proprios" class="alertas"></ul>
+            <button id="ouvir-proprio" class="secundario ouvir" type="button" hidden><svg class="i"><use href="#i-som"/></svg> Ouvir o resultado</button>
             <p class="opc">Na dúvida, pergunte para a família mesmo assim. Golpista tem pressa; a família, não.</p>
           </div>
-          <button id="perguntar" class="whats" type="button">💬 Perguntar para a família no WhatsApp</button>
+          <div class="ou" aria-hidden="true"><span>ou</span></div>
+          <button id="perguntar" class="whats" type="button"><svg class="i"><use href="#i-conversa"/></svg> Perguntar para a família no WhatsApp</button>
           <div id="escolher-contato" hidden>
             <p id="titulo-escolha"><strong>Para quem perguntar?</strong></p>
             <div id="botoes-contato" role="group" aria-labelledby="titulo-escolha"></div>
@@ -97,27 +134,30 @@
             </fieldset>
             <p class="opc">Fica salvo só neste celular. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
           </details>
-          <button id="mostrar-qr" class="secundario" type="button">📱 A pessoa está do meu lado: mostrar QR Code</button>
+          <button id="mostrar-qr" class="secundario" type="button"><svg class="i"><use href="#i-qr"/></svg> A pessoa está do meu lado: mostrar QR Code</button>
           <figure id="qr-pedido" hidden>
             <div id="qr-imagem" role="img" aria-label="QR Code com o link do pedido de conferência"></div>
             <figcaption>Peça para a pessoa apontar a câmera do celular. Ela vai ver a mesma conferência que o familiar veria.</figcaption>
           </figure>
         </li>
       </ol>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-conferir" hidden>
+      <p class="rotulo"><svg class="i"><use href="#i-pessoas"/></svg> Pedido de conferência</p>
       <h1 id="titulo-conferir"></h1>
-      <div id="recomendacao" class="caixa"></div>
-      <dl id="dados"></dl>
-      <ul id="alertas"></ul>
-      <button id="ouvir" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
-      <p class="sub">O que você responde?</p>
+      <div class="cartao">
+        <div id="recomendacao" class="caixa"></div>
+        <dl id="dados"></dl>
+        <ul id="alertas" class="alertas"></ul>
+        <button id="ouvir" class="secundario ouvir" type="button" hidden><svg class="i"><use href="#i-som"/></svg> Ouvir o resultado</button>
+      </div>
+      <h2 class="titulo-secao">O que você responde?</h2>
       <div class="botoes">
-        <button class="pode" data-veredito="pode" type="button">✅ Pode pagar</button>
-        <button class="nao" data-veredito="nao" type="button">⛔ Não pague</button>
-        <button class="ligar" data-veredito="ligar" type="button">📞 Vou te ligar</button>
+        <button class="pode" data-veredito="pode" type="button"><svg class="i"><use href="#i-ok"/></svg> Pode pagar</button>
+        <button class="nao" data-veredito="nao" type="button"><svg class="i"><use href="#i-pare"/></svg> Não pague</button>
+        <button class="ligar" data-veredito="ligar" type="button"><svg class="i"><use href="#i-telefone"/></svg> Vou te ligar</button>
       </div>
       <p class="opc">A resposta vai pelo seu WhatsApp. Nada fica guardado neste site.</p>
     </section>
@@ -125,80 +165,88 @@
     <section id="tela-treino" hidden>
       <h1>Treino: golpe ou não?</h1>
       <p class="sub">Situações inventadas para praticar. Nenhum desses códigos leva dinheiro a ninguém.</p>
-      <p id="treino-contador" class="opc"></p>
-      <div class="caixa atencao" id="treino-situacao"></div>
-      <h2>O que o código diz</h2>
-      <div id="treino-rec" class="caixa"></div>
-      <dl id="treino-dados"></dl>
-      <ul id="treino-alertas"></ul>
-      <div id="treino-botoes" class="botoes">
-        <button type="button" class="pode" data-pagaria="sim">Eu pagaria</button>
-        <button type="button" class="nao" data-pagaria="nao">Eu não pagaria</button>
+      <p id="treino-contador" class="rotulo"></p>
+      <div class="caixa atencao balao-treino" id="treino-situacao"></div>
+      <div class="cartao">
+        <h2>O que o código diz</h2>
+        <div id="treino-rec" class="caixa"></div>
+        <dl id="treino-dados"></dl>
+        <ul id="treino-alertas" class="alertas"></ul>
+      </div>
+      <div id="treino-botoes" class="botoes duplas">
+        <button type="button" class="pode" data-pagaria="sim"><svg class="i"><use href="#i-ok"/></svg> Eu pagaria</button>
+        <button type="button" class="nao" data-pagaria="nao"><svg class="i"><use href="#i-pare"/></svg> Eu não pagaria</button>
       </div>
       <p id="treino-resposta" class="caixa" hidden aria-live="polite"></p>
       <button id="treino-proximo" class="principal" type="button" hidden>Próxima situação</button>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-palavra" hidden>
       <h1>Palavra-senha da família</h1>
       <p class="sub">Golpista finge ser filho ou neto, diz que trocou de número e pede dinheiro com pressa.
       Combine uma palavra com a família: quem pedir dinheiro tem que saber dizer.</p>
-      <div class="caixa ok cartao" id="palavra-cartao">
-        <p class="opc">Palavra da família</p>
+      <div class="cartao-palavra cartao" id="palavra-cartao">
+        <p class="rotulo"><svg class="i"><use href="#i-chave"/></svg> Palavra da família</p>
         <p id="palavra" class="palavra" aria-live="polite"></p>
         <p>Pediu dinheiro em nome da família? Pergunte a palavra. Errou ou enrolou: é golpe. Desligue e ligue para o número antigo.</p>
       </div>
-      <button id="palavra-outra" class="secundario" type="button">Sortear outra</button>
+      <button id="palavra-outra" class="secundario" type="button"><svg class="i"><use href="#i-sortear"/></svg> Sortear outra</button>
       <label for="palavra-propria">Ou escreva a palavra de vocês</label>
       <input id="palavra-propria" type="text" autocomplete="off" placeholder="Ex.: tatu goiaba" />
       <p id="palavra-erro" class="erro" aria-live="polite"></p>
-      <button id="palavra-imprimir" class="principal" type="button">Imprimir o cartão</button>
-      <h2>Como usar</h2>
-      <ul id="palavra-dicas"></ul>
+      <button id="palavra-imprimir" class="principal" type="button"><svg class="i"><use href="#i-impressora"/></svg> Imprimir o cartão</button>
+      <h2 class="titulo-secao">Como usar</h2>
+      <ul id="palavra-dicas" class="lista-dicas"></ul>
       <p class="opc">A palavra não fica guardada neste celular nem em lugar nenhum.</p>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-socorro" hidden>
       <h1>Caí no golpe. E agora?</h1>
       <p class="sub">Calma: dá para agir. As primeiras horas são as que mais ajudam a recuperar o dinheiro.</p>
-      <ol id="socorro-passos"></ol>
-      <h2>Monte o relato para o banco e o B.O.</h2>
-      <label for="socorro-codigo">Código que você pagou <span class="opc">(Pix copia e cola ou linha do boleto, se tiver)</span></label>
-      <textarea id="socorro-codigo" rows="3" autocomplete="off"></textarea>
-      <label for="socorro-quando">Quando pagou</label>
-      <input id="socorro-quando" type="datetime-local" />
-      <label for="socorro-valor">Quanto pagou <span class="opc">(se souber)</span></label>
-      <input id="socorro-valor" type="text" inputmode="decimal" placeholder="Ex.: 350,00" />
-      <label for="socorro-como">Como foi <span class="opc">(em poucas palavras)</span></label>
-      <textarea id="socorro-como" rows="3"></textarea>
-      <button id="socorro-gerar" class="principal" type="button">Montar o relato</button>
-      <pre id="socorro-relato" class="caixa atencao" hidden aria-live="polite"></pre>
-      <button id="socorro-copiar" class="secundario" type="button" hidden>Copiar o relato</button>
+      <ol id="socorro-passos" class="lista-passos"></ol>
+      <div class="cartao">
+        <h2>Monte o relato para o banco e o B.O.</h2>
+        <label for="socorro-codigo">Código que você pagou <span class="opc">(Pix copia e cola ou linha do boleto, se tiver)</span></label>
+        <textarea id="socorro-codigo" rows="3" autocomplete="off"></textarea>
+        <label for="socorro-quando">Quando pagou</label>
+        <input id="socorro-quando" type="datetime-local" />
+        <label for="socorro-valor">Quanto pagou <span class="opc">(se souber)</span></label>
+        <input id="socorro-valor" type="text" inputmode="decimal" placeholder="Ex.: 350,00" />
+        <label for="socorro-como">Como foi <span class="opc">(em poucas palavras)</span></label>
+        <textarea id="socorro-como" rows="3"></textarea>
+        <button id="socorro-gerar" class="principal" type="button"><svg class="i"><use href="#i-documento"/></svg> Montar o relato</button>
+        <pre id="socorro-relato" class="caixa atencao" hidden aria-live="polite"></pre>
+        <button id="socorro-copiar" class="secundario" type="button" hidden><svg class="i"><use href="#i-colar"/></svg> Copiar o relato</button>
+      </div>
       <p class="opc">Nada do que você escreve aqui sai do celular.</p>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-link" hidden>
       <h1>Esse link é de verdade?</h1>
       <p class="sub">Cole o link que chegou por SMS, WhatsApp ou e-mail. Eu confiro o endereço sem abrir o site.</p>
-      <label for="link-texto">Link</label>
-      <input id="link-texto" type="url" inputmode="url" autocomplete="off" placeholder="Ex.: caixa-gov.com/beneficio" />
-      <button id="link-conferir" class="principal" type="button">Conferir</button>
-      <div id="link-resultado" aria-live="polite"></div>
+      <div class="cartao">
+        <label for="link-texto">Link</label>
+        <input id="link-texto" type="url" inputmode="url" autocomplete="off" placeholder="Ex.: caixa-gov.com/beneficio" />
+        <button id="link-conferir" class="principal" type="button"><svg class="i"><use href="#i-lupa"/></svg> Conferir</button>
+        <div id="link-resultado" aria-live="polite"></div>
+      </div>
       <p class="opc">Na dúvida, não clique: abra o app do banco ou digite o endereço você mesmo.</p>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-numero" hidden>
       <h1>Quem está ligando?</h1>
       <p class="sub">Cole o número que ligou ou mandou mensagem. Eu não descubro de quem é, mas aponto os sinais de golpe.</p>
-      <label for="numero-texto">Número</label>
-      <input id="numero-texto" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: +1 555 201-3344" />
-      <button id="numero-conferir" class="principal" type="button">Conferir</button>
-      <div id="numero-resultado" aria-live="polite"></div>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <div class="cartao">
+        <label for="numero-texto">Número</label>
+        <input id="numero-texto" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: +1 555 201-3344" />
+        <button id="numero-conferir" class="principal" type="button"><svg class="i"><use href="#i-lupa"/></svg> Conferir</button>
+        <div id="numero-resultado" aria-live="polite"></div>
+      </div>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-protecao" hidden>
@@ -207,27 +255,34 @@
       <p id="protecao-progresso" class="caixa ok" role="status"></p>
       <ul id="protecao-lista" class="lista-ajustes"></ul>
       <p class="opc">O que foi feito fica marcado só neste celular.</p>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-cartilha" hidden>
       <div class="nao-imprimir">
-        <p class="sub">Cartilha para imprimir e distribuir no CRAS, na igreja, no grupo de convivência ou na sala de espera.
+        <h1>Cartilha para imprimir</h1>
+        <p class="sub">Para distribuir no CRAS, na igreja, no grupo de convivência ou na sala de espera.
         Os sinais são os mesmos que este app procura nas mensagens.</p>
-        <button id="cartilha-imprimir" class="principal" type="button">Imprimir a cartilha</button>
-        <button id="cartilha-copiar" class="secundario" type="button">Copiar para o grupo do WhatsApp</button>
+        <button id="cartilha-imprimir" class="principal" type="button"><svg class="i"><use href="#i-impressora"/></svg> Imprimir a cartilha</button>
+        <button id="cartilha-copiar" class="secundario" type="button"><svg class="i"><use href="#i-conversa"/></svg> Copiar para o grupo do WhatsApp</button>
       </div>
       <article id="cartilha" class="cartilha"></article>
-      <a class="voltar nao-imprimir" href="./">← Voltar ao início</a>
+      <a class="voltar nao-imprimir" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
     <section id="tela-erro" hidden>
       <h1>Não consegui abrir este pedido</h1>
       <p id="erro-link"></p>
-      <a class="voltar" href="./">← Voltar ao início</a>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
   </main>
-  <footer><a href="./">Início</a> · <a href="#treino">Treinar: golpe ou não?</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.<br />Sem cookies e sem cadastro. Os nomes e telefones da família ficam só neste celular. <button id="apagar-dados" class="secundario apagar-dados" type="button">Apagar o que ficou salvo aqui</button></footer>
+
+  <footer class="rodape">
+    <p class="rodape-alerta"><strong>Na dúvida, não pague</strong> e ligue para o número que está no seu cartão do banco.</p>
+    <p>Sem cookies e sem cadastro. Os nomes e telefones da família ficam só neste celular.</p>
+    <nav class="rodape-links" aria-label="Rodapé"><a href="./">Início</a><a href="#treino">Treinar</a><a href="https://github.com/xdayne/pergunta-pro-neto">Código aberto</a></nav>
+    <button id="apagar-dados" class="apagar-dados" type="button"><svg class="i"><use href="#i-lixeira"/></svg> Apagar o que ficou salvo aqui</button>
+  </footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>
