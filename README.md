@@ -17,6 +17,8 @@ Também dá para **conferir sozinho, na hora**: o app mostra para quem o dinheir
 
 **Palavra-senha da família** (`#palavra`): o golpe do "filho em apuro" e do "troquei de número" chega antes da cobrança. O app sorteia uma palavra combinada (um bicho e uma coisa, como "jabuti pamonha", com sorteio criptográfico) ou aceita a da família, e gera um cartão para imprimir e deixar perto do telefone: quem pedir dinheiro em nome da família tem que saber dizer a palavra. Nada fica guardado.
 
+**Fácil para quem tem dificuldade com o celular**: a primeira tela pergunta "O que aconteceu?" e mostra cartões grandes ("Me pediram um Pix ou boleto", "Chegou um link estranho", "Um número que não conheço me ligou", "Caí num golpe"), em vez de esconder as ferramentas no rodapé. O pedido vem em dois passos numerados, com botão **📋 Colar o código**, aviso na hora quando o código foi entendido e um botão grande de voltar em todas as telas.
+
 Feito para quem enxerga pouco: o botão **A+ Letra maior** aumenta o app inteiro (e fica lembrado), o **◐ Contraste alto** troca para fundo preto com letras brancas e amarelas, bom para baixa visão e para sol forte na tela (liga sozinho quando o celular já está configurado para mais contraste), e o **🔊 Ouvir o resultado** lê em voz alta para quem o dinheiro vai e os alertas.
 
 | Quem pede | Conferir sozinho | Quem confere |

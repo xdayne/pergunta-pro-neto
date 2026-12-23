@@ -63,6 +63,59 @@ function ligarLetraMaior() {
   ligarAlternancia("contraste", "contraste-alto", "contraste", () => matchMedia("(prefers-contrast: more)").matches);
 }
 
+/** Ajudas da tela de pedido para quem tem dificuldade com o celular:
+ *  botão de colar, aviso na hora quando o código foi entendido e resumo de quem vai conferir. */
+function ligarAjudasDoPedido(campos: { nome: HTMLInputElement; tel: HTMLInputElement }[]) {
+  const codigo = $<HTMLTextAreaElement>("codigo");
+  const ok = $("codigo-ok");
+  const avisar = () => {
+    const texto = codigo.value.trim();
+    if (!texto) { ok.textContent = ""; return; }
+    try {
+      const r = conferir(texto);
+      ok.textContent = r.tipo === "pix" ? "✔ Entendi: é um Pix. Agora vá para o passo 2." : "✔ Entendi: é um boleto. Agora vá para o passo 2.";
+      $("erro-pedir").textContent = "";
+    } catch {
+      ok.textContent = "";
+    }
+  };
+  codigo.addEventListener("input", avisar);
+
+  const colar = $("colar");
+  if (navigator.clipboard && "readText" in navigator.clipboard) {
+    colar.hidden = false;
+    colar.addEventListener("click", async () => {
+      try {
+        const texto = (await navigator.clipboard.readText()).trim();
+        if (!texto) throw new Error("vazio");
+        codigo.value = texto;
+        avisar();
+        if (!ok.textContent) $("erro-pedir").textContent = "Colei o que estava copiado, mas não parece um Pix nem um boleto. Confira se copiou o código inteiro.";
+      } catch {
+        $("erro-pedir").textContent = "Não consegui colar sozinho. Toque e segure dentro da caixa abaixo e escolha Colar.";
+        codigo.focus();
+      }
+    });
+  }
+
+  const resumo = $("resumo-config");
+  const atualizarResumo = () => {
+    const nomes = contatosValidos(campos.map((c) => ({ nome: c.nome.value, telefone: c.tel.value }))).map((c) => c.nome);
+    resumo.textContent = nomes.length ? `Quem vai conferir: ${nomes.join(", ")} (toque para mudar)` : "Seu nome e quem vai conferir";
+  };
+  for (const c of campos) { c.nome.addEventListener("input", atualizarResumo); c.tel.addEventListener("input", atualizarResumo); }
+  atualizarResumo();
+}
+
+/** Mostra o erro do código e leva a pessoa de volta para a caixa, sem ela precisar procurar. */
+function erroCodigo() {
+  $("erro-pedir").textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto, e tente de novo.";
+  $("codigo-ok").textContent = "";
+  const codigo = $<HTMLTextAreaElement>("codigo");
+  codigo.scrollIntoView({ block: "center" });
+  codigo.focus();
+}
+
 function telaPedir() {
   mostrar("tela-pedir");
   const quem = $<HTMLInputElement>("quem");
@@ -79,6 +132,7 @@ function telaPedir() {
     campos[i].tel.value = c.telefone;
   });
   if (!quem.value) $<HTMLDetailsElement>("config").open = true;
+  ligarAjudasDoPedido(campos);
 
   $("perguntar").addEventListener("click", () => {
     const codigo = $<HTMLTextAreaElement>("codigo").value.trim();
@@ -87,7 +141,7 @@ function telaPedir() {
     try {
       conferir(codigo);
     } catch {
-      erro.textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto.";
+      erroCodigo();
       return;
     }
     localStorage.setItem("quem", quem.value.trim());
@@ -122,7 +176,7 @@ function telaPedir() {
     try {
       conferir(codigo);
     } catch {
-      erro.textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto.";
+      erroCodigo();
       $("resultado-proprio").hidden = true;
       return;
     }
@@ -138,7 +192,7 @@ function telaPedir() {
     try {
       conferir(codigo);
     } catch {
-      erro.textContent = "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto.";
+      erroCodigo();
       $("qr-pedido").hidden = true;
       return;
     }
@@ -397,8 +451,10 @@ function iniciar() {
       mostrar("tela-erro");
       $("erro-link").textContent = (e as Error).message;
     }
-  } else {
+  } else if (location.hash === "#pagar") {
     telaPedir();
+  } else {
+    mostrar("tela-inicio");
   }
 }
 

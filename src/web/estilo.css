@@ -1,5 +1,7 @@
-:root { font-family: system-ui, sans-serif; font-size: 20px; color: #111; background: #fff; line-height: 1.45; }
-main { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
+:root { font-family: system-ui, sans-serif; font-size: 20px; color: #1b1b1b; background: #f6f2ea; line-height: 1.45; }
+body { margin: 0; }
+main { max-width: 560px; margin: 0 auto; padding: 12px 12px 24px; }
+main > section { background: #fff; border-radius: 20px; padding: 20px 16px 24px; box-shadow: 0 2px 12px rgba(60, 40, 0, .08); }
 h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 8px; }
 .sub { margin: 0 0 16px; }
 label { display: block; font-weight: 700; margin: 18px 0 6px; }
@@ -75,3 +77,48 @@ fieldset.contato legend { font-weight: 700; padding: 0 4px; }
 .lista-ajustes label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; }
 .lista-ajustes input { width: 24px; height: 24px; flex: none; }
 .lista-ajustes p { margin: 4px 0 0 34px; }
+
+/* Início: "O que aconteceu?" com cartões grandes, um toque e a pessoa está no lugar certo */
+.boas-vindas { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.boas-vindas img { flex: none; border-radius: 16px; }
+.boas-vindas .marca { font-size: 1.15rem; font-weight: 800; color: #0b5a4b; margin: 0; }
+.boas-vindas .sub { margin: 2px 0 0; font-size: .9rem; }
+#tela-inicio h1 { margin-top: 18px; }
+#tela-inicio h2 { font-size: 1.1rem; margin: 26px 0 4px; }
+.cartoes { display: grid; gap: 12px; margin-top: 10px; }
+.cartao-opcao { display: flex; gap: 14px; align-items: center; min-height: 84px; padding: 14px 16px; box-sizing: border-box;
+  background: #fff; color: inherit; text-decoration: none; border: 2px solid #cfdcd7; border-radius: 16px; }
+.cartao-opcao:hover { border-color: #0b5a4b; }
+.cartao-opcao:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.cartao-opcao .icone { font-size: 2rem; line-height: 1; flex: none; width: 2.4rem; text-align: center; }
+.cartao-opcao strong { display: block; font-size: 1.05rem; }
+.cartao-opcao small { display: block; color: #444; font-size: .85rem; margin-top: 2px; }
+.cartao-opcao.destaque { background: #e7f4ee; border-color: #0b5a4b; }
+.cartao-opcao.alerta { background: #fdeeee; border-color: #b91c1c; }
+.cartoes.pequenos .cartao-opcao { min-height: 64px; }
+.cartoes.pequenos .icone { font-size: 1.6rem; }
+
+/* Pedido em dois passos numerados */
+.passos { list-style: none; padding: 0; margin: 8px 0 0; }
+.passos > li { margin: 0 0 26px; }
+.passos > li > h2 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin: 18px 0 4px; }
+.numero { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: #0b5a4b; color: #fff; font-weight: 800; }
+.aviso-ok { color: #0b5a4b; font-weight: 700; margin: 8px 0 0; min-height: 1em; }
+.whats { background: #136c3a; color: #fff; font-size: 1.05rem; }
+#resultado-proprio { margin-top: 8px; }
+
+/* Voltar: um botão grande em vez de um link pequeno */
+a.voltar { display: block; text-align: center; margin-top: 24px; padding: 16px; min-height: 56px; box-sizing: border-box;
+  border-radius: 12px; background: #e8eef0; color: #111; font-weight: 700; text-decoration: none; }
+a.voltar:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+.contraste-alto main > section { background: #000; box-shadow: none; border: 3px solid #fff; }
+.contraste-alto .boas-vindas .marca, .contraste-alto .aviso-ok { color: #ffe14d; }
+.contraste-alto .cartao-opcao, .contraste-alto .cartao-opcao.destaque, .contraste-alto .cartao-opcao.alerta { background: #000; color: #fff; border: 3px solid #fff; }
+.contraste-alto .cartao-opcao.destaque { border-color: #ffe14d; }
+.contraste-alto .cartao-opcao.alerta { border-color: #ff6b6b; }
+.contraste-alto .cartao-opcao small { color: #e6e6e6; }
+.contraste-alto .numero { background: #ffe14d; color: #000; }
+.contraste-alto .whats { background: #7dffc7; color: #000; }
+.contraste-alto a.voltar { background: #000; color: #fff; border: 3px solid #fff; }
+@media print { a.voltar { display: none !important; } }

@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b5a4b" />
+  <link rel="icon" href="./icone.svg" type="image/svg+xml" />
   <title>Pergunta pro Neto · confira com a família antes de pagar</title>
   <meta name="description" content="Recebeu um Pix ou boleto? Mande para alguém de confiança conferir antes de pagar. Sem cadastro, nada fica guardado." />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -12,60 +13,98 @@
 <body>
   <div class="barra"><button id="contraste" class="secundario" type="button" aria-pressed="false">◐ Contraste alto</button> <button id="letra-maior" class="secundario" type="button" aria-pressed="false">A+ Letra maior</button></div>
   <main id="app">
+    <section id="tela-inicio" hidden>
+      <header class="boas-vindas">
+        <img src="./icone.svg" alt="" width="64" height="64" />
+        <div>
+          <p class="marca">Pergunta pro Neto</p>
+          <p class="sub">Antes de pagar ou clicar, confira aqui. É de graça e nada fica guardado.</p>
+        </div>
+      </header>
+      <h1>O que aconteceu?</h1>
+      <nav class="cartoes" aria-label="O que aconteceu">
+        <a class="cartao-opcao destaque" href="#pagar"><span class="icone" aria-hidden="true">💸</span><span><strong>Me pediram um Pix ou boleto</strong><small>Confira para quem vai o dinheiro ou pergunte para a família</small></span></a>
+        <a class="cartao-opcao" href="#link"><span class="icone" aria-hidden="true">🔗</span><span><strong>Chegou um link estranho</strong><small>Por SMS, WhatsApp ou e-mail</small></span></a>
+        <a class="cartao-opcao" href="#numero"><span class="icone" aria-hidden="true">📞</span><span><strong>Um número que não conheço me ligou</strong><small>Ou mandou mensagem pedindo dinheiro</small></span></a>
+        <a class="cartao-opcao alerta" href="#socorro"><span class="icone" aria-hidden="true">🆘</span><span><strong>Caí num golpe</strong><small>O que fazer agora, passo a passo</small></span></a>
+      </nav>
+      <h2>Para se proteger</h2>
+      <nav class="cartoes pequenos" aria-label="Para se proteger">
+        <a class="cartao-opcao" href="#palavra"><span class="icone" aria-hidden="true">🔑</span><span><strong>Palavra-senha da família</strong></span></a>
+        <a class="cartao-opcao" href="#protecao"><span class="icone" aria-hidden="true">🛡️</span><span><strong>Proteger a conta do banco</strong></span></a>
+        <a class="cartao-opcao" href="#treino"><span class="icone" aria-hidden="true">🎯</span><span><strong>Treinar: golpe ou não?</strong></span></a>
+        <a class="cartao-opcao" href="#cartilha"><span class="icone" aria-hidden="true">🖨️</span><span><strong>Cartilha para imprimir</strong></span></a>
+      </nav>
+    </section>
+
     <section id="tela-pedir" hidden>
       <h1>Antes de pagar, pergunte pra família</h1>
-      <p class="sub">Cole aqui o Pix "copia e cola" ou os números do boleto.</p>
-      <label for="codigo">Código para pagar</label>
-      <textarea id="codigo" rows="4" autocomplete="off"></textarea>
-      <button id="ler-qr" class="secundario" type="button" hidden>📷 Ler com a câmera (QR Code ou código de barras)</button>
-      <p id="dica-camera" class="opc" hidden>Código de barras do boleto: deixe o papel deitado, bem iluminado, e encha a tela com as barras.</p>
-      <video id="camera" playsinline hidden></video>
-      <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
-      <input id="esperado" type="text" placeholder="Ex.: Conta de luz, Farmácia do Zé" />
-      <label for="valor-esperado">Quanto você acha que é? <span class="opc">(se souber)</span></label>
-      <input id="valor-esperado" type="text" inputmode="decimal" placeholder="Ex.: 187,40" />
-      <label for="mensagem">Veio alguma mensagem junto? <span class="opc">(cole aqui, se quiser)</span></label>
-      <textarea id="mensagem" rows="3" maxlength="600" autocomplete="off" placeholder="Ex.: Oi mãe, troquei de número..."></textarea>
-      <details id="config">
-        <summary>Seu nome e quem vai conferir</summary>
-        <label for="quem">Seu nome</label>
-        <input id="quem" type="text" placeholder="Ex.: Vó Maria" autocomplete="name" />
-        <fieldset class="contato"><legend>Pessoa de confiança 1</legend>
-          <label for="nome-1">Nome <span class="opc">(opcional)</span></label>
-          <input id="nome-1" type="text" placeholder="Ex.: Neto João" />
-          <label for="telefone">WhatsApp <span class="opc">(com DDD)</span></label>
-          <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
-        </fieldset>
-        <fieldset class="contato"><legend>Pessoa de confiança 2 <span class="opc">(opcional)</span></legend>
-          <label for="nome-2">Nome</label><input id="nome-2" type="text" placeholder="Ex.: Filha Ana" />
-          <label for="telefone-2">WhatsApp</label><input id="telefone-2" type="tel" placeholder="(11) 99999-9999" />
-        </fieldset>
-        <fieldset class="contato"><legend>Pessoa de confiança 3 <span class="opc">(opcional)</span></legend>
-          <label for="nome-3">Nome</label><input id="nome-3" type="text" />
-          <label for="telefone-3">WhatsApp</label><input id="telefone-3" type="tel" placeholder="(11) 99999-9999" />
-        </fieldset>
-        <p class="opc">Fica salvo só neste celular. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
-      </details>
-      <p id="erro-pedir" class="erro" role="alert"></p>
-      <button id="perguntar" class="principal" type="button">Perguntar no WhatsApp</button>
-      <div id="escolher-contato" hidden>
-        <p id="titulo-escolha"><strong>Para quem perguntar?</strong></p>
-        <div id="botoes-contato" role="group" aria-labelledby="titulo-escolha"></div>
-      </div>
-      <button id="conferir-eu" class="secundario" type="button">Conferir eu mesmo agora</button>
-      <button id="mostrar-qr" class="secundario" type="button">Mostrar QR Code para quem está do meu lado</button>
-      <figure id="qr-pedido" hidden>
-        <div id="qr-imagem" role="img" aria-label="QR Code com o link do pedido de conferência"></div>
-        <figcaption>Peça para a pessoa apontar a câmera do celular. Ela vai ver a mesma conferência que o familiar veria.</figcaption>
-      </figure>
-      <div id="resultado-proprio" hidden aria-live="polite">
-        <h2>O que o código diz</h2>
-        <div id="recomendacao-propria" class="caixa"></div>
-        <dl id="dados-proprios"></dl>
-        <ul id="alertas-proprios"></ul>
-        <button id="ouvir-proprio" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
-        <p class="opc">Na dúvida, pergunte no WhatsApp mesmo assim. Golpista tem pressa; a família, não.</p>
-      </div>
+      <ol class="passos">
+        <li>
+          <h2><span class="numero" aria-hidden="true">1</span> Cole o código</h2>
+          <p class="sub">O Pix "copia e cola" ou os números do boleto.</p>
+          <button id="colar" class="principal" type="button" hidden>📋 Colar o código</button>
+          <label for="codigo">Código para pagar</label>
+          <textarea id="codigo" rows="4" autocomplete="off" placeholder="Toque aqui e escolha Colar"></textarea>
+          <p id="codigo-ok" class="aviso-ok" role="status"></p>
+          <button id="ler-qr" class="secundario" type="button" hidden>📷 Ler com a câmera (QR Code ou código de barras)</button>
+          <p id="dica-camera" class="opc" hidden>Código de barras do boleto: deixe o papel deitado, bem iluminado, e encha a tela com as barras.</p>
+          <video id="camera" playsinline hidden></video>
+          <label for="esperado">Para quem você acha que está pagando? <span class="opc">(se souber)</span></label>
+          <input id="esperado" type="text" placeholder="Ex.: Conta de luz, Farmácia do Zé" />
+          <details id="mais">
+            <summary>Contar mais <span class="opc">(valor e mensagem, se quiser)</span></summary>
+            <label for="valor-esperado">Quanto você acha que é?</label>
+            <input id="valor-esperado" type="text" inputmode="decimal" placeholder="Ex.: 187,40" />
+            <label for="mensagem">Veio alguma mensagem junto? Cole aqui.</label>
+            <textarea id="mensagem" rows="3" maxlength="600" autocomplete="off" placeholder="Ex.: Oi mãe, troquei de número..."></textarea>
+          </details>
+        </li>
+        <li>
+          <h2><span class="numero" aria-hidden="true">2</span> Escolha o que fazer</h2>
+          <p id="erro-pedir" class="erro" role="alert"></p>
+          <button id="conferir-eu" class="principal" type="button">🔍 Conferir agora, eu mesmo</button>
+          <div id="resultado-proprio" hidden aria-live="polite">
+            <h2>O que o código diz</h2>
+            <div id="recomendacao-propria" class="caixa"></div>
+            <dl id="dados-proprios"></dl>
+            <ul id="alertas-proprios"></ul>
+            <button id="ouvir-proprio" class="secundario ouvir" type="button" hidden>🔊 Ouvir o resultado</button>
+            <p class="opc">Na dúvida, pergunte para a família mesmo assim. Golpista tem pressa; a família, não.</p>
+          </div>
+          <button id="perguntar" class="whats" type="button">💬 Perguntar para a família no WhatsApp</button>
+          <div id="escolher-contato" hidden>
+            <p id="titulo-escolha"><strong>Para quem perguntar?</strong></p>
+            <div id="botoes-contato" role="group" aria-labelledby="titulo-escolha"></div>
+          </div>
+          <details id="config">
+            <summary id="resumo-config">Seu nome e quem vai conferir</summary>
+            <label for="quem">Seu nome</label>
+            <input id="quem" type="text" placeholder="Ex.: Vó Maria" autocomplete="name" />
+            <fieldset class="contato"><legend>Pessoa de confiança 1</legend>
+              <label for="nome-1">Nome <span class="opc">(opcional)</span></label>
+              <input id="nome-1" type="text" placeholder="Ex.: Neto João" />
+              <label for="telefone">WhatsApp <span class="opc">(com DDD)</span></label>
+              <input id="telefone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" />
+            </fieldset>
+            <fieldset class="contato"><legend>Pessoa de confiança 2 <span class="opc">(opcional)</span></legend>
+              <label for="nome-2">Nome</label><input id="nome-2" type="text" placeholder="Ex.: Filha Ana" />
+              <label for="telefone-2">WhatsApp</label><input id="telefone-2" type="tel" placeholder="(11) 99999-9999" />
+            </fieldset>
+            <fieldset class="contato"><legend>Pessoa de confiança 3 <span class="opc">(opcional)</span></legend>
+              <label for="nome-3">Nome</label><input id="nome-3" type="text" />
+              <label for="telefone-3">WhatsApp</label><input id="telefone-3" type="tel" placeholder="(11) 99999-9999" />
+            </fieldset>
+            <p class="opc">Fica salvo só neste celular. Com mais de uma pessoa, você escolhe na hora para quem perguntar.</p>
+          </details>
+          <button id="mostrar-qr" class="secundario" type="button">📱 A pessoa está do meu lado: mostrar QR Code</button>
+          <figure id="qr-pedido" hidden>
+            <div id="qr-imagem" role="img" aria-label="QR Code com o link do pedido de conferência"></div>
+            <figcaption>Peça para a pessoa apontar a câmera do celular. Ela vai ver a mesma conferência que o familiar veria.</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-conferir" hidden>
@@ -98,7 +137,7 @@
       </div>
       <p id="treino-resposta" class="caixa" hidden aria-live="polite"></p>
       <button id="treino-proximo" class="principal" type="button" hidden>Próxima situação</button>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-palavra" hidden>
@@ -118,7 +157,7 @@
       <h2>Como usar</h2>
       <ul id="palavra-dicas"></ul>
       <p class="opc">A palavra não fica guardada neste celular nem em lugar nenhum.</p>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-socorro" hidden>
@@ -138,7 +177,7 @@
       <pre id="socorro-relato" class="caixa atencao" hidden aria-live="polite"></pre>
       <button id="socorro-copiar" class="secundario" type="button" hidden>Copiar o relato</button>
       <p class="opc">Nada do que você escreve aqui sai do celular.</p>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-link" hidden>
@@ -149,7 +188,7 @@
       <button id="link-conferir" class="principal" type="button">Conferir</button>
       <div id="link-resultado" aria-live="polite"></div>
       <p class="opc">Na dúvida, não clique: abra o app do banco ou digite o endereço você mesmo.</p>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-numero" hidden>
@@ -159,7 +198,7 @@
       <input id="numero-texto" type="tel" inputmode="tel" autocomplete="off" placeholder="Ex.: +1 555 201-3344" />
       <button id="numero-conferir" class="principal" type="button">Conferir</button>
       <div id="numero-resultado" aria-live="polite"></div>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-protecao" hidden>
@@ -168,7 +207,7 @@
       <p id="protecao-progresso" class="caixa ok" role="status"></p>
       <ul id="protecao-lista" class="lista-ajustes"></ul>
       <p class="opc">O que foi feito fica marcado só neste celular.</p>
-      <a href="./">Voltar</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-cartilha" hidden>
@@ -179,16 +218,16 @@
         <button id="cartilha-copiar" class="secundario" type="button">Copiar para o grupo do WhatsApp</button>
       </div>
       <article id="cartilha" class="cartilha"></article>
-      <a class="nao-imprimir" href="./">Voltar</a>
+      <a class="voltar nao-imprimir" href="./">← Voltar ao início</a>
     </section>
 
     <section id="tela-erro" hidden>
       <h1>Não consegui abrir este pedido</h1>
       <p id="erro-link"></p>
-      <a href="./">Fazer um novo pedido</a>
+      <a class="voltar" href="./">← Voltar ao início</a>
     </section>
   </main>
-  <footer><a href="#treino">Treinar: golpe ou não?</a> · <a href="#palavra">Palavra-senha da família</a> · <a href="#socorro">Caí no golpe, e agora?</a> · <a href="#link">Esse link é de verdade?</a> · <a href="#numero">Quem está ligando?</a> · <a href="#protecao">Proteja a conta</a> · <a href="#cartilha">Cartilha para imprimir</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
+  <footer><a href="./">Início</a> · <a href="#treino">Treinar: golpe ou não?</a> · Código aberto · <a href="https://github.com/xdayne/pergunta-pro-neto">como funciona</a> · Na dúvida, não pague e ligue para o seu banco.</footer>
   <script type="module" src="./src/web/main.ts"></script>
 </body>
 </html>

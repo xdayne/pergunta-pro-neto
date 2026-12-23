@@ -6,6 +6,7 @@ import { analisarBoleto, gerarPix } from "../src/conferencia/index.js";
 
 const chrome = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/chromium"].find((c) => c && existsSync(c));
 const BASE = "http://localhost:4174/";
+const PAGAR = `${BASE}#pagar`;
 
 describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no navegador", () => {
   let servidor: PreviewServer;
@@ -21,10 +22,22 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     await servidor?.close();
   });
 
+  it("o início mostra o que aconteceu em cartões grandes e leva ao pedido", async () => {
+    const p = await navegador.newPage();
+    await p.goto(BASE);
+    expect(await p.$eval("#tela-inicio", (e) => (e as HTMLElement).hidden)).toBe(false);
+    expect(await p.$$eval("#tela-inicio .cartao-opcao", (c) => c.length)).toBe(8);
+    await Promise.all([p.waitForNavigation(), p.click('a[href="#pagar"]')]);
+    await p.waitForSelector("#tela-pedir:not([hidden])");
+    const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
+    await p.type("#codigo", golpe);
+    expect(await p.$eval("#codigo-ok", (e) => e.textContent)).toContain("é um Pix");
+  }, 30_000);
+
   it("idosa pede, familiar vê o alerta e responde 'não pague'", async () => {
     const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
     const pagina = await navegador.newPage();
-    await pagina.goto(BASE);
+    await pagina.goto(PAGAR);
     await pagina.evaluate(() => {
       (window as unknown as { abertos: string[] }).abertos = [];
       window.open = ((url: string) => { (window as unknown as { abertos: string[] }).abertos.push(url); return null; }) as typeof window.open;
@@ -59,7 +72,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });
     const p = await navegador.newPage();
     await p.setViewport({ width: 420, height: 900, deviceScaleFactor: 2 });
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     await p.type("#codigo", golpe);
     await p.type("#esperado", "Conta de luz");
     await p.click("#conferir-eu");
@@ -75,7 +88,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
   it("mostra QR Code com o link do pedido", async () => {
     const pix = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
     const p = await navegador.newPage();
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     await p.type("#codigo", pix);
     await p.click("#mostrar-qr");
     expect(await p.$eval("#qr-pedido", (e) => (e as HTMLElement).hidden)).toBe(false);
@@ -85,7 +98,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
   it("contraste alto liga sozinho se o celular pede, e a escolha fica lembrada", async () => {
     const p = await navegador.newPage();
     await p.emulateMediaFeatures([{ name: "prefers-contrast", value: "more" }]);
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     await p.evaluate(() => localStorage.clear());
     await p.reload();
     const fundo = () => p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
@@ -110,7 +123,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
       (window as unknown as { falado: string[] }).falado = [];
       speechSynthesis.speak = (u: SpeechSynthesisUtterance) => void (window as unknown as { falado: string[] }).falado.push(`${u.lang}|${u.text}`);
     });
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     const tamanho = () => p.evaluate(() => getComputedStyle(document.documentElement).fontSize);
     expect(await tamanho()).toBe("20px");
     await p.click("#letra-maior");
@@ -147,7 +160,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
         return c.captureStream();
       };
     }, barras);
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     expect(await p.$eval("#ler-qr", (e) => (e as HTMLElement).hidden)).toBe(false);
     await p.click("#ler-qr");
     await p.waitForFunction(() => (document.getElementById("codigo") as HTMLTextAreaElement).value.length === 44);
@@ -160,7 +173,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
   it("com duas pessoas de confiança, escolhe para quem perguntar e lembra dos contatos", async () => {
     const pix = gerarPix({ chave: "11222333000181", nome: "Energia Paulista SA", cidade: "SAO PAULO", valor: 187.4 });
     const p = await navegador.newPage();
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     await p.evaluate(() => localStorage.clear());
     await p.reload();
     await p.evaluate(() => {
@@ -185,7 +198,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
 
   it("treino: mostra a situação, corrige a resposta e dá o placar", async () => {
     const p = await navegador.newPage();
-    await p.goto(BASE);
+    await p.goto(PAGAR);
     await p.click('footer a[href="#treino"]');
     await p.waitForFunction(() => !(document.getElementById("tela-treino") as HTMLElement).hidden);
     expect(await p.$eval("#treino-rec", (e) => e.className)).toContain("perigo");
