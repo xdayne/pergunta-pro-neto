@@ -5,6 +5,8 @@
 > Este repositório junta dois projetos: o **Confere Pix** (o motor que lê Pix e boleto e aponta sinais de golpe)
 > e o **Pergunta pro Neto** (o app que leva essa conferência para a família). O histórico dos dois foi mantido.
 
+**Experimente no celular:** https://pergunta-pro-neto.palco-hj44eb.workers.dev (o modo treino está no rodapé).
+
 Recebeu um Pix ou boleto e ficou na dúvida? Com um toque, a pessoa manda para alguém de confiança da família, que vê na hora **para quem o dinheiro vai, quanto e se há sinal de golpe**, e responde "pode pagar", "não pague" ou "vou te ligar".
 
 Sem cadastro, sem senha e **sem servidor**: o pedido viaja dentro do próprio link do WhatsApp e nada fica guardado em lugar nenhum.
