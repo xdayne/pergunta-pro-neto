@@ -7,6 +7,7 @@ import { cartilha, cartilhaTexto, type Passo } from "../cartilha.js";
 import { ESCUDO, ICONES } from "./icones.js";
 import { cameraDisponivel, criarLeituraCamera, lerDeArquivo, motivoCamera } from "./camera.js";
 import { AJUSTES, progresso } from "../protecao.js";
+import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
 
@@ -473,6 +474,24 @@ function telaProtecao() {
   atualizar();
 }
 
+function telaApp() {
+  mostrar("tela-app");
+  $("app-form").innerHTML = PERGUNTAS_APP.map(
+    (p) => `<fieldset class="contato"><legend>${esc(p.texto)}</legend>
+      <label class="sim-nao"><input type="radio" name="${p.id}" value="sim"> Sim</label>
+      <label class="sim-nao"><input type="radio" name="${p.id}" value="nao"> Não</label></fieldset>`,
+  ).join("");
+  $("app-passos").innerHTML = SE_JA_INSTALOU.map((p) => `<li>${esc(p)}</li>`).join("");
+  const atualizar = () => {
+    const sim = PERGUNTAS_APP.filter((p) => document.querySelector<HTMLInputElement>(`input[name=${p.id}][value=sim]`)?.checked).map((p) => p.id);
+    const r = avaliarApp(sim, $<HTMLInputElement>("app-nome").value);
+    $("app-resultado").innerHTML = `<div class="caixa ${r.golpe ? "perigo" : "ok"}"><p><strong>${esc(r.titulo)}</strong></p>
+      ${r.alertas.length ? `<ul>${r.alertas.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}</div>`;
+  };
+  $("app-form").addEventListener("change", atualizar);
+  $("app-nome").addEventListener("change", atualizar);
+}
+
 function telaCompra() {
   mostrar("tela-compra");
   $("compra-form").innerHTML = PERGUNTAS_COMPRA.map(
@@ -556,6 +575,7 @@ function iniciar() {
   if (location.hash === "#numero") return telaNumero();
   if (location.hash === "#protecao") return telaProtecao();
   if (location.hash === "#compra") return telaCompra();
+  if (location.hash === "#app") return telaApp();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

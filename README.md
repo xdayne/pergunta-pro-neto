@@ -117,6 +117,14 @@ Cola o número que ligou ou mandou mensagem. O app não descobre de quem é (iss
 número de fora do Brasil (o "troquei de número" do WhatsApp), DDD que não existe, central 0800/4004 "do banco"
 (o número na tela pode ser falsificado), telemarketing 0303 e número pago 0500/0900 (`src/conferencia/telefone.ts`).
 
+## Pediram para instalar um app? (`#app`)
+
+É o golpe da central falsa: alguém liga "do banco" e pede para instalar um app de "segurança" ou "atualização". A tela
+faz 5 perguntas (alguém pediu? está na linha? veio de link e não da loja? pede Acessibilidade ou para aparecer sobre
+outros apps? quer ver a tela?) e confere o nome do app numa lista de apps de acesso remoto (AnyDesk, TeamViewer,
+RustDesk e outros). Qualquer sinal dá "Não instale. Desligue a ligação." Embaixo vem o que fazer se já instalou.
+Regras em `src/app.ts`.
+
 ## Antes de comprar numa loja da internet (`#compra`)
 
 Sete perguntas sobre a loja e o anúncio (preço perto da metade, Pix no nome de uma pessoa, só Pix ou boleto,
