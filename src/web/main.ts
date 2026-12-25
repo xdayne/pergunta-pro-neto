@@ -7,6 +7,7 @@ import { cartilha, cartilhaTexto, type Passo } from "../cartilha.js";
 import { ESCUDO, ICONES } from "./icones.js";
 import { cameraDisponivel, criarLeituraCamera, lerDeArquivo, motivoCamera } from "./camera.js";
 import { AJUSTES, progresso } from "../protecao.js";
+import { lembreteIcs } from "../lembrete.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -472,6 +473,27 @@ function telaProtecao() {
     });
   }
   atualizar();
+  $("lembrete-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const erro = $("lembrete-erro");
+    try {
+      const ics = lembreteIcs({
+        dia: Number($<HTMLInputElement>("lembrete-dia").value),
+        hora: $<HTMLInputElement>("lembrete-hora").value,
+        inicio: new Date(),
+        quem: $<HTMLInputElement>("lembrete-quem").value,
+      });
+      erro.hidden = true;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+      a.download = "revisao-da-familia.ics";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (err) {
+      erro.textContent = (err as Error).message;
+      erro.hidden = false;
+    }
+  });
 }
 
 function telaApp() {

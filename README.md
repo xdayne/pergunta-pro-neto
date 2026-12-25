@@ -143,6 +143,13 @@ nunca se instala app a pedido de ninguém, e conferir no Registrato as contas e 
 como fazer e por quê, e o que foi feito fica marcado só no aparelho. Mesmo quando o golpe acontece, o prejuízo
 fica menor (`src/protecao.ts`).
 
+## Lembrete todo mês na agenda
+
+Na tela Proteger a conta, a família baixa um lembrete mensal para a agenda do celular (arquivo `.ics`, RFC 5545):
+dia e hora à escolha, com aviso na hora e a lista do que revisar (limites do Pix, Registrato, palavra-senha e a
+conversa sobre os golpes do mês). Proteção contra golpe é hábito. O arquivo é gerado no aparelho. Código em
+`src/lembrete.ts`.
+
 ## Cartilha para imprimir (`#cartilha`)
 
 Uma folha A4 com os 8 sinais de golpe por mensagem, cada um com um exemplo real de como ele chega, o que fazer

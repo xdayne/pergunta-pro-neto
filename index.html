@@ -293,6 +293,18 @@
       <p id="protecao-progresso" class="caixa ok" role="status"></p>
       <ul id="protecao-lista" class="lista-ajustes"></ul>
       <p class="opc">O que foi feito fica marcado só neste aparelho.</p>
+      <h2 class="titulo-secao">Lembrete todo mês</h2>
+      <form id="lembrete-form" class="cartao">
+        <p>Uma vez por mês, a agenda do celular lembra de revisar os limites, o Registrato e a palavra-senha.</p>
+        <label for="lembrete-quem">Nome de quem você cuida <span class="opc">(opcional)</span></label>
+        <input id="lembrete-quem" type="text" autocomplete="off" />
+        <label for="lembrete-dia">Dia do mês (1 a 28)</label>
+        <input id="lembrete-dia" type="number" inputmode="numeric" min="1" max="28" value="10" />
+        <label for="lembrete-hora">Hora</label>
+        <input id="lembrete-hora" type="time" value="19:00" />
+        <button class="secundario" type="submit"><svg class="i"><use href="#i-documento"/></svg> Baixar o lembrete para a agenda</button>
+        <p id="lembrete-erro" class="caixa perigo" role="alert" hidden></p>
+      </form>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 
