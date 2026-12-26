@@ -72,15 +72,21 @@ export interface ResultadoCompra {
   alertas: string[];
 }
 
-/** Um sinal grave, ou 3 sinais de atenção juntos, já bastam para não comprar. */
-export function avaliarCompra(sim: string[]): ResultadoCompra {
-  const marcadas = PERGUNTAS_COMPRA.filter((p) => sim.includes(p.id));
+/**
+ * Regra das perguntas de sim ou não: um sinal grave, ou 3 sinais de atenção juntos, já bastam para
+ * dizer "não". Usada aqui e na tela de oferta de trabalho.
+ */
+export function avaliarSinais(perguntas: PerguntaCompra[], sim: string[], titulos: Record<Nivel, string>): ResultadoCompra {
+  const marcadas = perguntas.filter((p) => sim.includes(p.id));
   const graves = marcadas.filter((p) => p.nivel === "perigo").length;
   const nivel: Nivel = graves > 0 || marcadas.length >= 3 ? "perigo" : marcadas.length ? "atencao" : "ok";
-  const titulo = {
+  return { nivel, titulo: titulos[nivel], alertas: marcadas.map((p) => p.alerta) };
+}
+
+export function avaliarCompra(sim: string[]): ResultadoCompra {
+  return avaliarSinais(PERGUNTAS_COMPRA, sim, {
     perigo: "Não compre: tem cara de loja falsa.",
     atencao: "Cuidado: confira a loja antes de pagar.",
     ok: "Nenhum sinal de loja falsa. Mesmo assim, confira antes de pagar.",
-  }[nivel];
-  return { nivel, titulo, alertas: marcadas.map((p) => p.alerta) };
+  });
 }

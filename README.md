@@ -125,6 +125,14 @@ outros apps? quer ver a tela?) e confere o nome do app numa lista de apps de ace
 RustDesk e outros). Qualquer sinal dá "Não instale. Desligue a ligação." Embaixo vem o que fazer se já instalou.
 Regras em `src/app.ts`.
 
+## Oferta de trabalho ou renda extra (`#trabalho`)
+
+Sete perguntas para o golpe da tarefa paga ("ganhe para curtir vídeos") e do falso emprego: cobraram para começar?
+pediram depósito para liberar ganhos? pediram senha ou foto do documento antes da entrevista? chegou de número
+desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra é a mesma da tela de compra (um
+sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
+`src/trabalho.ts`.
+
 ## Antes de comprar numa loja da internet (`#compra`)
 
 Sete perguntas sobre a loja e o anúncio (preço perto da metade, Pix no nome de uma pessoa, só Pix ou boleto,
