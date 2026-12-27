@@ -133,6 +133,13 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Ligaram ou escreveram do INSS (`#inss`)
+
+Sete perguntas de sim ou não para aposentados, pensionistas e quem cuida deles: taxa para liberar dinheiro atrasado,
+pedido da senha do gov.br, link de prova de vida, dinheiro que caiu na conta sem pedir, ligação "do INSS", ameaça de
+corte e desconto que a pessoa não reconhece. Os passos levam ao Meu INSS e ao 135: conferir o extrato, contestar
+desconto não autorizado e pedir o bloqueio do benefício para empréstimo. O INSS não liga pedindo dados nem pagamento.
+
 ## Antes de comprar numa loja da internet (`#compra`)
 
 Sete perguntas sobre a loja e o anúncio (preço perto da metade, Pix no nome de uma pessoa, só Pix ou boleto,

@@ -40,6 +40,7 @@
     <symbol id="i-sortear" viewBox="0 0 24 24"><path d="M4 7h3.5c5 0 4 10 9 10H20M17 14l3 3-3 3"/><path d="M4 17h3.5c1.5 0 2.4-.9 3-2M14 9.2c.6-1.3 1.4-2.2 2.5-2.2H20M17 4l3 3-3 3"/></symbol>
     <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7.5H6.4"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
     <symbol id="i-app" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/></symbol>
+    <symbol id="i-casa-gov" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></symbol>
     <symbol id="i-maleta" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/></symbol>
     <symbol id="i-documento" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6Z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></symbol>
   </svg>
@@ -69,6 +70,7 @@
         <a class="cartao-opcao" href="#compra"><span class="icone"><svg class="i"><use href="#i-carrinho"/></svg></span><span class="texto"><strong>Vou comprar numa loja da internet</strong><small>Confira se a loja é de verdade antes de pagar</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#app"><span class="icone"><svg class="i"><use href="#i-app"/></svg></span><span class="texto"><strong>Pediram para eu instalar um app</strong><small>Para "segurança", "atualização" ou "suporte"</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#trabalho"><span class="icone"><svg class="i"><use href="#i-maleta"/></svg></span><span class="texto"><strong>Me ofereceram trabalho ou renda extra</strong><small>Vaga, tarefa paga ou "ganhe em casa"</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao" href="#inss"><span class="icone"><svg class="i"><use href="#i-casa-gov"/></svg></span><span class="texto"><strong>Ligaram ou escreveram do INSS</strong><small>Aposentadoria, prova de vida ou desconto no benefício</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao alerta" href="#socorro"><span class="icone"><svg class="i"><use href="#i-socorro"/></svg></span><span class="texto"><strong>Caí num golpe</strong><small>O que fazer agora, passo a passo</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </nav>
       <h2 class="titulo-secao">Para se proteger</h2>
@@ -286,6 +288,16 @@
       <div id="trabalho-resultado" aria-live="polite"></div>
       <h2 class="titulo-secao">Para qualquer vaga</h2>
       <ol id="trabalho-passos" class="cartao"></ol>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
+    </section>
+
+    <section id="tela-inss" hidden>
+      <h1>Ligaram ou escreveram do INSS</h1>
+      <p class="sub">Responda antes de pagar, clicar em link ou passar qualquer senha.</p>
+      <form id="inss-form" class="cartao"></form>
+      <div id="inss-resultado" aria-live="polite"></div>
+      <h2 class="titulo-secao">Para quem recebe benefício</h2>
+      <ol id="inss-passos" class="cartao"></ol>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 

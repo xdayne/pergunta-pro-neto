@@ -9,6 +9,7 @@ import { cameraDisponivel, criarLeituraCamera, lerDeArquivo, motivoCamera } from
 import { AJUSTES, progresso } from "../protecao.js";
 import { lembreteIcs } from "../lembrete.js";
 import { avaliarTrabalho, PASSOS_TRABALHO, PERGUNTAS_TRABALHO } from "../trabalho.js";
+import { avaliarInss, PASSOS_INSS, PERGUNTAS_INSS } from "../inss.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -515,20 +516,34 @@ function telaApp() {
   $("app-nome").addEventListener("change", atualizar);
 }
 
-function telaTrabalho() {
-  mostrar("tela-trabalho");
-  $("trabalho-form").innerHTML = PERGUNTAS_TRABALHO.map(
+/** Perguntas de sim ou não com resultado ao vivo (oferta de trabalho, INSS). */
+function telaSinais(
+  tela: string,
+  perguntas: { id: string; texto: string }[],
+  passos: string[],
+  avaliar: (sim: string[]) => { nivel: string; titulo: string; alertas: string[] },
+) {
+  mostrar(`tela-${tela}`);
+  $(`${tela}-form`).innerHTML = perguntas.map(
     (p) => `<fieldset class="contato"><legend>${esc(p.texto)}</legend>
       <label class="sim-nao"><input type="radio" name="${p.id}" value="sim"> Sim</label>
       <label class="sim-nao"><input type="radio" name="${p.id}" value="nao"> Não</label></fieldset>`,
   ).join("");
-  $("trabalho-passos").innerHTML = PASSOS_TRABALHO.map((p) => `<li>${esc(p)}</li>`).join("");
-  $("trabalho-form").addEventListener("change", () => {
-    const sim = PERGUNTAS_TRABALHO.filter((p) => document.querySelector<HTMLInputElement>(`input[name=${p.id}][value=sim]`)?.checked).map((p) => p.id);
-    const r = avaliarTrabalho(sim);
-    $("trabalho-resultado").innerHTML = `<div class="caixa ${r.nivel}"><p><strong>${esc(r.titulo)}</strong></p>
+  $(`${tela}-passos`).innerHTML = passos.map((p) => `<li>${esc(p)}</li>`).join("");
+  $(`${tela}-form`).addEventListener("change", () => {
+    const sim = perguntas.filter((p) => document.querySelector<HTMLInputElement>(`#${tela}-form input[name=${p.id}][value=sim]`)?.checked).map((p) => p.id);
+    const r = avaliar(sim);
+    $(`${tela}-resultado`).innerHTML = `<div class="caixa ${r.nivel}"><p><strong>${esc(r.titulo)}</strong></p>
       ${r.alertas.length ? `<ul>${r.alertas.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}</div>`;
   });
+}
+
+function telaTrabalho() {
+  telaSinais("trabalho", PERGUNTAS_TRABALHO, PASSOS_TRABALHO, avaliarTrabalho);
+}
+
+function telaInss() {
+  telaSinais("inss", PERGUNTAS_INSS, PASSOS_INSS, avaliarInss);
 }
 
 function telaCompra() {
@@ -616,6 +631,7 @@ function iniciar() {
   if (location.hash === "#compra") return telaCompra();
   if (location.hash === "#app") return telaApp();
   if (location.hash === "#trabalho") return telaTrabalho();
+  if (location.hash === "#inss") return telaInss();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
