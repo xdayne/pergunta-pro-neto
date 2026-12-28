@@ -251,11 +251,18 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.$$eval("#cartilha .sinal-c", (l) => l.filter((e) => e.querySelector("svg") && e.querySelector(".balao")).length)).toBe(8);
     expect(await p.$$eval("#cartilha .passo-c svg", (l) => l.length)).toBe(6);
     expect(await p.$eval("#cartilha .subtitulo-c", (e) => e.textContent)).toBe("Confere Pix");
+    expect(await p.$eval("#cartilha-pdf", (e) => e.textContent)).toContain("Salvar em PDF");
+    await p.evaluate(() => { (window as unknown as { titulos: string[] }).titulos = []; window.print = () => { (window as unknown as { titulos: string[] }).titulos.push(document.title); }; });
+    await p.click("#cartilha-pdf");
+    expect(await p.evaluate(() => (window as unknown as { titulos: string[] }).titulos[0])).toBe("Cartilha Confere Pix - golpe por mensagem");
     await p.emulateMediaType("print");
     expect(await p.$eval("#tela-cartilha .nao-imprimir", (e) => getComputedStyle(e).display)).toBe("none");
     const colunas = await p.$eval("#cartilha .sinais", (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length);
     expect(colunas).toBe(2);
-  });
+    // No papel a cartilha usa a largura toda da folha e cabe numa página A4.
+    const pdf = await p.pdf({ format: "A4", printBackground: true, preferCSSPageSize: true });
+    expect(Buffer.from(pdf).toString("latin1").match(/\/Type\s*\/Page[^s]/g)?.length).toBe(1);
+  }, 30_000);
 
   it("com os cabeçalhos do site no ar, a câmera é permitida e aparecem os dois jeitos de ler", async () => {
     const p = await navegador.newPage();

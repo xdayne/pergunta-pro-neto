@@ -328,7 +328,7 @@ function preencherAnalise(codigo: string, esperado: string | undefined, valorEsp
   if (r.tipo === "pix") {
     const x = r.resultado;
     linhas.push(["Tipo", x.tipo === "dinamico" ? "Pix de cobrança" : "Pix"], ["Recebedor", x.nomeRecebedor ?? "não informado"], ["Cidade", x.cidade ?? "—"], ["Valor", moeda(x.valor)]);
-    if (x.chave) linhas.push(["Chave", `${x.chave} (${descricaoTipoChave[x.tipoChave ?? "desconhecida"]})`]);
+    if (x.chave) linhas.push(["Chave", `${x.chave}, ${descricaoTipoChave[x.tipoChave ?? "desconhecida"]}`]);
   } else {
     const b = r.resultado;
     linhas.push(["Tipo", b.tipo === "bancario" ? "Boleto" : "Conta / tributo"], ["Banco", b.banco ? `${b.banco.codigo} ${b.banco.nome ?? ""}` : b.segmento ?? "—"], ["Valor", moeda(b.valor)]);
@@ -581,11 +581,11 @@ function telaCartilha() {
   mostrar("tela-cartilha");
   const c = cartilha();
   const passo = (p: Passo, i: number) =>
-    `<li class="passo-c"><span class="desenho">${ICONES[p.icone]}</span><span><strong><span class="num-c">${i + 1}</span> ${esc(p.curto)}</strong><span>${esc(p.texto)}</span></span></li>`;
+    `<li class="passo-c"><span class="desenho">${ICONES[p.icone]}</span><span><span class="cab-c"><span class="num-c">${i + 1}</span><strong>${esc(p.curto)}</strong></span><span class="texto-c">${esc(p.texto)}</span></span></li>`;
   $("cartilha").innerHTML = `<header class="topo-c"><span class="escudo">${ESCUDO}</span><div>
       <h1>${esc(c.titulo)}</h1>
-      <p class="subtitulo-c">Confere Pix</p>
-      <p class="lema">Recebeu mensagem pedindo dinheiro? <strong>Pare, confira e pergunte antes de pagar.</strong></p></div></header>
+      <p class="subtitulo-c">Confere Pix</p></div>
+      <p class="lema">Recebeu mensagem pedindo dinheiro? <strong>Pare, confira e pergunte antes de pagar.</strong></p></header>
     <ol class="sinais">${c.sinais
       .map(
         (s) => `<li class="sinal-c"><span class="desenho">${ICONES[s.icone]}</span><div>
@@ -598,8 +598,16 @@ function telaCartilha() {
       <section class="faixa duvida"><h2>Na dúvida</h2><ol>${c.passosDuvida.map(passo).join("")}</ol></section>
       <section class="faixa caiu"><h2>Se caiu no golpe</h2><ol>${c.passosSeCaiu.map(passo).join("")}</ol></section>
     </div>
-    <p class="opc rodape-c">Pode imprimir e distribuir à vontade. Pergunta pro Neto, código aberto.</p>`;
-  $("cartilha-imprimir").addEventListener("click", () => print());
+    <p class="rodape-c"><span>Pode imprimir, copiar e distribuir à vontade.</span><span>Pergunta pro Neto · Confere Pix</span></p>`;
+  // O nome do arquivo salvo em PDF vem do título da página.
+  const imprimir = () => {
+    const antes = document.title;
+    document.title = "Cartilha Confere Pix - golpe por mensagem";
+    addEventListener("afterprint", () => (document.title = antes), { once: true });
+    print();
+  };
+  $("cartilha-pdf").addEventListener("click", imprimir);
+  $("cartilha-imprimir").addEventListener("click", imprimir);
   $("cartilha-copiar").addEventListener("click", async () => {
     await navigator.clipboard.writeText(cartilhaTexto());
     $("cartilha-copiar").textContent = "Copiado";

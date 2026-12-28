@@ -1,7 +1,5 @@
 # Pergunta pro Neto
 
-[![CI](https://github.com/xdayne/pergunta-pro-neto/actions/workflows/ci.yml/badge.svg)](https://github.com/xdayne/pergunta-pro-neto/actions/workflows/ci.yml)
-
 > Este repositório junta dois projetos: o **Confere Pix** (o motor que lê Pix e boleto e aponta sinais de golpe)
 > e o **Pergunta pro Neto** (o app que leva essa conferência para a família). O histórico dos dois foi mantido.
 
@@ -178,6 +176,10 @@ celular. "Na dúvida" e "Se caiu" viram passos numerados com uma palavra grande 
 Banco, Boletim, Avise). Os desenhos são em traço, feitos no próprio código, e saem bem até em impressora preto
 e branco.
 
+O botão **Salvar em PDF** abre a tela de impressão do celular ou do computador já com o nome do arquivo pronto
+("Cartilha Confere Pix"); é só escolher "Salvar como PDF". O layout de impressão ocupa a folha inteira, em duas
+colunas, com texto justificado, e cabe numa página só.
+
 ## Rodar
 
 ```bash
@@ -189,7 +191,7 @@ npm run typecheck
 npm run build:lib  # biblioteca do motor em dist-lib/
 ```
 
-São mais de 120 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
+Os testes rodam sozinhos no GitHub a cada mudança (aba Actions). São mais de 120 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
 
 ## Estrutura
 

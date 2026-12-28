@@ -313,30 +313,56 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 :root.letra-grande .duas-colunas > .cabeca { position: static; }
 
 /* Cartilha para imprimir */
-.cartilha { background: var(--superficie); border-radius: var(--raio); padding: 16px; margin-top: 16px; box-shadow: var(--sombra); }
-.cartilha h1 { margin: 0 0 4px; font-size: 1.5rem; line-height: 1.2; }
-.cartilha .topo-c { display: flex; gap: 14px; align-items: center; border-bottom: 4px solid var(--marca); padding-bottom: 10px; margin-bottom: 12px; }
-.cartilha .escudo { color: var(--marca); flex: none; }
-.cartilha .subtitulo-c { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; color: var(--marca); letter-spacing: .02em; }
-.cartilha .lema { margin: 0; }
+.cartilha { background: var(--superficie); border-radius: var(--raio); padding: 18px 16px; margin-top: 16px; box-shadow: var(--sombra); }
+.cartilha h1 { margin: 0; font-size: 1.45rem; line-height: 1.2; text-align: left; }
+.cartilha .topo-c { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center;
+  border-bottom: 4px solid var(--marca); padding-bottom: 12px; margin-bottom: 14px; }
+.cartilha .escudo { color: var(--marca); }
+.cartilha .escudo svg { width: 56px; height: 56px; display: block; }
+.cartilha .subtitulo-c { display: inline-block; margin: 4px 0 0; padding: 2px 10px; border-radius: 999px; font-size: .95rem; font-weight: 800;
+  color: #fff; background: var(--marca); letter-spacing: .06em; text-transform: uppercase; }
+.cartilha .lema { grid-column: 1 / -1; margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--marca-suave);
+  text-align: left; hyphens: none; }
 .cartilha ol { list-style: none; padding: 0; margin: 0; }
 .cartilha .sinais { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-.cartilha .sinal-c { display: flex; gap: 10px; align-items: flex-start; border: 2px solid #f2c4bf; border-left: 8px solid var(--perigo); border-radius: 14px; padding: 10px; background: #fff; }
+.cartilha .sinal-c { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; border: 1.5px solid #f2c4bf;
+  border-left: 7px solid var(--perigo); border-radius: 14px; padding: 10px 12px; background: #fff; }
 .cartilha .sinal-c > div > * { display: block; }
-.cartilha .desenho { flex: none; color: var(--perigo); }
-.cartilha .balao { position: relative; background: var(--marca-suave); border: 2px solid #b9c8f3; border-radius: 12px 12px 12px 2px; padding: 6px 10px; margin: 6px 0; font-style: italic; }
-.cartilha .porque { font-size: .9em; }
+.cartilha .sinal-c strong { font-size: 1.05em; line-height: 1.25; text-align: left; }
+.cartilha .desenho { color: var(--perigo); display: flex; justify-content: center; }
+.cartilha .desenho svg { width: 36px; height: 36px; }
+.cartilha .balao { background: var(--marca-suave); border: 1.5px solid #b9c8f3; border-radius: 12px 12px 12px 3px; padding: 6px 10px;
+  margin: 6px 0; font-style: italic; text-align: left; }
+.cartilha .porque, .cartilha .passo-c .texto-c { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.cartilha .porque { font-size: .92em; color: var(--tinta-2); }
 .cartilha .faixas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
-.cartilha .faixa { border-radius: 14px; padding: 10px 12px; }
-.cartilha .faixa h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.cartilha .faixa { border-radius: 14px; padding: 12px 14px; }
+.cartilha .faixa h2 { margin: 0 0 8px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
 .cartilha .faixa.duvida { background: var(--ok-suave); border: 2px solid var(--ok); }
-.cartilha .faixa.duvida .desenho { color: var(--ok); }
+.cartilha .faixa.duvida h2, .cartilha .faixa.duvida .desenho { color: var(--ok-tinta); }
 .cartilha .faixa.caiu { background: var(--atencao-suave); border: 2px solid #a15c00; }
-.cartilha .faixa.caiu .desenho { color: #a15c00; }
-.cartilha .passo-c { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; }
-.cartilha .passo-c > span:last-child > * { display: block; }
-.cartilha .num-c { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; color: #fff; background: var(--tinta); font-size: .85em; }
-.cartilha .rodape-c { text-align: center; margin-top: 10px; }
+.cartilha .faixa.caiu h2, .cartilha .faixa.caiu .desenho { color: #7a4b00; }
+.cartilha .passo-c { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; margin: 10px 0 0; }
+.cartilha .passo-c .cab-c { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.cartilha .passo-c .texto-c { display: block; }
+.cartilha .num-c { display: inline-grid; place-items: center; flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; color: #fff;
+  background: var(--tinta); font-size: .8em; font-weight: 800; }
+.cartilha .rodape-c { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; padding-top: 8px;
+  border-top: 1px solid var(--linha); font-size: .85rem; color: var(--tinta-2); text-align: left; }
+/* Ícone ao lado do título; balão e explicação usam a largura toda do cartão,
+   para o texto justificado não abrir buracos no celular. */
+.cartilha .sinal-c > div, .cartilha .passo-c > span:last-child { display: contents; }
+.cartilha .sinal-c, .cartilha .passo-c { align-items: center; align-content: start; row-gap: 0; }
+.cartilha .passo-c { grid-template-columns: 32px minmax(0, 1fr); }
+.cartilha .passo-c .desenho svg { width: 28px; height: 28px; display: block; }
+.cartilha .sinal-c .desenho svg { display: block; }
+.cartilha .sinal-c > .desenho, .cartilha .passo-c > .desenho { grid-row: 1; }
+.cartilha .sinal-c .balao, .cartilha .sinal-c .porque, .cartilha .passo-c .texto-c { grid-column: 1 / -1; }
+.cartilha .sinal-c .porque { margin-top: 2px; }
+.cartilha .passo-c .cab-c { margin: 0; }
+.cartilha .passo-c .texto-c { margin-top: 4px; }
+.cartilha .porque, .cartilha .passo-c .texto-c { text-wrap: pretty; }
+.dica-pdf { margin: 8px 0 0; font-size: .9rem; color: var(--tinta-2); text-align: left !important; }
 .contraste-alto .cartilha { border: 3px solid #fff; }
 .contraste-alto .cartilha .sinal-c, .contraste-alto .cartilha .faixa { background: #000; color: #fff; border-color: #fff; }
 .contraste-alto .cartilha .balao { background: #000; color: #fff; border-color: #ffe14d; }
@@ -345,16 +371,32 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 
 @media print {
   .topo, .rodape, #tela-palavra > :not(.cartao-palavra), .nao-imprimir, a.voltar { display: none !important; }
-  @page { size: A4; margin: 10mm; }
-  :root, html, body, main, main > section#tela-cartilha { background: #fff !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
-  .cartilha { font-size: 11.5pt; line-height: 1.3; color: #000; box-shadow: none; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 11mm 12mm; }
+  :root, html, body { background: #fff !important; min-height: 0 !important; height: auto !important; }
+  body:has(#tela-cartilha:not([hidden])) > :not(main), main:has(> #tela-cartilha:not([hidden])) > :not(#tela-cartilha) { display: none !important; }
+  main, main > section#tela-cartilha { max-width: none !important; width: auto !important; background: #fff !important; box-shadow: none !important;
+    border: 0 !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+  .cartilha { font-size: 10.5pt; line-height: 1.27; color: #000; box-shadow: none; border-radius: 0; padding: 0; margin: 0;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cartilha h1 { font-size: 20pt; }
-  .cartilha .subtitulo-c { font-size: 14pt; }
-  .cartilha .sinais { grid-template-columns: 1fr 1fr; gap: 6px; }
-  .cartilha .faixas { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cartilha .escudo svg { width: 54px; height: 54px; }
+  .cartilha .porque { font-size: 9.6pt; }
+  .cartilha .sinal-c strong { font-size: 11pt; }
+  .cartilha .subtitulo-c { font-size: 10.5pt; }
+  .cartilha .lema { font-size: 11pt; padding: 1.6mm 3mm; margin-top: 1.5mm; }
+  .cartilha .topo-c { margin-bottom: 3mm; padding-bottom: 2.5mm; }
+  .cartilha .sinais, .cartilha .faixas { grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+  .cartilha .faixas { margin-top: 2.5mm; }
+  .cartilha .sinal-c { padding: 1.8mm 2.8mm; grid-template-columns: 30px minmax(0, 1fr); gap: 0 2.5mm; }
   .cartilha .sinal-c, .cartilha .faixa, .cartilha .passo-c { break-inside: avoid; }
-  .cartilha .sinal-c { padding: 6px 8px; }
-  .cartilha .desenho svg { width: 38px; height: 38px; }
+  .cartilha .desenho svg { width: 30px; height: 30px; }
+  .cartilha .balao { margin: 1mm 0; padding: .8mm 2.5mm; }
+  .cartilha .faixa { padding: 2mm 3.2mm; }
+  .cartilha .faixa h2 { font-size: 13pt; margin-bottom: 1mm; }
+  .cartilha .passo-c { grid-template-columns: 26px minmax(0, 1fr); gap: 0 2mm; margin-top: 1.6mm; }
+  .cartilha .passo-c .desenho svg { width: 24px; height: 24px; }
+  .cartilha .passo-c .texto-c { margin-top: .6mm; }
+  .cartilha .rodape-c { font-size: 9pt; margin-top: 2.5mm; padding-top: 1.5mm; }
   .cartao-palavra { border: 3px dashed #000; background: #fff; color: #000; box-shadow: none; }
 }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
