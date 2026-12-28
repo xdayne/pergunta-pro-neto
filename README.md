@@ -131,6 +131,16 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Conheci alguém pela internet (`#amor`)
+
+Oito perguntas sobre o golpe do amor: pedido de dinheiro, presente parado na "alfândega", convite para investir
+junto, fotos íntimas, fuga da chamada de vídeo, quem "mora longe", amor declarado rápido e pedido de segredo. Os passos
+ensinam a buscar as fotos do perfil por imagem, a não mandar dinheiro nem fotos e a contar para alguém de confiança.
+Para chantagem com fotos, o conselho é não pagar, guardar as mensagens e registrar ocorrência.
+
+A tela inicial ganhou também um atalho no topo, "Já caiu num golpe?", para quem chega com pressa não precisar rolar
+a lista inteira.
+
 ## Ligaram ou escreveram do INSS (`#inss`)
 
 Sete perguntas de sim ou não para aposentados, pensionistas e quem cuida deles: taxa para liberar dinheiro atrasado,

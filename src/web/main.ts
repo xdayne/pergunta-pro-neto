@@ -10,6 +10,7 @@ import { AJUSTES, progresso } from "../protecao.js";
 import { lembreteIcs } from "../lembrete.js";
 import { avaliarTrabalho, PASSOS_TRABALHO, PERGUNTAS_TRABALHO } from "../trabalho.js";
 import { avaliarInss, PASSOS_INSS, PERGUNTAS_INSS } from "../inss.js";
+import { avaliarAmor, PASSOS_AMOR, PERGUNTAS_AMOR } from "../amor.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -557,6 +558,10 @@ function telaTrabalho() {
   telaSinais("trabalho", PERGUNTAS_TRABALHO, PASSOS_TRABALHO, avaliarTrabalho);
 }
 
+function telaAmor() {
+  telaSinais("amor", PERGUNTAS_AMOR, PASSOS_AMOR, avaliarAmor);
+}
+
 function telaInss() {
   telaSinais("inss", PERGUNTAS_INSS, PASSOS_INSS, avaliarInss);
 }
@@ -655,6 +660,7 @@ function iniciar() {
   if (location.hash === "#app") return telaApp();
   if (location.hash === "#trabalho") return telaTrabalho();
   if (location.hash === "#inss") return telaInss();
+  if (location.hash === "#amor") return telaAmor();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
