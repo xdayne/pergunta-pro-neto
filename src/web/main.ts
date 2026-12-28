@@ -1,3 +1,4 @@
+import { dicaDigitos } from "../conferencia/digitos.js";
 import { conferir, extrairCodigo, pareceChavePix, conferirLink, conferirTelefone, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
@@ -11,6 +12,7 @@ import { lembreteIcs } from "../lembrete.js";
 import { avaliarTrabalho, PASSOS_TRABALHO, PERGUNTAS_TRABALHO } from "../trabalho.js";
 import { avaliarInss, PASSOS_INSS, PERGUNTAS_INSS } from "../inss.js";
 import { avaliarAmor, PASSOS_AMOR, PERGUNTAS_AMOR } from "../amor.js";
+import { avaliarMotoboy, PASSOS_MOTOBOY, PERGUNTAS_MOTOBOY } from "../motoboy.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -161,7 +163,7 @@ function erroCodigo() {
     ? "Primeiro cole o código do Pix ou do boleto no passo 1."
     : chave
       ? `Isso parece ${nomes[chave]}, ou seja, só a chave Pix. Ela sozinha não mostra o valor nem confirma para quem vai o dinheiro. Peça a quem cobrou o Pix “copia e cola” ou o QR Code. Se for pagar pela chave, confira no app do banco o nome que aparece antes de confirmar.`
-      : "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto, e tente de novo.";
+      : (dicaDigitos(texto) ?? "Não reconheci esse código. Copie o Pix inteiro ou digite todos os números do boleto, e tente de novo.");
   $("codigo-ok").textContent = "";
   const codigo = $<HTMLTextAreaElement>("codigo");
   codigo.scrollIntoView({ block: "center" });
@@ -558,6 +560,10 @@ function telaTrabalho() {
   telaSinais("trabalho", PERGUNTAS_TRABALHO, PASSOS_TRABALHO, avaliarTrabalho);
 }
 
+function telaMotoboy() {
+  telaSinais("motoboy", PERGUNTAS_MOTOBOY, PASSOS_MOTOBOY, avaliarMotoboy);
+}
+
 function telaAmor() {
   telaSinais("amor", PERGUNTAS_AMOR, PASSOS_AMOR, avaliarAmor);
 }
@@ -661,6 +667,7 @@ function iniciar() {
   if (location.hash === "#trabalho") return telaTrabalho();
   if (location.hash === "#inss") return telaInss();
   if (location.hash === "#amor") return telaAmor();
+  if (location.hash === "#motoboy") return telaMotoboy();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

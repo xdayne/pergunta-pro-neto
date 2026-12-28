@@ -131,6 +131,15 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Ligaram do banco sobre o meu cartão (`#motoboy`)
+
+Seis perguntas sobre o golpe do motoboy: alguém vem buscar o cartão, pedem a senha, mandam cortar o cartão (o chip
+continua valendo), mandam ligar para o verso do cartão pelo mesmo telefone (a linha pode continuar presa), a história
+do cartão clonado e o pedido de segredo. O passo principal é desligar e conferir no app do banco ou de outro telefone.
+
+Na conferência de boleto digitado à mão, quando a quantidade de números não bate, o app conta e diz quantos faltam ou
+sobram ("Contei 37 números... parece que faltam 10"), em vez de só dizer que não reconheceu o código.
+
 ## Conheci alguém pela internet (`#amor`)
 
 Oito perguntas sobre o golpe do amor: pedido de dinheiro, presente parado na "alfândega", convite para investir
