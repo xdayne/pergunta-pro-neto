@@ -371,19 +371,19 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 
 @media print {
   .topo, .rodape, #tela-palavra > :not(.cartao-palavra), .nao-imprimir, a.voltar { display: none !important; }
-  @page { size: A4; margin: 11mm 12mm; }
+  @page { size: A4; margin: 10mm 12mm; }
   :root, html, body { background: #fff !important; min-height: 0 !important; height: auto !important; }
   body:has(#tela-cartilha:not([hidden])) > :not(main), main:has(> #tela-cartilha:not([hidden])) > :not(#tela-cartilha) { display: none !important; }
   main, main > section#tela-cartilha { max-width: none !important; width: auto !important; background: #fff !important; box-shadow: none !important;
     border: 0 !important; padding: 0 !important; margin: 0 !important; display: block !important; }
-  .cartilha { font-size: 10.5pt; line-height: 1.27; color: #000; box-shadow: none; border-radius: 0; padding: 0; margin: 0;
+  .cartilha { font-size: 10pt; line-height: 1.23; color: #000; box-shadow: none; border-radius: 0; padding: 0; margin: 0;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cartilha h1 { font-size: 20pt; }
   .cartilha .escudo svg { width: 54px; height: 54px; }
-  .cartilha .porque { font-size: 9.6pt; }
-  .cartilha .sinal-c strong { font-size: 11pt; }
-  .cartilha .subtitulo-c { font-size: 10.5pt; }
-  .cartilha .lema { font-size: 11pt; padding: 1.6mm 3mm; margin-top: 1.5mm; }
+  .cartilha .porque { font-size: 9.2pt; }
+  .cartilha .sinal-c strong { font-size: 10.5pt; }
+  .cartilha .subtitulo-c { font-size: 10pt; }
+  .cartilha .lema { font-size: 10.5pt; padding: 1.6mm 3mm; margin-top: 1.5mm; }
   .cartilha .topo-c { margin-bottom: 3mm; padding-bottom: 2.5mm; }
   .cartilha .sinais, .cartilha .faixas { grid-template-columns: 1fr 1fr; gap: 2.5mm; }
   .cartilha .faixas { margin-top: 2.5mm; }
@@ -392,7 +392,7 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
   .cartilha .desenho svg { width: 30px; height: 30px; }
   .cartilha .balao { margin: 1mm 0; padding: .8mm 2.5mm; }
   .cartilha .faixa { padding: 2mm 3.2mm; }
-  .cartilha .faixa h2 { font-size: 13pt; margin-bottom: 1mm; }
+  .cartilha .faixa h2 { font-size: 12.5pt; margin-bottom: 1mm; }
   .cartilha .passo-c { grid-template-columns: 26px minmax(0, 1fr); gap: 0 2mm; margin-top: 1.6mm; }
   .cartilha .passo-c .desenho svg { width: 24px; height: 24px; }
   .cartilha .passo-c .texto-c { margin-top: .6mm; }
