@@ -206,6 +206,22 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     expect(await p.evaluate(() => localStorage.length)).toBe(0);
   }, 30_000);
 
+  it("contatos guardados quebrados não travam a tela do pedido", async () => {
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    await p.evaluate(() => localStorage.setItem("contatos", "{quebrado"));
+    await p.reload();
+    expect(await p.$eval("#perguntar", (e) => (e as HTMLElement).offsetParent !== null)).toBe(true);
+    expect(await p.$eval("#nome-1", (e) => (e as HTMLInputElement).value)).toBe("");
+  }, 30_000);
+
+  it("campos das pessoas de confiança não puxam o nome e o telefone de quem usa o celular", async () => {
+    const p = await navegador.newPage();
+    await p.goto(PAGAR);
+    const valores = await p.$$eval("#nome-1, #telefone, #nome-2, #telefone-2, #nome-3, #telefone-3", (l) => l.map((e) => e.getAttribute("autocomplete")));
+    expect(valores).toEqual(["off", "off", "off", "off", "off", "off"]);
+  });
+
   it("treino: mostra a situação, corrige a resposta e dá o placar", async () => {
     const p = await navegador.newPage();
     await p.goto(PAGAR);

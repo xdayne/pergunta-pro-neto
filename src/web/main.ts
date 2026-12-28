@@ -115,6 +115,21 @@ function ligarAjudasDoPedido(campos: { nome: HTMLInputElement; tel: HTMLInputEle
 }
 
 /**
+ * Contatos guardados no aparelho. Se o que estiver guardado vier quebrado (outra versão, limpeza
+ * pela metade), a tela abre vazia em vez de travar.
+ */
+function contatosSalvos(): Contato[] {
+  const antigo = [{ nome: "", telefone: localStorage.getItem("telefone") ?? "" }];
+  try {
+    const d: unknown = JSON.parse(localStorage.getItem("contatos") ?? "null");
+    if (!Array.isArray(d)) return antigo;
+    return d.filter((c) => c && typeof c === "object").map((c) => ({ nome: String(c.nome ?? ""), telefone: String(c.telefone ?? "") }));
+  } catch {
+    return antigo;
+  }
+}
+
+/**
  * Abre o WhatsApp numa aba nova. Alguns navegadores (os de dentro do Instagram e do Facebook,
  * ou com bloqueio de janelas) não deixam; por isso aparece também um link para tocar.
  */
@@ -161,7 +176,7 @@ function telaPedir() {
   }));
   quem.value = localStorage.getItem("quem") ?? "";
   // Compatível com a versão antiga, que guardava um telefone só.
-  const salvos: Contato[] = JSON.parse(localStorage.getItem("contatos") ?? "null") ?? [{ nome: "", telefone: localStorage.getItem("telefone") ?? "" }];
+  const salvos = contatosSalvos();
   salvos.forEach((c, i) => {
     if (!campos[i]) return;
     campos[i].nome.value = c.nome;

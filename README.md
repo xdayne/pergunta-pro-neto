@@ -189,22 +189,30 @@ npm run typecheck
 npm run build:lib  # biblioteca do motor em dist-lib/
 ```
 
-São 40 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
+São mais de 120 testes. O de ponta a ponta abre o site num Chrome de verdade, faz o pedido como a idosa, abre o link como o familiar, confere que o alerta de golpe aparece e que a resposta "NÃO PAGUE!" sai pronta para o WhatsApp; outro confere sozinho e vê o alerta na hora.
 
 ## Estrutura
 
 ```
 src/
   pedido.ts       pedido no link (base64url), mensagens, recomendação
+  treino.ts       modo treino, com códigos inventados
+  palavra.ts      palavra-senha da família
+  socorro.ts      "caí no golpe, e agora?" e o texto para o banco
+  app.ts, trabalho.ts, inss.ts, compra.ts   perguntas de sim ou não de cada golpe
+  protecao.ts     os 6 ajustes da conta
+  lembrete.ts     lembrete mensal (.ics) para a agenda
+  cartilha.ts     cartilha para imprimir
   conferencia/    motor Confere Pix
     pix.ts        leitura do BR Code (TLV + CRC16)
     boleto.ts     linha digitável, DVs módulo 10/11, fator de vencimento
     chave.ts      tipo de chave Pix, CPF e CNPJ alfanumérico
+    link.ts, telefone.ts, mensagem.ts   link, número e texto suspeitos
     alertas.ts, bancos.ts, crc16.ts, index.ts
-  web/            interface (sem framework)
+  web/            interface (sem framework): main.ts, camera.ts, icones.ts, estilo.css
 tests/
-  conferencia/          testes do motor (Pix, boleto, chaves)
-  pedido.test.ts        unidade
+  conferencia/          testes do motor (Pix, boleto, chaves, mensagens)
+  *.test.ts             unidade, um arquivo por tela
   fluxo.e2e.test.ts     ponta a ponta com puppeteer
 ```
 
