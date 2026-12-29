@@ -131,6 +131,16 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Me ofereceram um empréstimo (`#emprestimo`)
+
+Seis perguntas sobre o golpe do empréstimo com taxa antecipada, que mira quem está negativado: taxa, seguro ou IOF
+cobrado antes de o dinheiro cair, Pix para uma pessoa, pedido de senha ou código por SMS, aprovação garantida com
+nome sujo, oferta que chegou sem pedir e pressa. Os passos lembram que empréstimo de verdade desconta as taxas do
+valor, como conferir a empresa no Banco Central e o MED do Pix para quem já pagou.
+
+Com 15 situações, a tela inicial ganhou uma busca: a pessoa escreve "empréstimo", "cartão" ou "INSS" (com ou sem
+acento) e só os cartões que combinam ficam na tela. Quando nada combina, a tela diz o que fazer.
+
 ## Ligaram do banco sobre o meu cartão (`#motoboy`)
 
 Seis perguntas sobre o golpe do motoboy: alguém vem buscar o cartão, pedem a senha, mandam cortar o cartão (o chip

@@ -1,4 +1,5 @@
 import { dicaDigitos } from "../conferencia/digitos.js";
+import { combina } from "../procurar.js";
 import { conferir, extrairCodigo, pareceChavePix, conferirLink, conferirTelefone, descricaoTipoChave, linksNaMensagem, sinaisDeGolpe } from "../conferencia/index.js";
 import qrcode from "qrcode-generator";
 import { CASOS, corrigir } from "../treino.js";
@@ -13,6 +14,7 @@ import { avaliarTrabalho, PASSOS_TRABALHO, PERGUNTAS_TRABALHO } from "../trabalh
 import { avaliarInss, PASSOS_INSS, PERGUNTAS_INSS } from "../inss.js";
 import { avaliarAmor, PASSOS_AMOR, PERGUNTAS_AMOR } from "../amor.js";
 import { avaliarMotoboy, PASSOS_MOTOBOY, PERGUNTAS_MOTOBOY } from "../motoboy.js";
+import { avaliarEmprestimo, PASSOS_EMPRESTIMO, PERGUNTAS_EMPRESTIMO } from "../emprestimo.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -560,6 +562,10 @@ function telaTrabalho() {
   telaSinais("trabalho", PERGUNTAS_TRABALHO, PASSOS_TRABALHO, avaliarTrabalho);
 }
 
+function telaEmprestimo() {
+  telaSinais("emprestimo", PERGUNTAS_EMPRESTIMO, PASSOS_EMPRESTIMO, avaliarEmprestimo);
+}
+
 function telaMotoboy() {
   telaSinais("motoboy", PERGUNTAS_MOTOBOY, PASSOS_MOTOBOY, avaliarMotoboy);
 }
@@ -668,6 +674,7 @@ function iniciar() {
   if (location.hash === "#inss") return telaInss();
   if (location.hash === "#amor") return telaAmor();
   if (location.hash === "#motoboy") return telaMotoboy();
+  if (location.hash === "#emprestimo") return telaEmprestimo();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);
@@ -681,7 +688,27 @@ function iniciar() {
     telaPedir();
   } else {
     mostrar("tela-inicio");
+    ligarBusca();
   }
+}
+
+/** Filtra os cartões da tela inicial pelo que a pessoa escreve. */
+function ligarBusca() {
+  const campo = document.getElementById("procurar") as HTMLInputElement | null;
+  if (!campo) return;
+  const cartoes = [...document.querySelectorAll<HTMLAnchorElement>("#tela-inicio .cartao-opcao")];
+  const vazio = $("procurar-vazio");
+  campo.addEventListener("input", () => {
+    let n = 0;
+    for (const c of cartoes) {
+      const ok = combina(c.textContent ?? "", campo.value);
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    vazio.textContent = n
+      ? campo.value.trim() ? `${n === 1 ? "1 situação" : `${n} situações`} com essa palavra.` : ""
+      : "Nada com essa palavra. Apague e toque numa das situações, ou peça ajuda a alguém de confiança.";
+  });
 }
 
 // Links internos (#treino, voltar) trocam só o hash: recarrega para começar a tela do zero.

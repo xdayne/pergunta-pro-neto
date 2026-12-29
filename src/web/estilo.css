@@ -411,3 +411,9 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 .ja-caiu a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 12px;
   background: var(--perigo-suave); color: var(--perigo); font-weight: 700; text-decoration: none; }
 .ja-caiu a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+.procurar { margin: 0 0 16px; }
+.procurar label { display: block; font-weight: 700; margin-bottom: 6px; }
+.procurar p:empty { display: none; }
+.procurar p { margin: 8px 0 0; }
+.cartao-opcao[hidden] { display: none; }
