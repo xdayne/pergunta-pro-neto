@@ -15,6 +15,7 @@ import { avaliarInss, PASSOS_INSS, PERGUNTAS_INSS } from "../inss.js";
 import { avaliarAmor, PASSOS_AMOR, PERGUNTAS_AMOR } from "../amor.js";
 import { avaliarMotoboy, PASSOS_MOTOBOY, PERGUNTAS_MOTOBOY } from "../motoboy.js";
 import { avaliarEmprestimo, PASSOS_EMPRESTIMO, PERGUNTAS_EMPRESTIMO } from "../emprestimo.js";
+import { avaliarVenda, PASSOS_VENDA, PERGUNTAS_VENDA } from "../venda.js";
 import { avaliarApp, PERGUNTAS_APP, SE_JA_INSTALOU } from "../app.js";
 import { avaliarCompra, PASSOS_COMPRA, PERGUNTAS_COMPRA } from "../compra.js";
 import { contatosValidos, decodificar, lerValor, type Contato, linkDoPedido, linkWhatsApp, mensagemPedido, mensagemResposta, recomendacao, type Pedido, type Veredito } from "../pedido.js";
@@ -562,6 +563,10 @@ function telaTrabalho() {
   telaSinais("trabalho", PERGUNTAS_TRABALHO, PASSOS_TRABALHO, avaliarTrabalho);
 }
 
+function telaVenda() {
+  telaSinais("venda", PERGUNTAS_VENDA, PASSOS_VENDA, avaliarVenda);
+}
+
 function telaEmprestimo() {
   telaSinais("emprestimo", PERGUNTAS_EMPRESTIMO, PASSOS_EMPRESTIMO, avaliarEmprestimo);
 }
@@ -675,6 +680,7 @@ function iniciar() {
   if (location.hash === "#amor") return telaAmor();
   if (location.hash === "#motoboy") return telaMotoboy();
   if (location.hash === "#emprestimo") return telaEmprestimo();
+  if (location.hash === "#venda") return telaVenda();
   if (location.hash.startsWith("#p=")) {
     try {
       const p = decodificar(location.hash);

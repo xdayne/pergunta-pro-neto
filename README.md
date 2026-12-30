@@ -131,6 +131,16 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Estou vendendo pela internet (`#venda`)
+
+O golpe agora mira quem vende na OLX, no Marketplace ou em grupos de WhatsApp: print de comprovante ou de "Pix
+agendado" com o dinheiro ainda fora da conta, o "paguei a mais, me devolve a diferença", o link para "receber o
+pagamento" e o pedido do código que chegou por SMS. Seis perguntas e a regra de ouro: entregue só com o dinheiro no
+extrato do seu banco.
+
+A busca da tela inicial passou a achar variações da palavra: "vender" acha "vendendo", "empréstimos" acha
+"empréstimo".
+
 ## Me ofereceram um empréstimo (`#emprestimo`)
 
 Seis perguntas sobre o golpe do empréstimo com taxa antecipada, que mira quem está negativado: taxa, seguro ou IOF
