@@ -26,7 +26,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
     const p = await navegador.newPage();
     await p.goto(BASE);
     expect(await p.$eval("#tela-inicio", (e) => (e as HTMLElement).hidden)).toBe(false);
-    expect(await p.$$eval("#tela-inicio .cartao-opcao", (c) => c.length)).toBe(16);
+    expect(await p.$$eval("#tela-inicio .cartao-opcao", (c) => c.length)).toBe(17);
     await Promise.all([p.waitForNavigation(), p.click('a[href="#pagar"]')]);
     await p.waitForSelector("#tela-pedir:not([hidden])");
     const golpe = gerarPix({ chave: "52998224725", nome: "Joao Silva", cidade: "RECIFE", valor: 187.4 });

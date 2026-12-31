@@ -417,3 +417,5 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 .procurar p:empty { display: none; }
 .procurar p { margin: 8px 0 0; }
 .cartao-opcao[hidden] { display: none; }
+
+.alerta-aqui { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid var(--perigo); background: var(--perigo-suave); color: var(--perigo-tinta); font-weight: 600; }

@@ -131,6 +131,17 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Me mandaram um Pix "por engano" (`#engano`)
+
+O golpista diz que mandou um Pix por engano e pede de volta, mas para outra chave: se o Pix original veio de conta
+de vítima, ele ainda é contestado pelo MED e a pessoa perde duas vezes. Outras vezes o "comprovante" é falso e nada
+caiu. Cinco perguntas e o caminho seguro: conferir o extrato e devolver só pelo botão "Devolver" do Pix recebido, no
+app do banco, que manda o dinheiro de volta para a mesma conta de onde saiu.
+
+Nas telas de perguntas de golpe (trabalho, INSS, amor, cartão, empréstimo, venda e Pix por engano), o aviso de cada
+"Sim" aparece logo abaixo da pergunta. Antes ele só aparecia no resultado, no fim da página, que no celular fica fora
+da tela.
+
 ## Estou vendendo pela internet (`#venda`)
 
 O golpe agora mira quem vende na OLX, no Marketplace ou em grupos de WhatsApp: print de comprovante ou de "Pix
