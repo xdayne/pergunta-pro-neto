@@ -403,7 +403,7 @@ a.voltar { display: flex; align-items: center; justify-content: center; gap: 8px
 
 /* Texto corrido justificado (pedido da Dayne), com hifenização em português para não abrir buracos entre as palavras.
    Títulos, botões e cartões centralizados continuam como estavam. */
-:where(main) :where(p, .sub, .lista-dicas li, .lista-passos li) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:where(main) :where(p, .sub) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .cartao-palavra p, #qr-pedido p { text-align: center; }
 
 /* Atalho para quem já caiu: no topo, sem precisar rolar a lista */

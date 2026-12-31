@@ -155,6 +155,7 @@ function abrirWhatsApp(url: string, depoisDe: HTMLElement) {
   a.target = "_blank";
   a.rel = "noopener";
   a.textContent = "O WhatsApp não abriu? Toque aqui.";
+  a.title = "Abre o WhatsApp em outra aba";
   reserva.append(a);
 }
 
