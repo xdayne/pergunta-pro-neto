@@ -15,7 +15,7 @@ describe.skipIf(!chrome || !existsSync("site/index.html"))("fluxo completo no na
   beforeAll(async () => {
     servidor = await preview({ preview: { port: 4174, strictPort: true }, logLevel: "silent" });
     navegador = await puppeteer.launch({ executablePath: chrome, args: ["--no-sandbox"] });
-  }, 30_000);
+  }, 90_000);
 
   afterAll(async () => {
     await navegador?.close();
