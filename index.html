@@ -77,6 +77,7 @@
         <a class="cartao-opcao" href="#numero"><span class="icone"><svg class="i"><use href="#i-telefone"/></svg></span><span class="texto"><strong>Um número que não conheço me ligou</strong><small>Ou mandou mensagem pedindo dinheiro</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#engano"><span class="icone"><svg class="i"><use href="#i-dinheiro"/></svg></span><span class="texto"><strong>Me mandaram um Pix "por engano"</strong><small>E agora pedem para devolver</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#central"><span class="icone"><svg class="i"><use href="#i-telefone"/></svg></span><span class="texto"><strong>Ligaram dizendo que é do banco</strong><small>Central falsa, "conta segura", código por SMS</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="cartao-opcao" href="#leilao"><span class="icone"><svg class="i"><use href="#i-carrinho"/></svg></span><span class="texto"><strong>Achei um leilão barato na internet</strong><small>Carro, moto ou celular pela metade do preço</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#venda"><span class="icone"><svg class="i"><use href="#i-carrinho"/></svg></span><span class="texto"><strong>Estou vendendo pela internet</strong><small>OLX, Marketplace: comprovante, pagou a mais, código</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#emprestimo"><span class="icone"><svg class="i"><use href="#i-dinheiro"/></svg></span><span class="texto"><strong>Me ofereceram um empréstimo</strong><small>Pedem taxa antes, aprovam com nome sujo</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="cartao-opcao" href="#motoboy"><span class="icone"><svg class="i"><use href="#i-cartao"/></svg></span><span class="texto"><strong>Ligaram do banco sobre o meu cartão</strong><small>Cartão clonado, compra estranha ou alguém vem buscar</small></span><svg class="i seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -322,6 +323,16 @@
       <div id="central-resultado" aria-live="polite"></div>
       <h2 class="titulo-secao">O que fazer</h2>
       <ol id="central-passos" class="cartao"></ol>
+      <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
+    </section>
+
+    <section id="tela-leilao" hidden>
+      <h1>Achei um leilão barato na internet</h1>
+      <p class="sub">Responda antes de pagar qualquer lance, sinal ou taxa.</p>
+      <form id="leilao-form" class="cartao"></form>
+      <div id="leilao-resultado" aria-live="polite"></div>
+      <h2 class="titulo-secao">O que fazer</h2>
+      <ol id="leilao-passos" class="cartao"></ol>
       <a class="voltar" href="./"><svg class="i"><use href="#i-voltar"/></svg> Voltar ao início</a>
     </section>
 

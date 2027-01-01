@@ -140,6 +140,13 @@ suspeita e, com nome, CPF e fim do cartão vazados, pede o código do SMS, a sen
 um Pix para uma "conta segura". Seis perguntas mostram o risco na hora, e os passos ensinam a desligar e ligar você
 mesmo para o número do verso do cartão.
 
+## Achei um leilão barato na internet (`#leilao`)
+
+Sites falsos de leilão copiam o nome de leiloeiros reais e aparecem em anúncio pago nas redes, com carro ou moto pela
+metade do preço. O dinheiro vai para a conta de outra pessoa, não há edital nem visitação, e o "lote fecha hoje".
+Seis perguntas mostram o risco, e os passos ensinam a conferir a matrícula do leiloeiro na Junta Comercial do estado
+(em SP, a JUCESP) e se a conta do pagamento está no nome dele.
+
 ## Me mandaram um Pix "por engano" (`#engano`)
 
 O golpista diz que mandou um Pix por engano e pede de volta, mas para outra chave: se o Pix original veio de conta
@@ -147,7 +154,7 @@ de vítima, ele ainda é contestado pelo MED e a pessoa perde duas vezes. Outras
 caiu. Cinco perguntas e o caminho seguro: conferir o extrato e devolver só pelo botão "Devolver" do Pix recebido, no
 app do banco, que manda o dinheiro de volta para a mesma conta de onde saiu.
 
-Nas telas de perguntas de golpe (trabalho, INSS, amor, cartão, empréstimo, venda, Pix por engano e falsa central), o aviso de cada
+Nas telas de perguntas de golpe (trabalho, INSS, amor, cartão, empréstimo, venda, Pix por engano, falsa central e falso leilão), o aviso de cada
 "Sim" aparece logo abaixo da pergunta. Antes ele só aparecia no resultado, no fim da página, que no celular fica fora
 da tela.
 
