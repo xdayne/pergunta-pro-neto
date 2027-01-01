@@ -1,6 +1,8 @@
 name: Publicar site
 on:
-  # Ative o GitHub Pages (Settings > Pages > Source: GitHub Actions) e troque para push na main.
+  # Publica a cada push na main quando o repositório é público e o Pages usa GitHub Actions.
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,6 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
