@@ -131,6 +131,13 @@ desconhecido? promete muito por pouco? a vaga existe no site da empresa? A regra
 sinal grave ou três de atenção dão "Não aceite"), agora em `avaliarSinais` (`src/compra.ts`). Perguntas em
 `src/trabalho.ts`.
 
+## Ligaram dizendo que é do banco (`#central`)
+
+O golpe da falsa central é o mais comum entre os idosos: alguém liga como "segurança do banco", fala de uma compra
+suspeita e, com nome, CPF e fim do cartão vazados, pede o código do SMS, a senha, um app para "proteger" a conta ou
+um Pix para uma "conta segura". Seis perguntas mostram o risco na hora, e os passos ensinam a desligar e ligar você
+mesmo para o número do verso do cartão.
+
 ## Me mandaram um Pix "por engano" (`#engano`)
 
 O golpista diz que mandou um Pix por engano e pede de volta, mas para outra chave: se o Pix original veio de conta
@@ -138,7 +145,7 @@ de vítima, ele ainda é contestado pelo MED e a pessoa perde duas vezes. Outras
 caiu. Cinco perguntas e o caminho seguro: conferir o extrato e devolver só pelo botão "Devolver" do Pix recebido, no
 app do banco, que manda o dinheiro de volta para a mesma conta de onde saiu.
 
-Nas telas de perguntas de golpe (trabalho, INSS, amor, cartão, empréstimo, venda e Pix por engano), o aviso de cada
+Nas telas de perguntas de golpe (trabalho, INSS, amor, cartão, empréstimo, venda, Pix por engano e falsa central), o aviso de cada
 "Sim" aparece logo abaixo da pergunta. Antes ele só aparecia no resultado, no fim da página, que no celular fica fora
 da tela.
 
